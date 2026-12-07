@@ -1,0 +1,22 @@
+{
+  "TYPES": {
+    "Actor": {
+      "investigador": "Investigador",
+      "fantasma": "Fantasma",
+      "pnj": "PNJ / Testigo",
+      "canal": "Canal de YouVideo"
+    },
+    "Item": {
+      "gadget": "Gadget",
+      "arquetipo": "Arquetipo",
+      "caracteristica": "Característica del fantasma",
+      "prueba": "Prueba paranormal"
+    }
+  },
+  "DETV": {
+    "PV": "Puntos de Vida",
+    "EM": "Estabilidad Mental",
+    "PdE": "Puntos de Escalofrío",
+    "Actividad": "Actividad"
+  }
+}

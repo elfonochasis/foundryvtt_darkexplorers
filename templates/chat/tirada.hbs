@@ -1,0 +1,54 @@
+<div class="detv-card detv-tirada res-{{resultado}}">
+  <header class="dc-head">
+    {{#if actor}}<img src="{{actor.img}}" alt="">{{/if}}
+    <div>
+      <span class="dc-kicker">Informe de campo{{#if repeticion}} · repetición (PdE){{/if}}</span>
+      <h4>{{label}}</h4>
+      <span class="dc-sub">
+        {{#if atributo}}{{atributo.abbr}} {{atributo.mod}} ({{atributo.nivel}}){{/if}}
+        {{#if enfrentada}} · Enfrentada{{/if}}
+        {{#if (detvEq modo "ventaja")}} · Ventaja{{/if}}{{#if (detvEq modo "desventaja")}} · Desventaja{{/if}}
+        {{#if bonus}} · Bono {{bonus}}{{/if}}
+      </span>
+    </div>
+    {{#if gadget}}<img class="dc-gadget" src="{{gadget.img}}" alt="" data-tooltip="{{gadget.name}}">{{/if}}
+  </header>
+
+  <div class="dc-dados">
+    {{#each dados}}<img class="dc-die {{#if descartado}}descartado{{/if}}" src="{{detvDie valor}}" alt="{{valor}}">{{/each}}
+    {{#if enfrentada}}<span class="dc-total">= {{total}}</span>{{else}}{{#if sumarMod}}{{#if mod}}<span class="dc-total">= {{total}}</span>{{/if}}{{/if}}{{/if}}
+  </div>
+
+  {{#if emf}}
+  <div class="dc-emf {{#if emf.valida}}valida{{/if}}">
+    <span class="emf-label">EMF</span>
+    {{#each emf.leds}}<span class="emf-led l{{n}} {{#if on}}on{{/if}}">{{n}}</span>{{/each}}
+    <span class="emf-txt">{{#if emf.valida}}¡Lectura {{emf.nivel}}! Prueba válida{{else}}Nivel {{emf.nivel}}{{/if}}</span>
+  </div>
+  {{/if}}
+
+  {{#unless enfrentada}}
+  <div class="dc-stamp {{res.css}}">{{res.label}}</div>
+  <p class="dc-texto">{{res.texto}}</p>
+  {{else}}
+  <p class="dc-texto">Tirada enfrentada: gana la puntuación más alta.{{#if (detvEq resultado "pifia")}} <b>Pifia natural.</b>{{/if}}{{#if (detvEq resultado "critico")}} <b>Crítico natural.</b>{{/if}}</p>
+  {{/unless}}
+  {{#if gadget.averiado}}<p class="dc-aviso"><i class="fa-solid fa-triangle-exclamation"></i> El gadget está averiado.</p>{{/if}}
+
+  {{#if binario}}
+  <div class="detv-respuesta binaria">
+    <span class="led-si">SÍ</span><span class="led-no">NO</span>
+  </div>
+  {{/if}}
+  {{#if respuestaTexto}}
+  <div class="detv-respuesta texto"><span class="detv-respuesta-texto">…estática…</span></div>
+  {{/if}}
+
+  <footer class="dc-btns">
+    {{#if binario}}<button type="button" data-gm-only data-detv-action="resp-si">Sí</button><button type="button" data-gm-only data-detv-action="resp-no">No</button>{{/if}}
+    {{#if respuestaTexto}}<button type="button" data-gm-only data-detv-action="resp-texto"><i class="fa-solid fa-ghost"></i> Responder</button>{{/if}}
+    {{#if esExito}}<button type="button" data-gm-only data-detv-action="pde-grupo" data-tooltip="El éxito da un PdE al grupo"><i class="fa-solid fa-snowflake"></i> PdE → grupo</button>
+    {{else}}<button type="button" data-gm-only data-detv-action="pde-productor" data-tooltip="El fracaso devuelve un PdE al productor"><i class="fa-solid fa-snowflake"></i> PdE → productor</button>{{/if}}
+    {{#if puedeRepetir}}<button type="button" data-owner-only data-detv-action="repetir"><i class="fa-solid fa-rotate"></i> Repetir (1 PdE)</button>{{/if}}
+  </footer>
+</div>

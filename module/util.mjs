@@ -1,0 +1,58 @@
+import { SYSTEM_ID, SYSTEM_PATH } from "./config.mjs";
+
+export const render = (path, data) =>
+  foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/${path}`, data);
+
+export const enrich = (html, opts = {}) =>
+  foundry.applications.ux.TextEditor.implementation.enrichHTML(html ?? "", opts);
+
+export const setting = key => game.settings.get(SYSTEM_ID, key);
+
+export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+
+/** El GM activo con menor id ejecuta las operaciones privilegiadas. */
+export const isResponsibleGM = () => game.users.activeGM?.isSelf ?? false;
+
+export const icon = name => `${SYSTEM_PATH}/icons/ui/${name}.svg`;
+
+/** Diálogo con formulario. Devuelve el objeto del formulario o null si se cancela. */
+export async function formDialog({ title, content, ok = "Aceptar", icon: ico = "fa-solid fa-check", width = 420, classes = [] }) {
+  try {
+    return await foundry.applications.api.DialogV2.wait({
+      window: { title, icon: "fa-solid fa-ghost" },
+      classes: ["detv", "detv-dialog", ...classes],
+      position: { width },
+      content,
+      rejectClose: false,
+      buttons: [
+        {
+          action: "ok", label: ok, icon: ico, default: true,
+          callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+        },
+        { action: "cancel", label: "Cancelar", icon: "fa-solid fa-xmark", callback: () => null }
+      ]
+    });
+  } catch (err) {
+    return null;
+  }
+}
+
+/** Lista de usuarios GM para mensajes susurrados. */
+export const gmIds = () => game.users.filter(u => u.isGM).map(u => u.id);
+
+/** Sonido de interfaz mediante WebAudio (sin archivos externos). */
+let _ctx;
+export function audioCtx() {
+  if (!_ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    _ctx = new AC();
+  }
+  if (_ctx.state === "suspended") _ctx.resume();
+  return _ctx;
+}
+
+export function volume() {
+  try { return game.settings.get("core", "globalInterfaceVolume") ?? 0.5; }
+  catch { return 0.5; }
+}

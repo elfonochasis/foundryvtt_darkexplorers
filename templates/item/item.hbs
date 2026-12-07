@@ -1,0 +1,75 @@
+<div class="detv-sheet detv-item tipo-{{tipo}}">
+  <div class="detv-grain"></div>
+  <header class="detv-item-head">
+    <img src="{{item.img}}" alt="" {{#if editable}}data-action="editarImagen"{{/if}} data-tooltip="Cambiar icono">
+    <div class="ih-body">
+      <span class="ih-tipo">{{tipoLabel}}</span>
+      <input type="text" name="name" value="{{item.name}}" class="ih-name">
+    </div>
+    <div class="ih-btns">
+      {{#if es_gadget}}{{#if item.actor}}<button type="button" data-action="usar"><i class="fa-solid fa-dice-six"></i> Usar</button>{{/if}}{{/if}}
+      <button type="button" data-action="mostrar" data-tooltip="Mostrar en el chat"><i class="fa-solid fa-comment"></i></button>
+    </div>
+  </header>
+
+  <section class="detv-scroll">
+    <div class="detv-evidence-label">
+      {{#if es_gadget}}
+      <div class="detv-grid-2">
+        <div class="form-group"><label>Categoría</label><select name="system.categoria">{{selectOptions opciones.categoria selected=system.categoria}}</select></div>
+        <div class="form-group"><label>Funcionamiento</label><select name="system.tipo">{{selectOptions opciones.tipoGadget selected=system.tipo}}</select></div>
+        <div class="form-group"><label>Atributo al usarlo</label><select name="system.atributo">{{selectOptions opciones.atributo selected=system.atributo}}</select></div>
+        <div class="form-group"><label>Estado</label><select name="system.estado">{{selectOptions opciones.estado selected=system.estado}}</select></div>
+      </div>
+      <div class="detv-checks">
+        <label class="chk"><input type="checkbox" name="system.fuenteLuz" {{#if system.fuenteLuz}}checked{{/if}}> Fuente de luz</label>
+        <label class="chk"><input type="checkbox" name="system.enMano" {{#if system.enMano}}checked{{/if}}> En mano</label>
+        <label class="chk"><input type="checkbox" name="system.encendido" {{#if system.encendido}}checked{{/if}}> Encendido</label>
+      </div>
+      <div class="detv-grid-2">
+        <div class="form-group"><label>Usos (0 = ilimitado)</label><input type="number" name="system.usos.value" value="{{system.usos.value}}" min="0" style="max-width:4em"> / <input type="number" name="system.usos.max" value="{{system.usos.max}}" min="0" style="max-width:4em"></div>
+        <div class="form-group"><label>Cura EM al usarlo</label><input type="text" name="system.curaEM" value="{{system.curaEM}}" placeholder="p. ej. 1d3"></div>
+      </div>
+      <div class="detv-checks"><label class="chk"><input type="checkbox" name="system.sinTirada" {{#if system.sinTirada}}checked{{/if}}> Se usa sin tirada (efecto directo)</label></div>
+      <div class="form-group stacked"><label>Efecto al usarlo</label><input type="text" name="system.efecto" value="{{system.efecto}}"></div>
+      <div class="form-group stacked"><label>Pruebas que ayuda a registrar</label><input type="text" name="system.detecta" value="{{system.detecta}}"></div>
+      <div class="form-group stacked"><label>Interferencias / incompatibilidades</label><input type="text" name="system.interfiere" value="{{system.interfiere}}"></div>
+      {{/if}}
+
+      {{#if es_arquetipo}}
+      <div class="detv-grid-2">
+        <div class="form-group"><label>Necesita puntos en</label><select name="system.atributoClave">{{selectOptions opciones.atributoClave selected=system.atributoClave}}</select></div>
+        <div class="form-group"><label>Lema</label><input type="text" name="system.lema" value="{{system.lema}}"></div>
+      </div>
+      <div class="detv-grid-2">
+        <div class="form-group stacked"><label class="pos">Positivos (uno por línea)</label><textarea name="positivosTexto" rows="4">{{positivosTexto}}</textarea></div>
+        <div class="form-group stacked"><label class="neg">Negativos (uno por línea)</label><textarea name="negativosTexto" rows="4">{{negativosTexto}}</textarea></div>
+      </div>
+      {{/if}}
+
+      {{#if es_caracteristica}}
+      <div class="detv-grid-2">
+        <div class="form-group"><label>Resultado en la tabla (1d12)</label><input type="number" name="system.tabla" value="{{system.tabla}}" min="0" max="12"></div>
+        <div class="form-group"><label>Opuesta a</label><input type="text" name="system.opuesta" value="{{system.opuesta}}"></div>
+      </div>
+      <div class="form-group stacked"><label>Efecto en juego (resumen)</label><input type="text" name="system.efecto" value="{{system.efecto}}"></div>
+      {{/if}}
+
+      {{#if es_prueba}}
+      <div class="detv-grid-2">
+        <div class="form-group"><label>Tipo</label><select name="system.tipo">{{selectOptions opciones.tipoPrueba selected=system.tipo}}</select></div>
+        <div class="form-group"><label>Resultado en la tabla (1d12)</label><input type="number" name="system.tabla" value="{{system.tabla}}" min="0" max="12"></div>
+        <div class="form-group"><label>Clave del diario</label><input type="text" name="system.clave" value="{{system.clave}}"></div>
+        <div class="form-group"><label>Suscriptores</label><span class="detv-subs">{{subs}}</span></div>
+      </div>
+      <div class="form-group stacked"><label>Se registra con</label><input type="text" name="system.gadgets" value="{{system.gadgets}}"></div>
+      <div class="form-group stacked"><label>Ejemplos</label><input type="text" name="system.ejemplos" value="{{system.ejemplos}}"></div>
+      <div class="form-group stacked"><label>Cómo se manifiesta en este caso</label><input type="text" name="system.manifestacion" value="{{system.manifestacion}}" placeholder="p. ej. El tiovivo de juguete suena solo"></div>
+      {{#if item.actor}}<div class="form-group"><label>Obtenida</label><select name="system.obtenida">{{selectOptions opciones.obtenida selected=system.obtenida}}</select></div>{{/if}}
+      {{/if}}
+    </div>
+
+    <h3 class="detv-h"><span>Descripción</span></h3>
+    <div class="detv-paper">{{formInput systemFields.descripcion name="system.descripcion" value=system.descripcion enriched=enriched.descripcion toggled=true}}</div>
+  </section>
+</div>

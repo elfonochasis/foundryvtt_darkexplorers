@@ -1,0 +1,13 @@
+<div class="detv-card detv-caza res-{{res}}">
+  <header class="dc-head">
+    <img src="{{objetivo.img}}" alt="">
+    <div><span class="dc-kicker">Encuentro con {{fantasma.name}}</span><h4>{{objetivo.name}}</h4></div>
+  </header>
+  <div class="dc-dados">{{#each dados}}<img class="dc-die {{#if descartado}}descartado{{/if}}" src="{{detvDie valor}}" alt="{{valor}}">{{/each}}</div>
+  <div class="dc-stamp {{res}}">{{def.label}}</div>
+  <p class="dc-texto">{{def.texto}}</p>
+  <footer class="dc-btns">
+    {{#if (detvEq res "fallo")}}<button type="button" data-gm-only data-detv-action="caza-em"><i class="fa-solid fa-brain"></i> Aplicar pérdida de EM</button>{{/if}}
+    {{#if (detvEq res "exito")}}<button type="button" class="peligro" data-gm-only data-detv-action="caza-muerte"><i class="fa-solid fa-skull"></i> Aplicar destino fatal</button>{{/if}}
+  </footer>
+</div>

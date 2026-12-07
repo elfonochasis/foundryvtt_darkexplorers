@@ -1,0 +1,161 @@
+<div class="detv-sheet detv-fantasma fase-{{system.fase}}">
+  <div class="detv-grain"></div>
+
+  <header class="detv-head">
+    <div class="detv-viewfinder vision-{{vision}}" {{#if editable}}data-action="editarImagen"{{/if}}>
+      <img src="{{actor.img}}" alt="{{actor.name}}">
+      <span class="vf-c tl"></span><span class="vf-c tr"></span><span class="vf-c bl"></span><span class="vf-c br"></span>
+      <span class="vf-rec"><i></i>REC</span>
+      <span class="vf-mode">{{detvUpper vision}}</span>
+      <span class="vf-time">{{faseActual.label}}</span>
+      {{#if (detvEq vision "termica")}}<span class="vf-scale"><i>-4°</i><i>22°</i></span>{{/if}}
+    </div>
+    <a class="detv-vision-btn" data-action="vision" data-tooltip="Cambiar filtro de cámara"><i class="fa-solid fa-camera-rotate"></i></a>
+
+    <div class="detv-folder clasificado">
+      <div class="folder-tab">CLASIFICADO · SOLO PRODUCTOR</div>
+      <span class="tape t1"></span>
+      <div class="detv-field big"><label>Entidad</label><input type="text" name="name" value="{{actor.name}}"></div>
+      <div class="detv-grid-2">
+        <div class="detv-field"><label>Alias / nombre real</label><input type="text" name="system.alias" value="{{system.alias}}"></div>
+        <div class="detv-field"><label>Emplazamiento</label><input type="text" name="system.emplazamiento" value="{{system.emplazamiento}}"></div>
+      </div>
+      <div class="detv-field"><label>Zona de influencia</label><input type="text" name="system.zona" value="{{system.zona}}" placeholder="Donde está más activo… y es más peligroso"></div>
+      {{#if system.fraude}}<div class="detv-stamp fraude">FRAUDE</div>{{else}}<div class="detv-stamp clasificado">TOP SECRET</div>{{/if}}
+    </div>
+  </header>
+
+  {{!-- Fases --}}
+  <div class="detv-fases">
+    {{#each fases}}
+    <button type="button" class="fase fase-{{key}} {{#if active}}active{{/if}}" data-action="fase" data-fase="{{key}}" data-tooltip="{{texto}}">
+      <img src="{{detvIcon icon}}" alt=""><span>{{label}}</span>
+    </button>
+    {{/each}}
+    <button type="button" class="fase azar" data-action="faseAzar" data-tooltip="1-2 Aturdimiento · 3-4 Alerta · 5-6 Caza"><i class="fa-solid fa-dice"></i><span>1d6</span></button>
+  </div>
+  <p class="detv-fase-texto">{{faseActual.texto}}</p>
+
+  <nav class="tabs detv-tabs" data-group="primary">
+    {{#each tabs}}<a class="{{cssClass}}" data-action="tab" data-group="primary" data-tab="{{id}}"><i class="{{icon}}"></i> {{label}}</a>{{/each}}
+  </nav>
+
+  <section class="detv-scroll">
+    <div class="tab {{tab.perfil.cssClass}}" data-group="primary" data-tab="perfil">
+
+      <div class="detv-actividad">
+        <span class="act-label">Nivel de actividad</span>
+        <div class="act-emf">
+          {{#each actividad}}<span class="led {{#if on}}on{{/if}} l{{n}}" data-action="actividad" data-n="{{n}}">{{n}}</span>{{/each}}
+        </div>
+        <span class="detv-hint">Sube con el tiempo en su zona, las interacciones y la baja EM del grupo.</span>
+      </div>
+
+      <div class="detv-phasmo">
+        <div class="ph-row">
+          <label>Tipo de ente</label>
+          <select name="plantillaPhasmo">
+            <option value="">— Ente propio —</option>
+            {{#each plantillas}}<option value="{{key}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}
+          </select>
+          <button type="button" data-action="plantilla" data-tooltip="Sustituye características y pruebas por las del ente elegido"><i class="fa-solid fa-wand-magic-sparkles"></i> Aplicar plantilla</button>
+        </div>
+        {{#if phasmo}}
+        <div class="ph-pruebas">{{#each phasmoPruebas}}<span class="ph-ev {{#if forzada}}forzada{{/if}}" data-tooltip="{{label}}{{#if forzada}} (garantizada){{/if}}"><img src="{{img}}" alt="">{{label}}</span>{{/each}}</div>
+        {{/if}}
+        <div class="detv-grid-2 ph-textos">
+          <div class="detv-field"><label>Fortaleza</label><textarea name="system.fortaleza" rows="2">{{system.fortaleza}}</textarea></div>
+          <div class="detv-field"><label>Debilidad</label><textarea name="system.debilidad" rows="2">{{system.debilidad}}</textarea></div>
+          <div class="detv-field"><label>Pistas de comportamiento</label><textarea name="system.comportamiento" rows="2">{{system.comportamiento}}</textarea></div>
+          <div class="detv-field"><label>Velocidad en la caza</label><input type="text" name="system.velocidad" value="{{system.velocidad}}"></div>
+        </div>
+        <div class="ph-cordura {{#if cordura.puede}}peligro{{/if}}">
+          <span class="ph-label">Umbral de caza</span>
+          <input type="number" name="system.umbralCaza" value="{{system.umbralCaza}}" min="0" max="100"><span>%</span>
+          <div class="ph-bar"><div class="ph-fill" style="width: {{cordura.media}}%"></div><div class="ph-mark" style="left: {{cordura.umbral}}%"></div></div>
+          <span class="ph-estado">{{#if cordura.n}}EM media del grupo: <b>{{cordura.media}} %</b> · {{#if cordura.puede}}<b class="rojo">PUEDE INICIAR UNA CAZA</b>{{else}}aún no caza{{/if}}{{else}}Sin investigadores de jugadores{{/if}}</span>
+        </div>
+      </div>
+
+      <h3 class="detv-h"><span>Características</span>
+        <span class="detv-h-btns">
+          <button type="button" class="detv-mini-btn" data-action="abrirCompendio" data-pack="caracteristicas"><i class="fa-solid fa-book"></i></button>
+          <button type="button" class="detv-mini-btn" data-action="crearItem" data-type="caracteristica"><i class="fa-solid fa-plus"></i></button>
+        </span>
+      </h3>
+      {{#if avisoCaracteristicas}}<p class="detv-aviso">El manual recomienda elegir al menos tres características.</p>{{/if}}
+      <ul class="detv-cards">
+        {{#each caracteristicas}}
+        <li class="card-car" data-item-id="{{id}}" draggable="true">
+          <img src="{{img}}" alt="" data-action="editarItem">
+          <div><b data-action="editarItem">{{name}}</b>{{#if efecto}}<p>{{efecto}}</p>{{/if}}</div>
+          <a class="del" data-action="borrarItem"><i class="fa-solid fa-xmark"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+
+      <h3 class="detv-h"><span>Pruebas que deja</span>
+        <span class="detv-recuento">{{recuento.obtenidas}}/{{recuento.total}} obtenidas · <b>+{{recuento.subs}} subs</b></span>
+        <span class="detv-h-btns">
+          <button type="button" class="detv-mini-btn" data-action="abrirCompendio" data-pack="pruebas"><i class="fa-solid fa-book"></i></button>
+          <button type="button" class="detv-mini-btn" data-action="crearItem" data-type="prueba"><i class="fa-solid fa-plus"></i></button>
+        </span>
+      </h3>
+      {{#if avisoPruebas}}<p class="detv-aviso">El manual recomienda al menos tres pruebas.</p>{{/if}}
+      <ul class="detv-pruebas">
+        {{#each pruebas}}
+        <li class="prueba tipo-{{tipoKey}} {{#if obtenida}}obtenida{{/if}}" data-item-id="{{id}}" draggable="true">
+          <img src="{{img}}" alt="" data-action="editarItem">
+          <div class="p-info">
+            <b data-action="editarItem">{{name}}</b> <span class="p-tipo">{{tipo}} · {{subs}} subs</span>
+            {{#if manifestacion}}<p class="p-man">{{manifestacion}}</p>{{/if}}
+            {{#if gadgets}}<p class="p-gad"><i class="fa-solid fa-satellite-dish"></i> {{gadgets}}</p>{{/if}}
+          </div>
+          {{#if clave}}<a class="p-revelar" data-action="revelar" data-tooltip="Marcar en el diario del canal (lo verán los jugadores)"><i class="fa-solid fa-book-open-reader"></i></a>{{/if}}
+          <button type="button" class="p-toggle" data-action="prueba" data-tooltip="Marcar como obtenida">{{#if obtenida}}<i class="fa-solid fa-circle-check"></i>{{else}}<i class="fa-regular fa-circle"></i>{{/if}} {{obtenidaLabel}}</button>
+          <a class="del" data-action="borrarItem"><i class="fa-solid fa-xmark"></i></a>
+        </li>
+        {{/each}}
+      </ul>
+
+      <div class="detv-fraude">
+        <label class="chk"><input type="checkbox" name="system.fraude" {{#if system.fraude}}checked{{/if}}> Es un fraude (Giro Chungo™)</label>
+        {{#if system.fraude}}
+        <label class="chk"><input type="checkbox" name="system.fraudeDescubierto" {{#if system.fraudeDescubierto}}checked{{/if}}> Destapado por el grupo</label>
+        <label>Subs por destaparlo <input type="number" name="system.subsFraude" value="{{system.subsFraude}}" step="10"></label>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="tab {{tab.trasfondo.cssClass}}" data-group="primary" data-tab="trasfondo">
+      <p class="detv-hint">¿Cuánto tiempo lleva vagando? ¿Tuvo una muerte violenta? ¿Llegó del inframundo? ¿Qué le impide avanzar?</p>
+      <h3 class="detv-h"><span>Trasfondo</span></h3>
+      <div class="detv-paper">{{formInput systemFields.trasfondo name="system.trasfondo" value=system.trasfondo enriched=enriched.trasfondo toggled=true}}</div>
+      <h3 class="detv-h"><span>Debilidades</span></h3>
+      <div class="detv-paper">{{formInput systemFields.debilidades name="system.debilidades" value=system.debilidades enriched=enriched.debilidades toggled=true}}</div>
+      <h3 class="detv-h"><span>Notas del productor</span></h3>
+      <div class="detv-paper lined">{{formInput systemFields.notas name="system.notas" value=system.notas enriched=enriched.notas toggled=true}}</div>
+    </div>
+
+    <div class="tab {{tab.control.cssClass}}" data-group="primary" data-tab="control">
+      <div class="detv-control">
+        <div class="detv-caza-btns">
+          <button type="button" class="detv-big-btn caza" data-action="iniciarCaza"><i class="fa-solid fa-person-running"></i> Iniciar caza ({{duracionCaza}} s)</button>
+          <button type="button" class="detv-big-btn" data-action="terminarCaza"><i class="fa-solid fa-stop"></i> Terminar caza</button>
+        </div>
+        <p class="detv-hint">Muestra a todos los jugadores la alerta de caza, con cuenta atrás y opciones (esconderse, huir, silencio, protección).</p>
+        <button type="button" class="detv-big-btn caza" data-action="caza"><i class="fa-solid fa-skull"></i> Encuentro inevitable (1d6)</button>
+        <p class="detv-hint">El productor lanza 1d6: 1 el investigador escapa ileso · 2-3 pierde EM · 4-6 el ente consigue su objetivo.</p>
+        <div class="detv-fx-grid">
+          <button type="button" data-action="drenaje"><i class="fa-solid fa-brain"></i> Pérdida colectiva de EM</button>
+          <button type="button" data-action="evento"><i class="fa-solid fa-ghost"></i> Evento paranormal (1d12)</button>
+        </div>
+        <h3 class="detv-h"><span>Efectos ambientales para la mesa</span></h3>
+        <div class="detv-fx-grid">
+          {{#each efectos}}<button type="button" data-action="fx" data-fx="{{k}}"><i class="{{icon}}"></i> {{label}}</button>{{/each}}
+        </div>
+        <p class="detv-hint">Se reproducen en la pantalla de todos los jugadores. Cada jugador puede suavizarlos en los ajustes.</p>
+      </div>
+    </div>
+  </section>
+</div>

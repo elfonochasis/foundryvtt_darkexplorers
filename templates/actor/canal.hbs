@@ -1,0 +1,120 @@
+<div class="detv-sheet detv-canal nivel-{{nivelKey}}">
+  <header class="yv-head">
+    <div class="yv-logo"><img src="{{detvIcon 'tv'}}" alt=""><span>You<b>Video</b></span><small>Studio</small></div>
+    <div class="yv-avatar" {{#if editable}}data-action="editarImagen"{{/if}}><img src="{{actor.img}}" alt=""></div>
+    <div class="yv-title">
+      <input type="text" name="name" value="{{actor.name}}" class="yv-name">
+      <input type="text" name="system.lema" value="{{system.lema}}" placeholder="Historias paranormales cada quince días en la red" class="yv-lema">
+    </div>
+    <div class="yv-badge nivel-{{nivelKey}}">{{nivel.label}}</div>
+  </header>
+
+  <nav class="tabs detv-tabs yv-tabs" data-group="primary">
+    {{#each tabs}}<a class="{{cssClass}}" data-action="tab" data-group="primary" data-tab="{{id}}"><i class="{{icon}}"></i> {{label}}</a>{{/each}}
+  </nav>
+
+  <section class="detv-scroll">
+    {{!-- ======================= ESTUDIO ======================= --}}
+    <div class="tab {{tab.estudio.cssClass}}" data-group="primary" data-tab="estudio">
+      <div class="yv-counter">
+        <span class="yv-counter-label">Suscriptores</span>
+        <div class="yv-digits">{{#each digitos}}<span>{{this}}</span>{{/each}}</div>
+        {{#if isGM}}<input type="number" class="yv-subs-input" name="system.suscriptores" value="{{system.suscriptores}}" data-tooltip="Ajuste manual">{{/if}}
+      </div>
+
+      <div class="yv-progress">
+        <div class="yv-bar"><div class="yv-fill" style="width: {{system.progreso}}%"></div>
+          {{#each metas}}<span class="yv-meta {{#if alcanzada}}ok{{/if}}" style="left: {{pos}}%" data-tooltip="{{subs}}: {{texto}}"></span>{{/each}}
+        </div>
+        <div class="yv-marks"><span style="left:0">50</span><span style="left:50%">500 · afiliado</span><span style="left:100%">2k · partner</span></div>
+        {{#if system.siguiente}}<p class="detv-hint">Siguiente hito: {{system.siguiente}} suscriptores.</p>{{else}}<p class="detv-hint">¡Partner! El dinero ya no es problema: gadgets sin límite.</p>{{/if}}
+      </div>
+
+      <div class="yv-grid">
+        <div class="yv-panel">
+          <h4><i class="fa-solid fa-bullseye"></i> Motivación del grupo</h4>
+          <textarea name="system.motivacion" rows="3" placeholder="Experiencias pasadas, curiosidad, fama, destapar fraudes…">{{system.motivacion}}</textarea>
+          <h4><i class="fa-solid fa-flag-checkered"></i> Metas intermedias <a class="yv-add" data-action="nuevaMeta"><i class="fa-solid fa-plus"></i></a></h4>
+          <ul class="yv-metas">
+            {{#each metas}}
+            <li class="{{#if alcanzada}}ok{{/if}}">
+              <input type="checkbox" name="system.metas.{{i}}.alcanzada" {{#if alcanzada}}checked{{/if}}>
+              <input type="number" name="system.metas.{{i}}.subs" value="{{subs}}" class="n">
+              <input type="text" name="system.metas.{{i}}.texto" value="{{texto}}">
+              <a data-action="borrarMeta" data-index="{{i}}"><i class="fa-solid fa-xmark"></i></a>
+            </li>
+            {{else}}<li class="vacio">Regla opcional: añadid metas como una colaboración a los 350 subs.</li>{{/each}}
+          </ul>
+        </div>
+        <div class="yv-panel">
+          <h4><i class="fa-solid fa-users"></i> Equipo de investigación</h4>
+          <ul class="yv-miembros">
+            {{#each miembros}}<li class="{{#if muerto}}muerto{{/if}}"><img src="{{img}}" alt=""><div><b>{{name}}</b><small>{{arq}}</small></div><span>PV {{pv}}</span><span>EM {{em}}</span></li>
+            {{else}}<li class="vacio">Aún no hay investigadores.</li>{{/each}}
+          </ul>
+          {{#if isGM}}
+          <div class="yv-actions">
+            <button type="button" class="yv-publicar" data-action="publicar"><i class="fa-solid fa-upload"></i> Publicar episodio</button>
+            {{#unless esActivo}}<button type="button" data-action="activar"><i class="fa-solid fa-star"></i> Usar como canal activo</button>{{/unless}}
+          </div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    {{!-- ======================= DIARIO ======================= --}}
+    <div class="tab {{tab.diario.cssClass}}" data-group="primary" data-tab="diario">
+      <div class="detv-diario">
+        <div class="diario-page izq">
+          <h4>Caso en curso</h4>
+          <input type="text" name="system.casoActual" value="{{system.casoActual}}" placeholder="Nombre del caso / emplazamiento">
+          <p class="detv-hint">Pulsa una prueba para rodearla (confirmada) y otra vez para tacharla (descartada). Todo el grupo comparte este diario.</p>
+          <ul class="diario-pruebas">
+            {{#each diario}}
+            <li class="estado-{{estado}} tipo-{{tipo}} {{#if relevante}}relevante{{/if}}" data-action="diario" data-clave="{{key}}" data-tooltip="{{tipoLabel}}{{#if relevante}} · cuenta para identificar el ente{{/if}}">
+              <img src="{{img}}" alt=""><span>{{label}}</span>
+            </li>
+            {{/each}}
+          </ul>
+          <div class="diario-foot">Confirmadas: <b>{{confirmadas}}</b> <a data-action="limpiarDiario"><i class="fa-solid fa-eraser"></i> Nuevo caso</a></div>
+        </div>
+        <div class="diario-page der">
+          <h4>Entes compatibles <small>({{deduccion.n}}/{{deduccion.total}})</small></h4>
+          {{#if deduccion.filtrado}}
+          <ul class="diario-entes">
+            {{#each deduccion.entes}}
+            <li class="{{#if sel}}sel{{/if}}" data-action="hipotesis" data-key="{{key}}" data-tooltip="Marcar como hipótesis del grupo">
+              <span class="ente-nombre">{{name}}</span>
+              <span class="ente-ev">{{#each pruebas}}<img class="{{#if conf}}conf{{/if}}" src="{{img}}" alt="" data-tooltip="{{label}}">{{/each}}</span>
+            </li>
+            {{else}}<li class="vacio">Ningún ente encaja. ¿Una prueba mal anotada… o un fraude?</li>{{/each}}
+          </ul>
+          {{else}}<p class="detv-hint">Rodea o tacha pruebas (las que tienen punto cuentan para identificar entes al estilo Phasmophobia) y aquí aparecerán los candidatos.</p>{{/if}}
+          <div class="diario-hipo">Hipótesis: <b>{{#if hipotesis}}{{hipotesis.name}}{{else}}—{{/if}}</b></div>
+          <h4>Notas de la investigación</h4>
+          <div class="detv-paper lined">{{formInput systemFields.notasCaso name="system.notasCaso" value=system.notasCaso enriched=enriched.notasCaso toggled=true}}</div>
+        </div>
+      </div>
+    </div>
+
+    {{!-- ======================= EPISODIOS ======================= --}}
+    <div class="tab {{tab.episodios.cssClass}}" data-group="primary" data-tab="episodios">
+      <div class="yv-total">Suscriptores ganados con episodios: <b>{{totalSubsEpisodios}}</b></div>
+      <ul class="yv-episodios">
+        {{#each episodios}}
+        <li class="{{#if censurado}}censurado{{/if}}">
+          <div class="ep-thumb"><i class="fa-solid fa-play"></i><span>{{fecha}}</span></div>
+          <div class="ep-body">
+            <b>{{titulo}}</b>
+            <small>{{tipoLabel}}{{#if fantasma}} · {{fantasma}}{{/if}}</small>
+            <small>{{circ}} circunstanciales · {{conc}} concluyentes{{#if extra}} · +{{extra}} extra{{/if}}</small>
+            {{#if notas}}<small class="ep-notas">{{notas}}</small>{{/if}}
+          </div>
+          <div class="ep-subs">{{#if censurado}}<span class="censura">RETIRADO</span>{{else}}+{{subs}}{{/if}}</div>
+          {{#if ../isGM}}<a data-action="borrarEpisodio" data-index="{{i}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{else}}<li class="vacio">Todavía no habéis publicado ningún episodio.</li>{{/each}}
+      </ul>
+    </div>
+  </section>
+</div>

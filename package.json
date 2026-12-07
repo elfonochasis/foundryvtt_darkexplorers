@@ -1,0 +1,20 @@
+{
+  "name": "foundryvtt-darkexplorers",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Sistema Dark Explorers TV (DETV) para Foundry VTT",
+  "type": "module",
+  "license": "CC-BY-NC-SA-4.0",
+  "scripts": {
+    "icons": "node tools/icons.cjs",
+    "packs": "node tools/build-packs.mjs",
+    "check": "node tools/check.mjs",
+    "build": "npm run packs && npm run check",
+    "manifest": "node tools/manifest.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.0",
+    "@iconify-json/game-icons": "^1.2.0",
+    "handlebars": "^4.7.8"
+  }
+}

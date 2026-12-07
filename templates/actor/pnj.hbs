@@ -1,0 +1,45 @@
+<div class="detv-sheet detv-pnj">
+  <div class="detv-grain"></div>
+  <header class="detv-head">
+    <div class="detv-polaroid" {{#if editable}}data-action="editarImagen"{{/if}}>
+      <img src="{{actor.img}}" alt="{{actor.name}}">
+      <span class="pol-cap">TESTIGO</span>
+    </div>
+    <div class="detv-folder">
+      <div class="folder-tab">DECLARACIÓN DE TESTIGO</div>
+      <span class="tape t1"></span>
+      <div class="detv-field big"><label>Nombre</label><input type="text" name="name" value="{{actor.name}}"></div>
+      <div class="detv-grid-2">
+        <div class="detv-field"><label>Papel en el caso</label><input type="text" name="system.rol" value="{{system.rol}}" placeholder="Vecina, sereno, propietario…"></div>
+        <div class="detv-field"><label>Actitud</label><input type="text" name="system.actitud" value="{{system.actitud}}" placeholder="Colabora, miente, aterrada…"></div>
+      </div>
+      <div class="detv-field"><label>Lo que sabe</label><input type="text" name="system.sabe" value="{{system.sabe}}"></div>
+    </div>
+  </header>
+
+  <section class="detv-scroll">
+    <div class="detv-tags small">
+      {{#each atributos}}
+      <div class="detv-tag">
+        <span class="tag-hole"></span>
+        <div class="tag-abbr">{{abbr}}</div>
+        <button type="button" class="tag-value" data-action="tirar" data-atributo="{{key}}">{{signo}}</button>
+        {{#if ../editable}}<input class="tag-input" type="number" name="system.atributos.{{key}}" value="{{valor}}" min="-1" max="3">{{/if}}
+      </div>
+      {{/each}}
+      <div class="detv-tag pv">
+        <span class="tag-hole"></span>
+        <div class="tag-abbr">PV</div>
+        <div class="tag-pv"><input type="number" name="system.pv.value" value="{{system.pv.value}}"> / <input type="number" name="system.pv.max" value="{{system.pv.max}}"></div>
+      </div>
+    </div>
+    <h3 class="detv-h"><span>Descripción</span></h3>
+    <div class="detv-paper">{{formInput systemFields.descripcion name="system.descripcion" value=system.descripcion enriched=enriched.descripcion toggled=true}}</div>
+    <h3 class="detv-h"><span>Notas del productor</span></h3>
+    <div class="detv-paper lined">{{formInput systemFields.notas name="system.notas" value=system.notas enriched=enriched.notas toggled=true}}</div>
+    {{#if gadgets.length}}
+    <h3 class="detv-h"><span>Objetos</span></h3>
+    <ul class="detv-cards">{{#each gadgets}}<li data-item-id="{{id}}"><img src="{{img}}" alt=""><b data-action="editarItem">{{name}}</b><a class="del" data-action="borrarItem"><i class="fa-solid fa-xmark"></i></a></li>{{/each}}</ul>
+    {{/if}}
+  </section>
+</div>

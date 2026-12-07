@@ -1,0 +1,25 @@
+<div class="detv-card detv-episodio">
+  <div class="ep-video"><i class="fa-solid fa-play"></i><span class="ep-live">NUEVO</span><span class="ep-tipo">{{tipo}}</span></div>
+  <h4>{{episodio.titulo}}</h4>
+  <p class="dc-sub">{{canal.name}} · {{episodio.fecha}}{{#if episodio.fantasma}} · {{episodio.fantasma}}{{/if}}</p>
+  {{#if episodio.censurado}}
+  <div class="dc-stamp pifia">RETIRADO</div>
+  <p class="dc-texto">Los filtros de la plataforma han bloqueado el vídeo por su contenido. No suma suscriptores.</p>
+  {{else}}
+  <ul class="ep-stats">
+    <li><b>{{episodio.circ}}</b> pruebas circunstanciales</li>
+    <li><b>{{episodio.conc}}</b> pruebas concluyentes</li>
+    {{#if fraude}}<li><b>Fraude destapado</b></li>{{/if}}
+    {{#if episodio.extra}}<li><b>+{{episodio.extra}}</b> por espectacularidad</li>{{/if}}
+  </ul>
+  {{#if identificacion}}<div class="ep-ident {{#if identificacion.acierto}}ok{{else}}ko{{/if}}">
+    {{#if identificacion.acierto}}<i class="fa-solid fa-check"></i> ¡Ente identificado! Era <b>{{identificacion.real}}</b> (+{{identificacion.bonus}})
+    {{else}}<i class="fa-solid fa-xmark"></i> Dijisteis <b>{{identificacion.hipotesis}}</b>… pero era <b>{{identificacion.real}}</b>{{/if}}</div>{{/if}}
+  <div class="ep-subs">+{{episodio.subs}} <small>suscriptores</small></div>
+  {{/if}}
+  <p class="ep-total">{{antes}} → <b>{{despues}}</b></p>
+  {{#if subida}}<div class="ep-nivel nivel-{{nivelKey}}"><i class="fa-solid fa-trophy"></i> ¡El canal alcanza el estatus de <b>{{subida.label}}</b>!
+    {{#if (detvEq nivelKey "afiliado")}}Cada investigador puede elegir un gadget extra.{{/if}}
+    {{#if (detvEq nivelKey "partner")}}Gadgets ilimitados de cualquier lista.{{/if}}</div>{{/if}}
+  {{#each nuevasMetas}}<div class="ep-meta"><i class="fa-solid fa-flag-checkered"></i> Meta alcanzada ({{subs}}): {{texto}}</div>{{/each}}
+</div>

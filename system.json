@@ -1,0 +1,266 @@
+{
+  "id": "dark-explorers",
+  "title": "Dark Explorers TV (DETV)",
+  "description": "Sistema no oficial para jugar a Dark Explorers TV (DETV), el juego narrativo de terror paranormal de Jesús Muñoz / perversod20. Investigadores, fantasmas, Puntos de Escalofrío, fases del ente, gadgets, canal de YouVideo y compendios completos.",
+  "version": "1.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351"
+  },
+  "authors": [
+    {
+      "name": "Jesús Muñoz (juego original, perversod20)",
+      "url": "https://perversod20.cc/darkexplorers"
+    },
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "esmodules": [
+    "module/detv.mjs"
+  ],
+  "styles": [
+    "styles/detv.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "investigador": {
+        "htmlFields": [
+          "biografia",
+          "notas"
+        ]
+      },
+      "fantasma": {
+        "htmlFields": [
+          "trasfondo",
+          "debilidades",
+          "notas"
+        ]
+      },
+      "pnj": {
+        "htmlFields": [
+          "descripcion",
+          "notas"
+        ]
+      },
+      "canal": {
+        "htmlFields": [
+          "notasCaso"
+        ]
+      }
+    },
+    "Item": {
+      "gadget": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "arquetipo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "caracteristica": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "prueba": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "reglas",
+      "label": "DETV · Manual de referencia",
+      "type": "JournalEntry",
+      "path": "packs/reglas",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "aventuras",
+      "label": "DETV · Casos y aventuras",
+      "type": "JournalEntry",
+      "path": "packs/aventuras",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "arquetipos",
+      "label": "DETV · Arquetipos",
+      "type": "Item",
+      "path": "packs/arquetipos",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gadgets",
+      "label": "DETV · Gadgets",
+      "type": "Item",
+      "path": "packs/gadgets",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "caracteristicas",
+      "label": "DETV · Características de fantasmas",
+      "type": "Item",
+      "path": "packs/caracteristicas",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "pruebas",
+      "label": "DETV · Pruebas paranormales",
+      "type": "Item",
+      "path": "packs/pruebas",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "investigadores",
+      "label": "DETV · Investigadores pregenerados",
+      "type": "Actor",
+      "path": "packs/investigadores",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiario",
+      "label": "DETV · Bestiario (Expedientes X)",
+      "type": "Actor",
+      "path": "packs/bestiario",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "entes",
+      "label": "DETV · Entes (estilo Phasmophobia)",
+      "type": "Actor",
+      "path": "packs/entes",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "pnj",
+      "label": "DETV · Personajes no jugadores",
+      "type": "Actor",
+      "path": "packs/pnj",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "canales",
+      "label": "DETV · Canal de YouVideo",
+      "type": "Actor",
+      "path": "packs/canales",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas",
+      "label": "DETV · Tablas aleatorias",
+      "type": "RollTable",
+      "path": "packs/tablas",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "macros",
+      "label": "DETV · Macros",
+      "type": "Macro",
+      "path": "packs/macros",
+      "system": "dark-explorers",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Dark Explorers TV",
+      "sorting": "m",
+      "color": "#2a0c0c",
+      "packs": [
+        "reglas",
+        "aventuras",
+        "arquetipos",
+        "gadgets",
+        "pruebas",
+        "caracteristicas",
+        "investigadores",
+        "bestiario",
+        "entes",
+        "pnj",
+        "canales",
+        "tablas",
+        "macros"
+      ]
+    }
+  ],
+  "socket": true,
+  "initiative": "1d6",
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "pv",
+  "secondaryTokenAttribute": "em",
+  "background": "systems/dark-explorers/assets/art/portada.webp",
+  "license": "LICENSE.txt",
+  "readme": "https://github.com/elfonochasis/foundryvtt_darkexplorers#readme",
+  "url": "https://github.com/elfonochasis/foundryvtt_darkexplorers",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/download/dark-explorers.zip",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_darkexplorers/issues",
+  "changelog": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases"
+}

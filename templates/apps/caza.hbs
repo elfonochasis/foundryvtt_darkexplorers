@@ -1,0 +1,18 @@
+<div class="caza-vineta"></div>
+<div class="caza-panel">
+  <div class="caza-titulo">{{#if isGM}}CAZA EN CURSO{{else}}¡ESTÁ CAZANDO!{{/if}}</div>
+  {{#if fantasma}}<div class="caza-sub">{{fantasma}}</div>{{/if}}
+  <div class="caza-tiempo">00:30</div>
+  {{#if isGM}}
+    <ul class="caza-respuestas"><li class="vacio">Esperando reacciones de los investigadores…</li></ul>
+    <div class="caza-gm-btns"><button type="button" data-caza="terminar"><i class="fa-solid fa-stop"></i> Terminar la caza</button></div>
+  {{else}}
+    {{#if actor}}
+    <p class="caza-hint">{{actor.name}}, ¿qué haces?</p>
+    <div class="caza-opciones">
+      {{#each opciones}}<button type="button" data-caza="{{accion}}" data-atributo="{{atributo}}" data-label="{{label}}" data-tooltip="{{hint}}"><i class="{{icon}}"></i> {{label}}</button>{{/each}}
+    </div>
+    {{else}}<p class="caza-hint">Asigna un investigador a tu usuario para poder reaccionar.</p>{{/if}}
+    <a class="caza-cerrar" data-caza="cerrar">Ocultar</a>
+  {{/if}}
+</div>

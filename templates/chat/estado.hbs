@@ -1,0 +1,12 @@
+<div class="detv-card detv-estado est-{{clase}}">
+  <header class="dc-head">
+    {{#if actor}}<img src="{{actor.img}}" alt="">{{/if}}
+    <div><span class="dc-kicker">Constantes vitales</span><h4>{{titulo}}</h4></div>
+  </header>
+  <p class="dc-texto">{{{texto}}}</p>
+  {{#if mitigar}}{{#unless panico}}<footer class="dc-btns"><button type="button" data-owner-only data-detv-action="mitigar"><i class="fa-solid fa-snowflake"></i> Mitigar (1 PdE del grupo)</button></footer>{{/unless}}{{/if}}
+  {{#if panico}}<footer class="dc-btns">
+    {{#if mitigar}}<button type="button" data-owner-only data-detv-action="mitigar"><i class="fa-solid fa-snowflake"></i> Mitigar (1 PdE)</button>{{/if}}
+    <button type="button" class="peligro" data-owner-only data-detv-action="panico"><i class="fa-solid fa-person-running"></i> Tirar en la tabla de pánico</button>
+  </footer>{{/if}}
+</div>

@@ -1,0 +1,72 @@
+# Dark Explorers TV (DETV) para Foundry VTT
+
+Sistema **no oficial** para jugar a *Dark Explorers TV*, el juego narrativo de terror paranormal de **Jesús Muñoz / perversod20** ([perversod20.cc/darkexplorers](https://perversod20.cc/darkexplorers)). Estética de expediente policial y cámara de visión nocturna, a medio camino entre Phasmophobia y Expediente Warren.
+
+## Instalación
+
+En Foundry VTT **v13**: *Configuración → Sistemas de juego → Instalar sistema*. Pega esta URL en **URL del manifiesto**:
+
+```
+https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/download/system.json
+```
+
+Cada cambio publicado en `main` genera automáticamente una versión nueva, así que Foundry ofrecerá la actualización desde la lista de sistemas.
+
+## Qué incluye
+
+**Fichas**
+- **Investigador:** atributos en etiquetas de evidencia, PV como electrocardiograma, EM como medidor EMF, rasgos del arquetipo que se invocan en el chat, y equipo con límites según el nivel del canal y usos de los consumibles.
+- **Fantasma:** fases (aturdimiento, alerta y caza), nivel de actividad, filtros de cámara (térmica y nocturna) y plantillas de 30 entes al estilo Phasmophobia.
+  - Muestra el umbral de caza frente a la EM media del grupo y las pruebas obtenidas con su recuento de suscriptores.
+  - La sala de control incluye caza interactiva, pérdida colectiva de EM, eventos aleatorios y efectos para toda la mesa.
+- **Canal de YouVideo:** contador de suscriptores, progreso a afiliado y partner, metas intermedias y diario compartido de pruebas.
+  - El diario deduce automáticamente los **entes compatibles** y permite marcar la hipótesis del grupo.
+  - Al publicar el episodio se calculan los suscriptores, incluido el bonus por identificar al ente.
+- **PNJ / Testigo** y fichas de objeto: gadget, arquetipo, característica y prueba.
+
+**Reglas automatizadas:**
+- Tiradas 1d6 con pifia y crítico, ventaja y desventaja, y tiradas enfrentadas.
+- PV y EM derivados, pérdida de EM que se puede mitigar con PdE, tabla de pánico e inconsciencia.
+- Encuentros en fase de caza y fantasmas aleatorios.
+- Puntos de Escalofrío compartidos en un panel sincronizado, y cambio de fase gastando PdE.
+
+**Gadgets interactivos:**
+- El EMF da una lectura de 1 a 5.
+- El dispositivo de respuesta binaria y las varillas tienen LEDs de SÍ y NO que enciende el productor.
+- El productor revela desde el chat lo que registran la grabadora, el spiritbox, el libro de escritura automática y el termómetro.
+- Consumibles con usos: sal, crucifijo, incienso, pastillas, cámara de fotos y velas.
+
+**Para la mesa:**
+- **Caza interactiva:** alerta con cuenta atrás, latidos y opciones para cada jugador.
+- **Reloj REC** visible para todos.
+- **Chat del directo**, con espectadores ficticios que reaccionan a lo que pasa.
+- Efectos sincronizados con sonido sintetizado: parpadeo, interferencia, escalofrío, golpe, EMF y caza. Hay un modo suave para la fotosensibilidad.
+- Atajos de teclado y colores de dados para *Dice So Nice*.
+
+**Compendios:**
+- Manual de referencia con guía de uso.
+- El caso «Canción de cuna».
+- Contenido de juego: 6 arquetipos, 39 gadgets, 12 características y 14 pruebas.
+- Personajes: 6 investigadores pregenerados, 5 PNJ y 2 canales.
+- Fantasmas: bestiario con Mr. Karussell y 8 expedientes originales, más 30 entes al estilo Phasmophobia.
+- 13 tablas aleatorias y 24 macros.
+
+## Desarrollo
+
+```bash
+npm install
+npm run icons    # regenera los iconos SVG desde game-icons.net (solo si cambias tools/icons.cjs)
+npm run build    # genera packs-src/ y compila los compendios en packs/, y lanza las comprobaciones
+```
+
+El contenido de los compendios vive en `tools/content/` y en `module/data/phasmo.mjs`; `packs/` y `packs-src/` se generan y no se versionan. Para probar en local, enlaza la carpeta del repositorio como `Data/systems/dark-explorers` tras ejecutar `npm run build`.
+
+La acción `.github/workflows/release.yml` compila, comprueba, numera la versión como `MAJOR.MINOR.<nº de ejecución>` y publica una release con `system.json` y `dark-explorers.zip`. Para cambiar de serie (por ejemplo, a 1.2.x), edita `version` en `system.json`.
+
+## Licencia y créditos
+
+- Juego original: *Dark Explorers TV* © Jesús Muñoz (perversod20), licencia **CC BY-NC-SA 4.0**. «Canción de cuna», de Ángel Delgado Rodríguez. Las ilustraciones proceden del manual (stock de pexels.com).
+- Esta adaptación se distribuye bajo la misma licencia **CC BY-NC-SA 4.0**.
+- *Phasmophobia* es una marca de Kinetic Games. Los entes «estilo Phasmophobia» son una adaptación no oficial con textos propios.
+- Iconos: [game-icons.net](https://game-icons.net) (Lorc, Delapouite y otros), CC BY 3.0, recoloreados.
+- Fuentes: Special Elite, Courier Prime y VT323 (SIL OFL 1.1).
