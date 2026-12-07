@@ -2,7 +2,7 @@
  * Herramientas de mesa: caza interactiva, reloj REC, chat del directo, drenaje colectivo y eventos.
  */
 import { DETV, SYSTEM_ID, SOCKET } from "./config.mjs";
-import { setting, render, formDialog, gmIds, esc, isResponsibleGM, audioCtx, volume } from "./util.mjs";
+import { setting, render, formDialog, gmIds, esc, isResponsibleGM, audioCtx, volume, opt } from "./util.mjs";
 import * as fx from "./fx.mjs";
 import { EVENTOS } from "./data/phasmo.mjs";
 import { canalActivo } from "./canal.mjs";
@@ -41,6 +41,7 @@ export const caza = {
 
   iniciar({ duracion = 30, fantasma = "" } = {}) {
     if (!game.user.isGM) return;
+    if (!opt("cazaInteractiva")) return ui.notifications.info("La alerta de caza interactiva está desactivada en «Reglas opcionales y extras».");
     const data = { type: "caza", op: "start", fin: Date.now() + duracion * 1000, fantasma };
     game.socket.emit(SOCKET, data);
     this.mostrar(data);
@@ -156,7 +157,7 @@ export function tiempoGrabado() {
 }
 
 export async function rec(op) {
-  if (!game.user.isGM) return;
+  if (!game.user.isGM || !opt("relojREC")) return;
   if (op === "toggle") op = grabando() ? "pausa" : "play";
   if (op === "play" && !grabando()) await game.settings.set(SYSTEM_ID, "recInicio", Date.now());
   if (op === "pausa" && grabando()) {
@@ -175,7 +176,7 @@ const fmt = ms => {
 };
 
 export function renderOSD() {
-  const visible = setting("mostrarOSD") && (grabando() || setting("recAcumulado") > 0 || setting("directo"));
+  const visible = opt("relojREC") && setting("mostrarOSD") && (grabando() || setting("recAcumulado") > 0 || setting("directo"));
   if (!visible) { osd?.remove(); osd = null; clearInterval(osdTimer); osdTimer = null; return; }
   if (!osd) {
     osd = document.createElement("div");
@@ -190,7 +191,7 @@ export function renderOSD() {
     osd.classList.toggle("directo", setting("directo"));
     osd.innerHTML = `<span class="osd-rec"><i></i>${on ? "REC" : "PAUSA"}</span><span class="osd-time">${fmt(tiempoGrabado())}</span>
       ${canal ? `<span class="osd-canal">${esc(canal.name)}</span>` : ""}
-      ${setting("directo") ? `<span class="osd-live">EN DIRECTO</span><span class="osd-viewers"><i class="fa-solid fa-eye"></i> ${directo.espectadores.toLocaleString("es-ES")}</span>` : ""}
+      ${directo.activo() ? `<span class="osd-live">EN DIRECTO</span><span class="osd-viewers"><i class="fa-solid fa-eye"></i> ${directo.espectadores.toLocaleString("es-ES")}</span>` : ""}
       <span class="osd-bat"><b></b><b></b><b></b></span>`;
     if (game.user.isGM) osd.dataset.tooltip = "Clic: grabar / pausar";
   };
@@ -222,7 +223,7 @@ const COMENTARIOS = {
 export const directo = {
   el: null, timer: null, espectadores: 0,
 
-  activo() { return setting("directo") && setting("mostrarDirecto"); },
+  activo() { return opt("directoChat") && setting("directo") && setting("mostrarDirecto"); },
 
   render() {
     if (!this.activo()) { this.el?.remove(); this.el = null; clearTimeout(this.timer); this.timer = null; return; }
@@ -298,7 +299,7 @@ export const directo = {
 /* ============================================================ */
 
 export async function drenaje() {
-  if (!game.user.isGM) return;
+  if (!game.user.isGM || !opt("herramientasProductor")) return;
   const data = await formDialog({
     title: "Pérdida colectiva de Estabilidad Mental",
     content: `<div class="detv-form">
@@ -338,10 +339,36 @@ export async function drenaje() {
 
 export async function eventoAleatorio() {
   if (!game.user.isGM) return;
+  if (!opt("eventosParanormales")) return ui.notifications.info("Los eventos paranormales están desactivados en «Reglas opcionales y extras».");
   const r = await new Roll("1d12").evaluate();
   const texto = EVENTOS[r.total - 1];
   return ChatMessage.create({
     whisper: gmIds(), rolls: [r], speaker: { alias: "Evento paranormal" }, sound: CONFIG.sounds.dice,
     content: `<div class="detv-card detv-evento"><header class="dc-head"><div><span class="dc-kicker">Solo productor · 1d12 = ${r.total}</span><h4>Evento paranormal</h4></div></header><p class="dc-texto">${esc(texto)}</p></div>`
   });
+}
+
+/* ============================================================ */
+/*  Recordatorio de actividad (el ente crece con el tiempo)      */
+/* ============================================================ */
+
+let _ultimoTramo = null;
+export function iniciarRecordatorios() {
+  if (!game.user.isGM) return;
+  setInterval(async () => {
+    const min = Number(opt("recordatorioMin")) || 0;
+    if (!min || !grabando() || !isResponsibleGM()) return;
+    const tramo = Math.floor(tiempoGrabado() / (min * 60000));
+    if (_ultimoTramo === null) { _ultimoTramo = tramo; return; }
+    if (tramo <= _ultimoTramo) return;
+    _ultimoTramo = tramo;
+    await ChatMessage.create({
+      whisper: gmIds(), speaker: { alias: "Recordatorio del productor" },
+      flags: { [SYSTEM_ID]: { card: "recordatorio", usado: {} } },
+      content: `<div class="detv-card detv-recordatorio"><header class="dc-head"><div><span class="dc-kicker">REC · ${tramo * min} min</span><h4>El ente se vuelve más activo</h4></div></header>
+        <p class="dc-texto">Cuanto más tiempo pasan en su zona, más interactúan y menos EM tienen, más activo debe estar el ente.</p>
+        <footer class="dc-btns"><button type="button" data-gm-only data-detv-action="rec-actividad"><i class="fa-solid fa-arrow-up"></i> +1 actividad</button>
+        ${opt("herramientasProductor") ? `<button type="button" data-gm-only data-detv-action="rec-drenaje"><i class="fa-solid fa-brain"></i> −EM colectiva</button>` : ""}</footer></div>`
+    });
+  }, 20000);
 }

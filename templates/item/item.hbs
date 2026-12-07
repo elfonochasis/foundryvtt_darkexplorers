@@ -25,7 +25,9 @@
         <label class="chk"><input type="checkbox" name="system.fuenteLuz" {{#if system.fuenteLuz}}checked{{/if}}> Fuente de luz</label>
         <label class="chk"><input type="checkbox" name="system.enMano" {{#if system.enMano}}checked{{/if}}> En mano</label>
         <label class="chk"><input type="checkbox" name="system.encendido" {{#if system.encendido}}checked{{/if}}> Encendido</label>
+        <label class="chk"><input type="checkbox" name="system.desplegado" {{#if system.desplegado}}checked{{/if}}> Desplegado</label>
       </div>
+      {{#if system.desplegado}}<div class="form-group stacked"><label>Ubicación</label><input type="text" name="system.ubicacion" value="{{system.ubicacion}}"></div>{{/if}}
       <div class="detv-grid-2">
         <div class="form-group"><label>Usos (0 = ilimitado)</label><input type="number" name="system.usos.value" value="{{system.usos.value}}" min="0" style="max-width:4em"> / <input type="number" name="system.usos.max" value="{{system.usos.max}}" min="0" style="max-width:4em"></div>
         <div class="form-group"><label>Cura EM al usarlo</label><input type="text" name="system.curaEM" value="{{system.curaEM}}" placeholder="p. ej. 1d3"></div>
@@ -65,6 +67,7 @@
       <div class="form-group stacked"><label>Se registra con</label><input type="text" name="system.gadgets" value="{{system.gadgets}}"></div>
       <div class="form-group stacked"><label>Ejemplos</label><input type="text" name="system.ejemplos" value="{{system.ejemplos}}"></div>
       <div class="form-group stacked"><label>Cómo se manifiesta en este caso</label><input type="text" name="system.manifestacion" value="{{system.manifestacion}}" placeholder="p. ej. El tiovivo de juguete suena solo"></div>
+      <div class="form-group"><label>Cuenta con</label><select name="system.modo">{{selectOptions opciones.modo selected=system.modo}}</select></div>
       {{#if item.actor}}<div class="form-group"><label>Obtenida</label><select name="system.obtenida">{{selectOptions opciones.obtenida selected=system.obtenida}}</select></div>{{/if}}
       {{/if}}
     </div>

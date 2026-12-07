@@ -170,8 +170,8 @@ ${table(["1d6", "Tipo de episodio", "El gancho", "Localización", "Encendiendo l
 <p>Pulsa el valor de un atributo o el botón <i>Usar</i> de un gadget. Aparece un diálogo para elegir atributo, ventaja/desventaja y tirada básica o enfrentada (<b>Mayús+clic</b> tira directamente). La tarjeta del chat muestra el sello del resultado y botones:</p>
 <ul><li><b>PdE → grupo / PdE → productor</b> (solo productor): mueve un PdE según el éxito o el fracaso.</li>
 <li><b>Repetir (1 PdE):</b> el grupo gasta un punto para repetir la tirada.</li>
-<li>El <b>medidor EMF</b> muestra una lectura de 1 a 5; con 4 o más es una prueba válida.</li>
-<li>El <b>DRB</b> y las <b>varillas</b> tienen LEDs SÍ/NO que enciende el productor. La <b>grabadora</b>, el <b>spiritbox</b>, el <b>libro</b> o el <b>termómetro</b> tienen un botón <i>Responder</i> para que el productor revele lo registrado.</li></ul>
+<li><b>Lecturas de los dispositivos:</b> cuando un investigador usa un gadget, la medición queda <i>pendiente</i> hasta que el productor la activa desde la tarjeta del chat: nivel EMF de 1 a 5, temperatura, LEDs SÍ/NO, la voz de la grabadora o del spiritbox, lo que capta una cámara o la reacción de un sensor. Con 4 o más en el EMF, o bajo cero en el termómetro, se lanza el efecto correspondiente.</li>
+<li><b>Registrar prueba:</b> desde cualquier lectura el productor puede marcar la prueba del ente como obtenida, pasar un PdE al grupo y anotarla en el diario.</li></ul>
 <p>Por defecto el atributo no se suma al dado en las tiradas básicas (el manual lo usa para modular el resultado). Hay una opción en los ajustes del sistema para sumarlo.</p>
 <h2>Daño, cordura y pánico</h2>
 <p>Usa los botones +/− de PV y EM. Al perder EM aparece una tarjeta con <i>Mitigar (1 PdE)</i>. Si la EM llega a 0, el investigador entra en pánico y puede tirar en la tabla: el resultado se aplica solo. Con PV a 0 queda inconsciente.</p>
@@ -185,6 +185,10 @@ ${table(["1d6", "Tipo de episodio", "El gancho", "Localización", "Encendiendo l
 <p>Contador de suscriptores, barra de progreso hasta afiliado y partner, metas intermedias, miembros, <b>diario del caso</b> compartido (rodea o tacha pruebas, como en el diario de Phasmophobia) e historial de episodios. <i>Publicar episodio</i> suma los subs de las pruebas obtenidas, permite marcar la censura de la plataforma y anuncia los cambios de nivel.</p>
 <h2>Panel de Puntos de Escalofrío</h2>
 <p>Se arrastra por su cabecera y se pliega. Los jugadores pueden gastar PdE del grupo. El productor mueve puntos, cambia fases, lanza efectos y genera casos o entes. Se muestra u oculta con el copo de nieve de los controles de tokens.</p>
+<h2>Dispositivos desplegados</h2>
+<p>En la pestaña Equipo, el botón <i class="fa-solid fa-location-dot"></i> despliega un gadget en una ubicación (cámara en un trípode, sensor de movimiento en el pasillo, sal en la puerta…). No ocupa las manos y aparece en la <b>Sala de control</b> del productor, que puede provocar una lectura en cualquier momento.</p>
+<h2>Sala de control del productor</h2>
+<p>Ventana solo para el productor (botón de la torre en los controles de tokens, panel de PdE o atajo de teclado): PV y EM de todo el grupo, <b>susurros</b> privados con efecto solo en la pantalla de ese jugador, fases y actividad de los entes, dispositivos desplegados y todas las herramientas.</p>
 <h2>Caza interactiva</h2>
 <p>Desde la sala de control del fantasma o el panel de PdE, <b>Iniciar caza</b> lanza en la pantalla de todos una alerta con cuenta atrás, latidos y parpadeo. Cada jugador elige qué hace (esconderse con PER, huir con CUE, contener la respiración con CON o usar una protección) y su tirada sale en el chat. El productor ve las reacciones y puede terminar la caza cuando quiera. Si activas el ajuste correspondiente, la alerta salta sola al pasar a fase de caza.</p>
 <h2>Grabación y directo</h2>
@@ -196,6 +200,11 @@ ${table(["1d6", "Tipo de episodio", "El gancho", "Localización", "Encendiendo l
 <li><b>Revelar prueba en el diario</b> desde la ficha del fantasma.</li>
 <li><b>Consumibles</b> con usos (sal, crucifijo, incienso, pastillas, cámara de fotos…): se gastan al usarlos y se reponen con un clic.</li>
 <li><b>Atajos de teclado</b> configurables (Configurar controles → Dark Explorers TV) y colores de dados para <i>Dice So Nice</i>.</li></ul>
+<h2>Reglas opcionales y extras</h2>
+<p>Todo lo que no es del manual se activa o desactiva en <i>Configurar ajustes → Dark Explorers TV → Configurar reglas y extras</i> (o con el botón de controles del panel de PdE). Por defecto el sistema juega con las <b>reglas del manual</b>: el modo Phasmophobia y la recuperación de EM durante el caso vienen desactivados.</p>
+<p><b>Entes y fantasmas con ambas reglas:</b> cada prueba de un ente indica si cuenta con las reglas del manual, con el modo Phasmophobia o con ambas. Así, el mismo ente funciona de las dos formas:</p>
+<ul><li><b>Reglas del manual:</b> al menos tres características y tres o más pruebas del manual (la lectura EMF 5 pasa a ser «anomalías eléctricas» y la silueta D.O.T.S., «fantasmogénesis»).</li>
+<li><b>Modo Phasmophobia:</b> exactamente las tres pruebas del ente original, umbral de caza y deducción en el diario. Los expedientes del bestiario original tienen asignado un ente equivalente.</li></ul>
 <h2>Actualizaciones</h2>
 <p>El sistema se actualiza desde Foundry (Configuración → Sistemas de juego → Actualizar). Cada cambio publicado en el repositorio genera una versión nueva.</p>
 <h2>API para macros</h2>

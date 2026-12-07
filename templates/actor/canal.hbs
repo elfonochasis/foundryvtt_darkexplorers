@@ -24,7 +24,7 @@
 
       <div class="yv-progress">
         <div class="yv-bar"><div class="yv-fill" style="width: {{system.progreso}}%"></div>
-          {{#each metas}}<span class="yv-meta {{#if alcanzada}}ok{{/if}}" style="left: {{pos}}%" data-tooltip="{{subs}}: {{texto}}"></span>{{/each}}
+          {{#if reglas.metas}}{{#each metas}}<span class="yv-meta {{#if alcanzada}}ok{{/if}}" style="left: {{pos}}%" data-tooltip="{{subs}}: {{texto}}"></span>{{/each}}{{/if}}
         </div>
         <div class="yv-marks"><span style="left:0">50</span><span style="left:50%">500 · afiliado</span><span style="left:100%">2k · partner</span></div>
         {{#if system.siguiente}}<p class="detv-hint">Siguiente hito: {{system.siguiente}} suscriptores.</p>{{else}}<p class="detv-hint">¡Partner! El dinero ya no es problema: gadgets sin límite.</p>{{/if}}
@@ -34,7 +34,7 @@
         <div class="yv-panel">
           <h4><i class="fa-solid fa-bullseye"></i> Motivación del grupo</h4>
           <textarea name="system.motivacion" rows="3" placeholder="Experiencias pasadas, curiosidad, fama, destapar fraudes…">{{system.motivacion}}</textarea>
-          <h4><i class="fa-solid fa-flag-checkered"></i> Metas intermedias <a class="yv-add" data-action="nuevaMeta"><i class="fa-solid fa-plus"></i></a></h4>
+          {{#if reglas.metas}}<h4><i class="fa-solid fa-flag-checkered"></i> Metas intermedias <a class="yv-add" data-action="nuevaMeta"><i class="fa-solid fa-plus"></i></a></h4>
           <ul class="yv-metas">
             {{#each metas}}
             <li class="{{#if alcanzada}}ok{{/if}}">
@@ -44,7 +44,7 @@
               <a data-action="borrarMeta" data-index="{{i}}"><i class="fa-solid fa-xmark"></i></a>
             </li>
             {{else}}<li class="vacio">Regla opcional: añadid metas como una colaboración a los 350 subs.</li>{{/each}}
-          </ul>
+          </ul>{{/if}}
         </div>
         <div class="yv-panel">
           <h4><i class="fa-solid fa-users"></i> Equipo de investigación</h4>
@@ -79,6 +79,7 @@
           <div class="diario-foot">Confirmadas: <b>{{confirmadas}}</b> <a data-action="limpiarDiario"><i class="fa-solid fa-eraser"></i> Nuevo caso</a></div>
         </div>
         <div class="diario-page der">
+          {{#if reglas.phasmo}}
           <h4>Entes compatibles <small>({{deduccion.n}}/{{deduccion.total}})</small></h4>
           {{#if deduccion.filtrado}}
           <ul class="diario-entes">
@@ -91,6 +92,7 @@
           </ul>
           {{else}}<p class="detv-hint">Rodea o tacha pruebas (las que tienen punto cuentan para identificar entes al estilo Phasmophobia) y aquí aparecerán los candidatos.</p>{{/if}}
           <div class="diario-hipo">Hipótesis: <b>{{#if hipotesis}}{{hipotesis.name}}{{else}}—{{/if}}</b></div>
+          {{/if}}
           <h4>Notas de la investigación</h4>
           <div class="detv-paper lined">{{formInput systemFields.notasCaso name="system.notasCaso" value=system.notasCaso enriched=enriched.notasCaso toggled=true}}</div>
         </div>

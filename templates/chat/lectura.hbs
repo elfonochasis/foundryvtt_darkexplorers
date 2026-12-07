@@ -1,0 +1,25 @@
+<div class="detv-lectura lt-{{lectura.tipo}} {{#if lectura.pendiente}}pendiente{{/if}}" data-lectura>
+  {{#if (detvEq lectura.tipo "emf")}}
+    <div class="dc-emf">
+      <span class="emf-label">EMF</span>
+      {{#each lectura.leds}}<span class="emf-led l{{n}} {{#if on}}on{{/if}}">{{n}}</span>{{/each}}
+      <span class="emf-txt">{{#if lectura.pendiente}}midiendo…{{else}}{{lectura.texto}}{{/if}}</span>
+    </div>
+  {{else if (detvEq lectura.tipo "binario")}}
+    <div class="detv-respuesta binaria"><span class="led-si">SÍ</span><span class="led-no">NO</span></div>
+  {{else if (detvEq lectura.tipo "termometro")}}
+    <div class="lt-pantalla termo"><i class="fa-solid fa-temperature-low"></i> <span class="lt-texto">--,- °C</span></div>
+  {{else if (detvEq lectura.tipo "camara")}}
+    <div class="lt-pantalla visor"><span class="lt-rec">● REC</span><span class="lt-texto">procesando imagen…</span></div>
+  {{else}}
+    <div class="lt-pantalla {{#if (detvEq lectura.tipo "texto")}}estatica{{/if}}"><span class="lt-texto">{{#if (detvEq lectura.tipo "texto")}}…estática…{{else}}sin reacción por ahora…{{/if}}</span></div>
+  {{/if}}
+  {{#if lectura.ubicacion}}<p class="lt-ubic"><i class="fa-solid fa-location-dot"></i> {{lectura.ubicacion}}</p>{{/if}}
+  <div class="lt-gm" data-gm-only>
+    {{#if (detvEq lectura.tipo "emf")}}{{#each lectura.leds}}<button type="button" data-detv-action="lect-emf" data-valor="{{n}}" class="l{{n}}">{{n}}</button>{{/each}}
+    {{else if (detvEq lectura.tipo "binario")}}<button type="button" data-detv-action="lect-si">Sí</button><button type="button" data-detv-action="lect-no">No</button><button type="button" data-detv-action="lect-nada">Nada</button>
+    {{else if (detvEq lectura.tipo "termometro")}}<button type="button" data-detv-action="lect-temp"><i class="fa-solid fa-temperature-half"></i> Temperatura</button><button type="button" data-detv-action="lect-nada">Normal</button>
+    {{else}}<button type="button" data-detv-action="lect-texto"><i class="fa-solid fa-ghost"></i> {{#if (detvEq lectura.tipo "camara")}}Captura{{else if (detvEq lectura.tipo "texto")}}Respuesta{{else}}Reacción{{/if}}</button><button type="button" data-detv-action="lect-nada">Nada</button>{{/if}}
+    <button type="button" data-detv-action="registrar-prueba" data-tooltip="Marcar una prueba del ente como obtenida"><i class="fa-solid fa-file-circle-check"></i> Registrar prueba</button>
+  </div>
+</div>

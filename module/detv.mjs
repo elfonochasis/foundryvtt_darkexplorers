@@ -15,6 +15,20 @@ import { onRenderChatMessage } from "./chat.mjs";
 import { renderHUD } from "./apps/hud.mjs";
 import * as mesa from "./mesa.mjs";
 import { PHASMO } from "./data/phasmo.mjs";
+import { registrarReglas } from "./apps/reglas.mjs";
+import { SalaControl, refrescarSala } from "./apps/sala.mjs";
+
+/** Re-renderiza la interfaz del sistema tras cambiar reglas o extras. */
+export function refrescarTodo() {
+  renderHUD();
+  mesa.renderOSD();
+  mesa.directo.render();
+  mesa.iniciarRecordatorios();
+  game.detv?.sala?.rendered && game.detv.sala.render();
+  for (const app of foundry.applications.instances.values()) {
+    if (app.document && ["Actor", "Item"].includes(app.document.documentName) && app.rendered) app.render();
+  }
+}
 
 Hooks.once("init", () => {
   console.log("DETV | Encendiendo la cámara… ● REC");
@@ -61,13 +75,15 @@ Hooks.once("init", () => {
   registrarHelpers();
 
   foundry.applications.handlebars.loadTemplates([
-    `${SYSTEM_PATH}/templates/actor/partials/vitales.hbs`
+    `${SYSTEM_PATH}/templates/actor/partials/vitales.hbs`,
+    `${SYSTEM_PATH}/templates/chat/lectura.hbs`
   ]);
 
   game.detv = {
     config: DETV, tirada: dice.tirada, pde, fx, canal, mesa, caza: mesa.caza, directo: mesa.directo,
     generarCaso: canal.generarCaso, publicarEpisodio: canal.publicarEpisodio, generarFantasma: canal.generarFantasma,
-    drenaje: mesa.drenaje, eventoAleatorio: mesa.eventoAleatorio, rec: mesa.rec
+    drenaje: mesa.drenaje, eventoAleatorio: mesa.eventoAleatorio, rec: mesa.rec,
+    salaControl: () => SalaControl.abrir(), sala: null
   };
 
   registrarAtajos();
@@ -84,32 +100,11 @@ function registrarAjustes() {
     hint: "Tantos como integrantes de la mesa, productor incluido.",
     scope: "world", config: true, type: Number, default: 5, onChange: hud
   });
-  reg("pdeInicio", {
-    name: "Reparto inicial de los PdE",
-    hint: "Por defecto empiezan todos en manos del productor. La regla opcional los reparte en una reserva común.",
-    scope: "world", config: true, type: String, default: "productor",
-    choices: { productor: "Todos para el productor (regla básica)", comun: "Reserva común: mitad para el grupo (regla opcional)" }
-  });
-  reg("sumarModificador", {
-    name: "Sumar el atributo en las tiradas básicas",
-    hint: "El manual usa el atributo para que el productor module el resultado. Activa esta opción para sumarlo al dado (1 y 6 naturales siguen siendo pifia y crítico).",
-    scope: "world", config: true, type: Boolean, default: false
-  });
-  reg("botonMitigar", {
-    name: "Ofrecer «mitigar con PdE» al perder EM",
-    scope: "world", config: true, type: Boolean, default: true
-  });
   reg("subsCircunstancial", { name: "Suscriptores por prueba circunstancial", scope: "world", config: true, type: Number, default: 50 });
   reg("subsConcluyente", { name: "Suscriptores por prueba concluyente", scope: "world", config: true, type: Number, default: 100 });
   reg("canalActivo", { name: "Canal activo", scope: "world", config: false, type: String, default: "" });
-  reg("efectoCazaAuto", {
-    name: "Efecto ambiental al entrar en fase de caza",
-    hint: "Lanza parpadeo y zumbido a todos los jugadores cuando un fantasma pasa a fase de caza (como en Phasmophobia). Revela algo a los jugadores: úsalo a tu gusto.",
-    scope: "world", config: true, type: Boolean, default: false
-  });
-  reg("subsIdentificacion", { name: "Suscriptores por identificar el ente", hint: "Bonificación al publicar si la hipótesis del grupo coincide con el tipo de ente (estilo Phasmophobia).", scope: "world", config: true, type: Number, default: 100 });
-  reg("duracionCaza", { name: "Duración de la caza (segundos)", hint: "Cuenta atrás de la alerta de caza interactiva.", scope: "world", config: true, type: Number, default: 30 });
   const osd = () => { mesa.renderOSD(); renderHUD(); };
+  registrarReglas({ "*": refrescarTodo });
   reg("recInicio", { scope: "world", config: false, type: Number, default: 0, onChange: osd });
   reg("recAcumulado", { scope: "world", config: false, type: Number, default: 0, onChange: osd });
   reg("directo", { name: "Chat del directo activo", scope: "world", config: false, type: Boolean, default: false, onChange: () => { mesa.directo.render(); osd(); } });
@@ -138,12 +133,14 @@ function registrarAtajos() {
   kb("rec", { name: "Grabar / pausar (productor)", restricted: true, onDown: () => { mesa.rec("toggle"); return true; } });
   kb("parpadeo", { name: "Efecto: parpadeo (productor)", restricted: true, onDown: () => { fx.emitir("parpadeo"); return true; } });
   kb("golpe", { name: "Efecto: golpe seco (productor)", restricted: true, onDown: () => { fx.emitir("golpe"); return true; } });
+  kb("sala", { name: "Sala de control (productor)", restricted: true, onDown: () => { SalaControl.abrir(); return true; } });
   kb("evento", { name: "Evento paranormal aleatorio (productor)", restricted: true, onDown: () => { mesa.eventoAleatorio(); return true; } });
 }
 
 function registrarHelpers() {
   const H = Handlebars;
   H.registerHelper("detvEq", (a, b) => a == b);
+  H.registerHelper("detvOr", (...args) => args.slice(0, -1).some(Boolean));
   H.registerHelper("detvSigned", n => (Number(n) >= 0 ? `+${Number(n)}` : `${Number(n)}`));
   H.registerHelper("detvIcon", n => `${SYSTEM_PATH}/icons/ui/${n}.svg`);
   H.registerHelper("detvDie", n => `${SYSTEM_PATH}/icons/ui/d${n}.svg`);
@@ -159,6 +156,7 @@ Hooks.once("ready", async () => {
   });
   mesa.renderOSD();
   mesa.directo.render();
+  mesa.iniciarRecordatorios();
   document.body.classList.toggle("detv-sin-grano", !game.settings.get(SYSTEM_ID, "efectosFicha"));
   await renderHUD();
   if (game.user.isGM && !game.settings.get(SYSTEM_ID, "canalActivo")) {
@@ -200,6 +198,9 @@ Hooks.once("diceSoNiceReady", dice3d => {
   });
 });
 
+// La sala de control se mantiene al día
+for (const h of ["updateActor", "createItem", "updateItem", "deleteItem", "createActor", "deleteActor", "createToken", "deleteToken", "canvasReady"]) Hooks.on(h, refrescarSala);
+
 // Refrescar las fichas de investigador cuando cambia el nivel del canal
 Hooks.on("updateActor", (actor, changes) => {
   if (actor.type !== "canal" || !foundry.utils.hasProperty(changes, "system.suscriptores")) return;
@@ -215,6 +216,10 @@ Hooks.on("preCreateActor", (actor, data) => {
 Hooks.on("getSceneControlButtons", controls => {
   const tokens = controls.tokens ?? controls.token;
   if (!tokens?.tools) return;
+  if (game.user.isGM) tokens.tools.detvSala = {
+    name: "detvSala", title: "Sala de control del productor", icon: "fa-solid fa-tower-observation",
+    order: 100, button: true, visible: true, onChange: () => SalaControl.abrir()
+  };
   tokens.tools.detvHud = {
     name: "detvHud", title: "Panel de Puntos de Escalofrío", icon: "fa-solid fa-snowflake",
     order: 99, button: true, visible: true,

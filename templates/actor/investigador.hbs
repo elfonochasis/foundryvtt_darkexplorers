@@ -115,7 +115,7 @@
         <span class="lim {{#if limites.mano.exceso}}exceso{{/if}}"><i class="fa-solid fa-hand"></i> En mano {{limites.mano.n}}/2</span>
         <span class="lim {{#if limites.luz.exceso}}exceso{{/if}}"><i class="fa-solid fa-lightbulb"></i> Luz {{limites.luz.n}}/1</span>
       </div>
-      <p class="detv-hint">Llevas encima de forma efectiva dos gadgets y una fuente de luz. Los gadgets averiados tiran con desventaja.</p>
+      <p class="detv-hint">Llevas encima de forma efectiva dos gadgets y una fuente de luz. Los gadgets averiados tiran con desventaja. Los dispositivos desplegados (<i class="fa-solid fa-location-dot"></i>) no ocupan las manos.{{#if reglas.control}} Las lecturas las activa el productor.{{/if}}</p>
 
       <ul class="detv-gadgets">
         {{#each gadgets}}
@@ -124,12 +124,15 @@
           <div class="g-info">
             <div class="g-name" data-action="editarItem">{{name}}</div>
             <div class="g-meta"><span class="cat cat-{{s.categoria}}">{{categoria}}</span>{{#if usos}} <span class="usos {{#if agotado}}agotado{{/if}}"><i class="fa-solid fa-battery-half"></i> {{usos}}</span>{{/if}} <span>{{atributo}}</span> {{#if s.fuenteLuz}}<span><i class="fa-solid fa-lightbulb"></i></span>{{/if}} {{#if s.detecta}}<span class="det">Detecta: {{s.detecta}}</span>{{/if}}</div>
+            {{#if s.desplegado}}<input class="g-ubic" type="text" data-item-field="ubicacion" value="{{s.ubicacion}}" placeholder="¿Dónde está desplegado? (cocina, pasillo del 2.º piso…)">{{/if}}
           </div>
           <div class="g-ctrl">
             <a class="tg {{#if s.enMano}}on{{/if}}" data-action="toggleGadget" data-field="enMano" data-tooltip="Llevar en mano"><i class="fa-solid fa-hand"></i></a>
+            <a class="tg {{#if s.desplegado}}on{{/if}}" data-action="toggleGadget" data-field="desplegado" data-tooltip="Desplegar en una ubicación (el productor verá el dispositivo en su sala de control)"><i class="fa-solid fa-location-dot"></i></a>
             <a class="tg power {{#if s.encendido}}on{{/if}}" data-action="toggleGadget" data-field="encendido" data-tooltip="Encender / apagar"><i class="fa-solid fa-power-off"></i></a>
             <a class="tg estado" data-action="estadoGadget" data-tooltip="Estado: {{estadoLabel}}"><i class="fa-solid {{#if (detvEq s.estado 'roto')}}fa-heart-crack{{else if (detvEq s.estado 'averiado')}}fa-triangle-exclamation{{else}}fa-check{{/if}}"></i></a>
             {{#if usos}}<a data-action="recargar" data-tooltip="Reponer usos"><i class="fa-solid fa-rotate"></i></a>{{/if}}
+            {{#if ../isGM}}<a data-action="activarLectura" data-tooltip="Productor: provocar una lectura en este dispositivo"><i class="fa-solid fa-satellite-dish"></i></a>{{/if}}
             <button type="button" class="usar" data-action="usarGadget" data-tooltip="Usar (Mayús: rápido)" {{#if agotado}}disabled{{/if}}><i class="fa-solid {{#if s.sinTirada}}fa-hand-sparkles{{else}}fa-dice-six{{/if}}"></i> Usar</button>
             <a data-action="chatItem" data-tooltip="Mostrar en el chat"><i class="fa-solid fa-comment"></i></a>
             {{#if ../editable}}<a data-action="borrarItem" data-tooltip="Eliminar"><i class="fa-solid fa-trash"></i></a>{{/if}}

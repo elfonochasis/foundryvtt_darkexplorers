@@ -7,6 +7,7 @@ import * as pde from "../pde.mjs";
 import * as fx from "../fx.mjs";
 import { generarCaso, publicarEpisodio, generarFantasma } from "../canal.mjs";
 import * as mesa from "../mesa.mjs";
+import { opt } from "../util.mjs";
 
 let el = null;
 
@@ -20,7 +21,8 @@ export async function renderHUD() {
     prod: tokens(p.productor, "productor"),
     grupo: tokens(p.grupo, "grupo"),
     descuadre: p.productor + p.grupo !== p.total,
-    efectos: Object.entries(fx.EFECTOS).map(([k, v]) => ({ k, ...v })),
+    efectos: opt("efectosAmbientales") ? Object.entries(fx.EFECTOS).map(([k, v]) => ({ k, ...v })) : [],
+    t: { rec: opt("relojREC"), directo: opt("directoChat"), caza: opt("cazaInteractiva"), herramientas: opt("herramientasProductor"), eventos: opt("eventosParanormales") },
     icon: `${SYSTEM_PATH}/icons/ui/pde.svg`,
     plegado: setting("hudPlegado"),
     grabando: mesa.grabando(),
@@ -59,6 +61,8 @@ async function onClick(ev) {
     case "caso": return generarCaso();
     case "fantasma": return generarFantasma();
     case "publicar": return publicarEpisodio();
+    case "sala": return game.detv.salaControl();
+    case "reglas": return new (game.settings.menus.get("dark-explorers.reglasMenu").type)().render(true);
     case "rec": return mesa.rec("toggle");
     case "rec-reset": return mesa.rec("reset");
     case "directo": return game.settings.set(SYSTEM_ID, "directo", !setting("directo"));

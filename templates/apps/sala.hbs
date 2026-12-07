@@ -1,0 +1,65 @@
+<div class="sala">
+  <div class="sala-scroll">
+    <section class="sala-bloque">
+      <h3><i class="fa-solid fa-users"></i> Investigadores</h3>
+      <ul class="sala-grupo">
+        {{#each grupo}}
+        <li class="{{#if muerto}}muerto{{/if}} {{#if panico}}panico{{/if}}">
+          <img src="{{img}}" alt="" data-action="ficha" data-actor="{{id}}">
+          <div class="sg-info"><b data-action="ficha" data-actor="{{id}}">{{name}}</b><small>{{jugadores}}{{#if escondido}} · escondido{{/if}}{{#if inconsciente}} · inconsciente{{/if}}{{#if panico}} · ¡pánico!{{/if}}</small></div>
+          <div class="sg-rec pv"><span>PV</span><a data-action="recurso" data-actor="{{id}}" data-recurso="pv" data-delta="-1"><i class="fa-solid fa-minus"></i></a><b>{{pv.value}}/{{pv.max}}</b><a data-action="recurso" data-actor="{{id}}" data-recurso="pv" data-delta="1"><i class="fa-solid fa-plus"></i></a></div>
+          <div class="sg-rec em cordura-{{cordura}}"><span>EM</span><a data-action="recurso" data-actor="{{id}}" data-recurso="em" data-delta="-1"><i class="fa-solid fa-minus"></i></a><b>{{em.value}}/{{em.max}}</b><a data-action="recurso" data-actor="{{id}}" data-recurso="em" data-delta="1"><i class="fa-solid fa-plus"></i></a></div>
+          <button type="button" data-action="susurro" data-actor="{{id}}" data-tooltip="Percepción privada para este investigador"><i class="fa-solid fa-ear-listen"></i></button>
+        </li>
+        {{else}}<li class="vacio">No hay investigadores.</li>{{/each}}
+      </ul>
+    </section>
+
+    <section class="sala-bloque">
+      <h3><i class="fa-solid fa-ghost"></i> Entes</h3>
+      <ul class="sala-entes">
+        {{#each entes}}
+        <li class="fase-{{fase}}">
+          <img src="{{img}}" alt="" data-action="ficha" data-actor="{{id}}">
+          <div class="se-info"><b data-action="ficha" data-actor="{{id}}">{{name}}</b>
+            <small>Pruebas {{recuento.obtenidas}}/{{recuento.total}} · +{{recuento.subs}} subs{{#if cordura}}{{#if cordura.n}} · EM media {{cordura.media}}% / umbral {{cordura.umbral}}%{{#if cordura.puede}} <b class="rojo">¡puede cazar!</b>{{/if}}{{/if}}{{/if}}</small></div>
+          <div class="se-fases">{{#each fases}}<button type="button" class="f-{{k}} {{#if on}}on{{/if}}" data-action="fase" data-actor="{{../id}}" data-fase="{{k}}">{{label}}</button>{{/each}}</div>
+          <div class="se-act"><a data-action="actividad" data-actor="{{id}}" data-delta="-1"><i class="fa-solid fa-minus"></i></a><b>{{actividad}}</b><a data-action="actividad" data-actor="{{id}}" data-delta="1"><i class="fa-solid fa-plus"></i></a></div>
+          {{#if ../t.caza}}<button type="button" class="se-caza" data-action="caza" data-actor="{{id}}" data-tooltip="Iniciar caza"><i class="fa-solid fa-person-running"></i></button>{{/if}}
+        </li>
+        {{else}}<li class="vacio">No hay fantasmas en la escena ni en el mundo.</li>{{/each}}
+      </ul>
+    </section>
+
+    <section class="sala-bloque">
+      <h3><i class="fa-solid fa-satellite-dish"></i> Dispositivos desplegados y encendidos</h3>
+      <p class="hint">Pulsa «Lectura» para que el dispositivo registre algo: aparecerá en el chat y tú decides qué marca.</p>
+      <ul class="sala-disp">
+        {{#each dispositivos}}
+        <li class="estado-{{estado}} {{#if desplegado}}desplegado{{/if}}">
+          <img src="{{img}}" alt="">
+          <div class="sd-info"><b>{{name}}</b><small><i class="fa-solid {{#if desplegado}}fa-location-dot{{else}}fa-hand{{/if}}"></i> {{ubicacion}} · {{actor}}</small></div>
+          <button type="button" data-action="lectura" data-actor="{{actorId}}" data-item="{{itemId}}"><i class="fa-solid fa-wave-square"></i> Lectura</button>
+        </li>
+        {{else}}<li class="vacio">Ningún investigador tiene dispositivos desplegados o encendidos.</li>{{/each}}
+      </ul>
+    </section>
+
+    <section class="sala-bloque">
+      <h3><i class="fa-solid fa-toolbox"></i> Herramientas</h3>
+      <div class="sala-tools">
+        <span class="sala-pde"><i class="fa-solid fa-snowflake"></i> Productor {{pool.productor}} · Grupo {{pool.grupo}}</span>
+        <button type="button" data-action="herramienta" data-h="pde"><i class="fa-solid fa-ghost"></i> Gastar PdE (fase)</button>
+        <button type="button" data-action="herramienta" data-h="reiniciar"><i class="fa-solid fa-rotate"></i> Reiniciar PdE</button>
+        <button type="button" data-action="herramienta" data-h="drenaje"><i class="fa-solid fa-brain"></i> −EM colectiva</button>
+        {{#if t.eventos}}<button type="button" data-action="herramienta" data-h="evento"><i class="fa-solid fa-dice-d20"></i> Evento</button>{{/if}}
+        {{#if t.caza}}<button type="button" data-action="herramienta" data-h="terminar"><i class="fa-solid fa-stop"></i> Terminar caza</button>{{/if}}
+        {{#if t.rec}}<button type="button" class="{{#if t.grabando}}on{{/if}}" data-action="herramienta" data-h="rec"><i class="fa-solid fa-circle"></i> {{#if t.grabando}}Pausar REC{{else}}Grabar{{/if}}</button>{{/if}}
+        {{#if t.directo}}<button type="button" class="{{#if t.directoOn}}on{{/if}}" data-action="herramienta" data-h="directo"><i class="fa-solid fa-tower-broadcast"></i> Directo</button>{{/if}}
+        <button type="button" data-action="herramienta" data-h="caso"><i class="fa-solid fa-dice"></i> Generar caso</button>
+        <button type="button" data-action="herramienta" data-h="publicar"><i class="fa-solid fa-upload"></i> Publicar episodio</button>
+      </div>
+      {{#if t.efectos}}<div class="sala-fx">{{#each efectos}}<button type="button" data-action="fx" data-fx="{{k}}" data-tooltip="{{label}}"><i class="{{icon}}"></i> {{label}}</button>{{/each}}</div>{{/if}}
+    </section>
+  </div>
+</div>

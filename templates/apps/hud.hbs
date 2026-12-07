@@ -29,19 +29,23 @@
       <button type="button" data-hud="reiniciar" data-tooltip="Reiniciar PdE para un nuevo episodio"><i class="fa-solid fa-rotate"></i></button>
       <button type="button" data-hud="conectados" data-tooltip="Ajustar al número de conectados y reiniciar"><i class="fa-solid fa-users"></i></button>
     </div>
-    <div class="hud-btns small hud-rec">
-      <button type="button" data-hud="rec" class="{{#if grabando}}on{{/if}}" data-tooltip="Grabar / pausar el reloj REC"><i class="fa-solid fa-circle"></i> {{#if grabando}}REC{{else}}Grabar{{/if}}</button>
-      <button type="button" data-hud="rec-reset" data-tooltip="Poner el reloj a cero"><i class="fa-solid fa-backward-fast"></i></button>
-      <button type="button" data-hud="directo" class="{{#if directo}}on{{/if}}" data-tooltip="Activar el chat del directo para todos"><i class="fa-solid fa-tower-broadcast"></i> Directo</button>
-    </div>
     <div class="hud-btns small">
-      <button type="button" data-hud="caza" data-tooltip="Iniciar una caza (alerta interactiva para los jugadores)"><i class="fa-solid fa-person-running"></i> Caza</button>
-      <button type="button" data-hud="drenaje" data-tooltip="Pérdida colectiva de EM"><i class="fa-solid fa-brain"></i> −EM</button>
-      <button type="button" data-hud="evento" data-tooltip="Evento paranormal aleatorio (1d12)"><i class="fa-solid fa-ghost"></i> Evento</button>
+      {{#if t.herramientas}}<button type="button" data-hud="sala" data-tooltip="Sala de control del productor"><i class="fa-solid fa-tower-observation"></i> Sala de control</button>{{/if}}
+      <button type="button" data-hud="reglas" data-tooltip="Reglas opcionales y extras"><i class="fa-solid fa-sliders"></i></button>
     </div>
-    <div class="hud-fx">
+    {{#if (detvOr t.rec t.directo)}}<div class="hud-btns small hud-rec">
+      {{#if t.rec}}<button type="button" data-hud="rec" class="{{#if grabando}}on{{/if}}" data-tooltip="Grabar / pausar el reloj REC"><i class="fa-solid fa-circle"></i> {{#if grabando}}REC{{else}}Grabar{{/if}}</button>
+      <button type="button" data-hud="rec-reset" data-tooltip="Poner el reloj a cero"><i class="fa-solid fa-backward-fast"></i></button>{{/if}}
+      {{#if t.directo}}<button type="button" data-hud="directo" class="{{#if directo}}on{{/if}}" data-tooltip="Activar el chat del directo para todos"><i class="fa-solid fa-tower-broadcast"></i> Directo</button>{{/if}}
+    </div>{{/if}}
+    <div class="hud-btns small">
+      {{#if t.caza}}<button type="button" data-hud="caza" data-tooltip="Iniciar una caza (alerta interactiva para los jugadores)"><i class="fa-solid fa-person-running"></i> Caza</button>{{/if}}
+      {{#if t.herramientas}}<button type="button" data-hud="drenaje" data-tooltip="Pérdida colectiva de EM"><i class="fa-solid fa-brain"></i> −EM</button>{{/if}}
+      {{#if t.eventos}}<button type="button" data-hud="evento" data-tooltip="Evento paranormal aleatorio (1d12)"><i class="fa-solid fa-ghost"></i> Evento</button>{{/if}}
+    </div>
+    {{#if efectos.length}}<div class="hud-fx">
       {{#each efectos}}<button type="button" data-hud="fx" data-fx="{{k}}" data-tooltip="{{label}}"><i class="{{icon}}"></i></button>{{/each}}
-    </div>
+    </div>{{/if}}
     <div class="hud-btns small">
       <button type="button" data-hud="caso" data-tooltip="Generar caso (4d6)"><i class="fa-solid fa-dice"></i> Caso</button>
       <button type="button" data-hud="fantasma" data-tooltip="Fantasma aleatorio"><i class="fa-solid fa-ghost"></i> Ente</button>

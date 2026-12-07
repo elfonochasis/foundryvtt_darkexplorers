@@ -2,7 +2,7 @@
  * El canal de YouVideo: episodios, suscriptores y generador de casos.
  */
 import { DETV, SYSTEM_ID } from "./config.mjs";
-import { render, setting, formDialog, esc } from "./util.mjs";
+import { render, setting, formDialog, esc, opt, modoPhasmo } from "./util.mjs";
 
 export function canalActivo() {
   const id = setting("canalActivo");
@@ -40,7 +40,7 @@ export async function publicarEpisodio(canal = null) {
       <div class="form-group"><label>Pruebas circunstanciales extra</label><input type="number" name="circ" value="0" min="0"></div>
       <div class="form-group"><label>Pruebas concluyentes extra</label><input type="number" name="conc" value="0" min="0"></div>
       <div class="form-group"><label>Suscriptores extra (espectacularidad)</label><input type="number" name="extra" value="0" step="10"></div>
-      <div class="form-group"><label>Hipótesis del grupo</label><select name="hipotesis"><option value="">— Sin identificar —</option>${hipos}</select></div>
+      ${modoPhasmo() ? `<div class="form-group"><label>Hipótesis del grupo</label><select name="hipotesis"><option value="">— Sin identificar —</option>${hipos}</select></div>` : ""}
       <div class="form-group"><label>Censurado por la plataforma</label><input type="checkbox" name="censurado"></div>
       <p class="hint">Circunstancial: ${setting("subsCircunstancial")} subs · Concluyente: ${setting("subsConcluyente")} subs.
         Un accidente grave (demasiada sangre, una muerte…) impide publicar el episodio: márcalo como censurado.</p>
@@ -55,6 +55,7 @@ export async function publicarEpisodio(canal = null) {
   let subs = r.subs + (Number(data.circ) || 0) * setting("subsCircunstancial") + (Number(data.conc) || 0) * setting("subsConcluyente") + (Number(data.extra) || 0);
   // Identificación del ente (estilo Phasmophobia)
   const tipoReal = f?.system.tipoPhasmo || "";
+  if (!modoPhasmo()) data.hipotesis = "";
   const acierto = !!(data.hipotesis && tipoReal && data.hipotesis === tipoReal);
   if (acierto) subs += setting("subsIdentificacion");
   if (data.censurado) subs = 0;
@@ -68,7 +69,7 @@ export async function publicarEpisodio(canal = null) {
   };
   const metas = canal.system.metas.map(m => ({ ...m }));
   const nuevasMetas = [];
-  for (const m of metas) {
+  for (const m of opt("metasIntermedias") ? metas : []) {
     if (!m.alcanzada && despues >= m.subs) { m.alcanzada = true; nuevasMetas.push(m); }
   }
   await canal.update({
@@ -123,6 +124,19 @@ export async function generarCaso({ whisper = true } = {}) {
 /** Genera un fantasma aleatorio (3 características y 3 pruebas) a partir de los compendios. */
 export async function generarFantasma() {
   if (!game.user.isGM) return;
+  if (modoPhasmo()) {
+    const lista = Object.values(DETV.phasmo);
+    const r = await new Roll(`1d${lista.length}`).evaluate();
+    const g = lista[r.total - 1];
+    const actor = await Actor.create({ name: g.name, type: "fantasma" });
+    await actor.aplicarPlantilla(g.key);
+    await ChatMessage.create({
+      whisper: game.users.filter(u => u.isGM).map(u => u.id), rolls: [r], speaker: { alias: "Generador de fantasmas" },
+      content: `<div class="detv-card detv-mini"><b>Nuevo ente (modo Phasmophobia):</b> ${esc(g.name)} (1d${lista.length} = ${r.total}). Elige su zona de influencia y su trasfondo.</div>`
+    });
+    actor.sheet.render(true);
+    return actor;
+  }
   const pc = game.packs.get(`${SYSTEM_ID}.caracteristicas`);
   const pp = game.packs.get(`${SYSTEM_ID}.pruebas`);
   if (!pc || !pp) return ui.notifications.error("No se encuentran los compendios del sistema.");

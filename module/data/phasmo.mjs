@@ -240,3 +240,81 @@ export const EVENTOS = [
   "En la imagen de una cámara aparece una sombra que nadie ve en persona.",
   "Por el walkie-talkie se oye una voz que no es de ningún miembro del grupo."
 ];
+
+/* ------------------------------------------------------------------ */
+/*  Compatibilidad con las reglas base de DETV                         */
+/* ------------------------------------------------------------------ */
+
+/** Pruebas exclusivas del modo Phasmophobia y su equivalente en las reglas base. */
+export const EQUIVALENTE_BASE = { emf5: "electricas", dots: "fantasmogenesis" };
+
+/** Características (al menos tres, como pide el manual) para jugar cada ente con las reglas base. */
+const CARACTERISTICAS_BASE = {
+  espiritu: ["Interactúa con el grupo", "Es más agresivo en la oscuridad", "Es muy ruidoso"],
+  espectro: ["De avance rápido", "Interactúa en solitario", "Es más agresivo en la oscuridad"],
+  fantasma: ["Interactúa con el grupo", "Detecta a los sensitivos", "Es más agresivo en la oscuridad"],
+  poltergeist: ["Es muy ruidoso", "Interactúa con el grupo", "Odia la tecnología"],
+  banshee: ["Interactúa en solitario", "Detecta a los sensitivos", "Es más agresivo en la oscuridad"],
+  jinn: ["De avance rápido", "Le gusta la luz", "Interactúa en solitario"],
+  pesadilla: ["Es más agresivo en la oscuridad", "Odia la tecnología", "Interactúa en solitario"],
+  aparecido: ["De avance lento", "De avance rápido", "Es más agresivo en la oscuridad"],
+  sombra: ["Interactúa en solitario", "De avance lento", "Es más agresivo en la oscuridad"],
+  demonio: ["Es más agresivo en la oscuridad", "De avance rápido", "Interactúa con el grupo"],
+  yurei: ["Interactúa con el grupo", "De avance lento", "Es más agresivo en la oscuridad"],
+  oni: ["Interactúa con el grupo", "Es muy ruidoso", "De avance rápido"],
+  yokai: ["Detecta a los sensitivos", "No puede oír", "Interactúa con el grupo"],
+  hantu: ["De avance rápido", "Es más agresivo en la oscuridad", "No puede «hablar»"],
+  goryo: ["Interactúa en solitario", "De avance lento", "No puede «hablar»"],
+  myling: ["Es muy ruidoso", "Interactúa con el grupo", "De avance rápido"],
+  onryo: ["Le gusta la luz", "Interactúa con el grupo", "De avance rápido"],
+  gemelos: ["Interactúa con el grupo", "De avance rápido", "De avance lento"],
+  raiju: ["Odia la tecnología", "De avance rápido", "Interactúa con el grupo"],
+  obake: ["Interactúa con el grupo", "No puede «hablar»", "Es más agresivo en la oscuridad"],
+  mimico: ["Interactúa con el grupo", "De avance rápido", "Detecta a los sensitivos"],
+  moroi: ["No puede ver", "Detecta a los sensitivos", "Es más agresivo en la oscuridad"],
+  deogen: ["De avance rápido", "De avance lento", "Detecta a los sensitivos"],
+  thaye: ["De avance rápido", "Interactúa con el grupo", "Es muy ruidoso"],
+  aswang: ["De avance rápido", "De avance lento", "Es más agresivo en la oscuridad"],
+  kormos: ["No puede ver", "Es más agresivo en la oscuridad", "De avance rápido"],
+  gallu: ["Odia la tecnología", "Es muy ruidoso", "De avance rápido"],
+  dayan: ["Interactúa en solitario", "De avance rápido", "Detecta a los sensitivos"],
+  obambo: ["Interactúa con el grupo", "De avance lento", "De avance rápido"],
+  deildegast: ["De avance rápido", "Es muy ruidoso", "Interactúa con el grupo"]
+};
+
+/** Prueba base adicional que encaja con el comportamiento de algunos entes. */
+const EXTRA_BASE = {
+  espiritu: "raps", poltergeist: "psicoquinesis", banshee: "raps", pesadilla: "electricas", demonio: "posesion",
+  oni: "psicoquinesis", myling: "raps", onryo: "combustion", fantasma: "fantasmogenesis", moroi: "dermografias",
+  gallu: "psicoquinesis", deildegast: "psicoquinesis", raiju: "electricas", kormos: "raps"
+};
+
+for (const g of PHASMO) {
+  g.car = CARACTERISTICAS_BASE[g.key] ?? g.car;
+  const base = g.ev.map(k => EQUIVALENTE_BASE[k] ?? k);
+  if (EXTRA_BASE[g.key]) base.push(EXTRA_BASE[g.key]);
+  g.evBase = [...new Set(base)];
+}
+
+/**
+ * Reparte las pruebas de un ente según el modo de juego:
+ * "" = ambas reglas, "base" = solo reglas del manual, "phasmo" = solo modo Phasmophobia.
+ */
+export function modosDePruebas(evBase, evPhasmo = []) {
+  const out = {};
+  for (const k of evBase) out[k] = evPhasmo.includes(k) ? "" : "base";
+  for (const k of evPhasmo) if (!(k in out)) out[k] = "phasmo";
+  return out;
+}
+
+/** Equivalencia Phasmophobia de los expedientes del bestiario original. */
+export const BESTIARIO_PHASMO = {
+  "Mister Karussell": "onryo",
+  "La Santa Compaña": "yurei",
+  "El Duende del Patio de Luces": "poltergeist",
+  "La Niña del Pabellón C": "banshee",
+  "El Fraile Descabezado": "aparecido",
+  "La Lavandera del Río": "hantu",
+  "El Inquilino de la 4B": "raiju",
+  "La Novia del Pantano": "fantasma"
+};

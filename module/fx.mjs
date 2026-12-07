@@ -3,7 +3,7 @@
  * Sonidos generados con WebAudio: no hacen falta archivos externos.
  */
 import { SOCKET } from "./config.mjs";
-import { setting, audioCtx, volume } from "./util.mjs";
+import { setting, audioCtx, volume, opt } from "./util.mjs";
 
 export const EFECTOS = {
   parpadeo: { label: "Parpadeo de luces", icon: "fa-solid fa-lightbulb", dur: 2600 },
@@ -14,15 +14,28 @@ export const EFECTOS = {
   caza: { label: "Comienza la caza", icon: "fa-solid fa-skull", dur: 5000 }
 };
 
-/** Reproduce un efecto en todos los clientes. */
-export function emitir(tipo) {
+/**
+ * Reproduce un efecto en todos los clientes o solo en los usuarios indicados.
+ * @param {string} tipo
+ * @param {object} [opts]
+ * @param {string[]} [opts.users]   ids de usuario (efecto dirigido)
+ * @param {boolean} [opts.silencioso] no avisar si los efectos están desactivados
+ */
+export function emitir(tipo, { users = null, silencioso = false } = {}) {
   if (!game.user.isGM) return ui.notifications.warn("Solo el productor puede lanzar efectos ambientales.");
-  game.socket.emit(SOCKET, { type: "fx", tipo });
-  reproducir(tipo);
+  if (!opt("efectosAmbientales")) {
+    if (!silencioso) ui.notifications.info("Los efectos ambientales están desactivados en «Reglas opcionales y extras».");
+    return;
+  }
+  game.socket.emit(SOCKET, { type: "fx", tipo, users });
+  if (!users || users.includes(game.user.id)) reproducir(tipo);
+  else game.detv?.mesa?.directo?.reaccionar(tipo);
 }
 
 export function handleSocket(data) {
-  if (data.type === "fx") reproducir(data.tipo);
+  if (data.type !== "fx") return;
+  if (data.users && !data.users.includes(game.user.id)) return;
+  reproducir(data.tipo);
 }
 
 export function reproducir(tipo) {

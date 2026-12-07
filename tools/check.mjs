@@ -49,7 +49,7 @@ class Base { static DEFAULT_OPTIONS = {}; }
 const F = class { constructor(o) { this.o = o; } };
 globalThis.foundry = {
   applications: {
-    api: { HandlebarsApplicationMixin: B => class extends B {}, DialogV2: {} },
+    api: { HandlebarsApplicationMixin: B => class extends B {}, DialogV2: {}, ApplicationV2: class extends Base {} },
     sheets: { ActorSheetV2: class extends Base {}, ItemSheetV2: class extends Base {} },
     handlebars: { loadTemplates() {}, renderTemplate() {} },
     apps: { DocumentSheetConfig: { unregisterSheet() {}, registerSheet() {} } }, ux: {}
@@ -62,7 +62,7 @@ globalThis.Actor = class {}; globalThis.Item = class {};
 const hooks = {};
 globalThis.Hooks = { once: (n, f) => (hooks[n] = f), on: () => {} };
 globalThis.CONFIG = { Actor: { dataModels: {} }, Item: { dataModels: {} }, specialStatusEffects: {} };
-globalThis.game = { settings: { register() {} }, keybindings: { register() {} } };
+globalThis.game = { settings: { register() {}, registerMenu() {} }, keybindings: { register() {} } };
 globalThis.Handlebars = { registerHelper() {} };
 try {
   await import(path.join(ROOT, "module/detv.mjs"));

@@ -35,18 +35,9 @@
   {{/unless}}
   {{#if gadget.averiado}}<p class="dc-aviso"><i class="fa-solid fa-triangle-exclamation"></i> El gadget está averiado.</p>{{/if}}
 
-  {{#if binario}}
-  <div class="detv-respuesta binaria">
-    <span class="led-si">SÍ</span><span class="led-no">NO</span>
-  </div>
-  {{/if}}
-  {{#if respuestaTexto}}
-  <div class="detv-respuesta texto"><span class="detv-respuesta-texto">…estática…</span></div>
-  {{/if}}
+  {{#if lectura}}{{> "systems/dark-explorers/templates/chat/lectura.hbs"}}{{/if}}
 
   <footer class="dc-btns">
-    {{#if binario}}<button type="button" data-gm-only data-detv-action="resp-si">Sí</button><button type="button" data-gm-only data-detv-action="resp-no">No</button>{{/if}}
-    {{#if respuestaTexto}}<button type="button" data-gm-only data-detv-action="resp-texto"><i class="fa-solid fa-ghost"></i> Responder</button>{{/if}}
     {{#if esExito}}<button type="button" data-gm-only data-detv-action="pde-grupo" data-tooltip="El éxito da un PdE al grupo"><i class="fa-solid fa-snowflake"></i> PdE → grupo</button>
     {{else}}<button type="button" data-gm-only data-detv-action="pde-productor" data-tooltip="El fracaso devuelve un PdE al productor"><i class="fa-solid fa-snowflake"></i> PdE → productor</button>{{/if}}
     {{#if puedeRepetir}}<button type="button" data-owner-only data-detv-action="repetir"><i class="fa-solid fa-rotate"></i> Repetir (1 PdE)</button>{{/if}}

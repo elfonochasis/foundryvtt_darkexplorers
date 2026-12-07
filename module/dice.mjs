@@ -2,7 +2,7 @@
  * Tiradas de Dark Explorers TV: 1d6, pifia en 1, crítico en 6, ventaja/desventaja.
  */
 import { DETV, SYSTEM_ID, signed, resultadoDe } from "./config.mjs";
-import { render, setting, formDialog, esc } from "./util.mjs";
+import { render, setting, formDialog, esc, opt } from "./util.mjs";
 
 const FORMULA = { normal: "1d6", ventaja: "2d6kh", desventaja: "2d6kl" };
 
@@ -66,12 +66,13 @@ export async function tirada({
       name: gadget.name, img: gadget.img, tipo: gadget.system.tipo,
       averiado: gadget.system.estado === "averiado"
     };
-    if (gadget.system.tipo === "emf") {
+    if (gadget.system.tipo === "emf" && !opt("controlLecturas")) {
+      // Sin control del productor: el EMF marca el resultado del dado
       const nivel = Math.clamp(natural, 1, 5);
       ctx.emf = { nivel, leds: [1, 2, 3, 4, 5].map(n => ({ n, on: n <= nivel })), valida: nivel >= 4 };
+    } else {
+      ctx.lectura = lecturaInicial(gadget);
     }
-    if (gadget.system.tipo === "binario") ctx.binario = true;
-    if (["texto", "termometro"].includes(gadget.system.tipo)) ctx.respuestaTexto = true;
   }
 
   const pool = game.detv?.pde?.pool?.() ?? { grupo: 0, productor: 0 };
@@ -82,7 +83,8 @@ export async function tirada({
   const flags = {
     [SYSTEM_ID]: {
       card: "tirada", actorUuid: actor?.uuid ?? null, atributo, modo, tipo, bonus, label: ctx.label,
-      gadgetUuid: gadget?.uuid ?? null, resultado, natural, total, usado: {}
+      gadgetUuid: gadget?.uuid ?? null, resultado, natural, total, usado: {},
+      lectura: ctx.lectura ? { tipo: ctx.lectura.tipo } : null
     }
   };
   const msgData = {
@@ -97,4 +99,37 @@ export async function tirada({
 /** Tirada simple de 1d6 sin actor (p. ej. del productor). */
 export async function tiradaLibre(label = "Tirada del productor", { rollMode = null } = {}) {
   return tirada({ label, rollMode });
+}
+
+/* -------------------------------------------- */
+/*  Lecturas de dispositivos                    */
+/* -------------------------------------------- */
+
+/** Tipo de pantalla de lectura según el funcionamiento del gadget. */
+export function tipoLectura(gadget) {
+  const t = gadget?.system?.tipo ?? "generico";
+  return ["emf", "binario", "termometro", "texto", "camara"].includes(t) ? t : "generico";
+}
+
+export function lecturaInicial(gadget) {
+  return {
+    tipo: tipoLectura(gadget), pendiente: true, ubicacion: gadget.system.desplegado ? gadget.system.ubicacion : "",
+    leds: [1, 2, 3, 4, 5].map(n => ({ n, on: false }))
+  };
+}
+
+/** Tarjeta de dispositivo sin tirada (uso directo o activado por el productor). */
+export async function tarjetaDispositivo({ actor = null, gadget, porProductor = false, lectura = null, whisper = null } = {}) {
+  const ctx = {
+    actor, porProductor,
+    label: porProductor ? `${gadget.name}${actor ? ` de ${actor.name}` : ""}` : `Usa: ${gadget.name}`,
+    gadget: { name: gadget.name, img: gadget.img, averiado: gadget.system.estado === "averiado" },
+    lectura: lecturaInicial(gadget)
+  };
+  const content = await render("chat/dispositivo.hbs", ctx);
+  const msg = await ChatMessage.create({
+    content, speaker: ChatMessage.getSpeaker({ actor }), ...(whisper ? { whisper } : {}),
+    flags: { [SYSTEM_ID]: { card: "dispositivo", actorUuid: actor?.uuid ?? null, gadgetUuid: gadget.uuid, usado: {}, lectura: { tipo: ctx.lectura.tipo, ...(lectura ?? {}) } } }
+  });
+  return msg;
 }

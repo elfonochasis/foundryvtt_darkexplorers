@@ -48,7 +48,8 @@ export class DetvItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       atributo: { cue: "Cuerpo (CUE)", per: "Percepción (PER)", con: "Conocimiento (CON)" },
       atributoClave: { "": "Sin requisitos", cue: "Cuerpo (CUE)", per: "Percepción (PER)", con: "Conocimiento (CON)" },
       tipoPrueba: DETV.tiposPrueba,
-      obtenida: { "": "No obtenida", circunstancial: "Circunstancial", concluyente: "Concluyente" }
+      obtenida: { "": "No obtenida", circunstancial: "Circunstancial", concluyente: "Concluyente" },
+      modo: { "": "Ambas reglas", base: "Solo reglas del manual", phasmo: "Solo modo Phasmophobia" }
     };
     return ctx;
   }

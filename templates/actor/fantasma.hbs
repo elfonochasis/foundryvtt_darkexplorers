@@ -53,14 +53,14 @@
 
       <div class="detv-phasmo">
         <div class="ph-row">
-          <label>Tipo de ente</label>
+          <label>Plantilla</label>
           <select name="plantillaPhasmo">
             <option value="">— Ente propio —</option>
             {{#each plantillas}}<option value="{{key}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}
           </select>
           <button type="button" data-action="plantilla" data-tooltip="Sustituye características y pruebas por las del ente elegido"><i class="fa-solid fa-wand-magic-sparkles"></i> Aplicar plantilla</button>
         </div>
-        {{#if phasmo}}
+        {{#if phasmoPruebas}}
         <div class="ph-pruebas">{{#each phasmoPruebas}}<span class="ph-ev {{#if forzada}}forzada{{/if}}" data-tooltip="{{label}}{{#if forzada}} (garantizada){{/if}}"><img src="{{img}}" alt="">{{label}}</span>{{/each}}</div>
         {{/if}}
         <div class="detv-grid-2 ph-textos">
@@ -69,12 +69,14 @@
           <div class="detv-field"><label>Pistas de comportamiento</label><textarea name="system.comportamiento" rows="2">{{system.comportamiento}}</textarea></div>
           <div class="detv-field"><label>Velocidad en la caza</label><input type="text" name="system.velocidad" value="{{system.velocidad}}"></div>
         </div>
+        {{#if reglas.phasmo}}
         <div class="ph-cordura {{#if cordura.puede}}peligro{{/if}}">
           <span class="ph-label">Umbral de caza</span>
           <input type="number" name="system.umbralCaza" value="{{system.umbralCaza}}" min="0" max="100"><span>%</span>
           <div class="ph-bar"><div class="ph-fill" style="width: {{cordura.media}}%"></div><div class="ph-mark" style="left: {{cordura.umbral}}%"></div></div>
           <span class="ph-estado">{{#if cordura.n}}EM media del grupo: <b>{{cordura.media}} %</b> · {{#if cordura.puede}}<b class="rojo">PUEDE INICIAR UNA CAZA</b>{{else}}aún no caza{{/if}}{{else}}Sin investigadores de jugadores{{/if}}</span>
         </div>
+        {{else}}<p class="detv-hint">Reglas del manual: el ente se vuelve más activo con el tiempo en su zona, las interacciones y la baja EM del grupo. (El umbral de caza es del modo Phasmophobia.)</p>{{/if}}
       </div>
 
       <h3 class="detv-h"><span>Características</span>
@@ -102,6 +104,7 @@
         </span>
       </h3>
       {{#if avisoPruebas}}<p class="detv-aviso">El manual recomienda al menos tres pruebas.</p>{{/if}}
+      <p class="detv-hint">Mostrando las pruebas que cuentan con las {{modoLabel}}.{{#if pruebasOcultas.length}} Ocultas por el otro modo: {{#each pruebasOcultas}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}.{{/if}}</p>
       <ul class="detv-pruebas">
         {{#each pruebas}}
         <li class="prueba tipo-{{tipoKey}} {{#if obtenida}}obtenida{{/if}}" data-item-id="{{id}}" draggable="true">
@@ -139,22 +142,22 @@
 
     <div class="tab {{tab.control.cssClass}}" data-group="primary" data-tab="control">
       <div class="detv-control">
-        <div class="detv-caza-btns">
+        {{#if reglas.caza}}<div class="detv-caza-btns">
           <button type="button" class="detv-big-btn caza" data-action="iniciarCaza"><i class="fa-solid fa-person-running"></i> Iniciar caza ({{duracionCaza}} s)</button>
           <button type="button" class="detv-big-btn" data-action="terminarCaza"><i class="fa-solid fa-stop"></i> Terminar caza</button>
         </div>
-        <p class="detv-hint">Muestra a todos los jugadores la alerta de caza, con cuenta atrás y opciones (esconderse, huir, silencio, protección).</p>
+        <p class="detv-hint">Muestra a todos los jugadores la alerta de caza, con cuenta atrás y opciones (esconderse, huir, silencio, protección).</p>{{/if}}
         <button type="button" class="detv-big-btn caza" data-action="caza"><i class="fa-solid fa-skull"></i> Encuentro inevitable (1d6)</button>
         <p class="detv-hint">El productor lanza 1d6: 1 el investigador escapa ileso · 2-3 pierde EM · 4-6 el ente consigue su objetivo.</p>
         <div class="detv-fx-grid">
-          <button type="button" data-action="drenaje"><i class="fa-solid fa-brain"></i> Pérdida colectiva de EM</button>
-          <button type="button" data-action="evento"><i class="fa-solid fa-ghost"></i> Evento paranormal (1d12)</button>
+          {{#if reglas.herramientas}}<button type="button" data-action="drenaje"><i class="fa-solid fa-brain"></i> Pérdida colectiva de EM</button>{{/if}}
+          {{#if reglas.eventos}}<button type="button" data-action="evento"><i class="fa-solid fa-ghost"></i> Evento paranormal (1d12)</button>{{/if}}
         </div>
-        <h3 class="detv-h"><span>Efectos ambientales para la mesa</span></h3>
+        {{#if reglas.efectos}}<h3 class="detv-h"><span>Efectos ambientales para la mesa</span></h3>
         <div class="detv-fx-grid">
           {{#each efectos}}<button type="button" data-action="fx" data-fx="{{k}}"><i class="{{icon}}"></i> {{label}}</button>{{/each}}
         </div>
-        <p class="detv-hint">Se reproducen en la pantalla de todos los jugadores. Cada jugador puede suavizarlos en los ajustes.</p>
+        <p class="detv-hint">Se reproducen en la pantalla de todos los jugadores. Cada jugador puede suavizarlos en los ajustes.</p>{{/if}}
       </div>
     </div>
   </section>

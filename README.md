@@ -12,6 +12,16 @@ https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/downloa
 
 Cada cambio publicado en `main` genera automáticamente una versión nueva, así que Foundry ofrecerá la actualización desde la lista de sistemas.
 
+## Reglas del manual y extras activables
+
+Por defecto el sistema juega con las **reglas del manual**. Todo lo añadido se activa o desactiva en *Configurar ajustes → Dark Explorers TV → Configurar reglas y extras*:
+
+- **Reglas del manual (opciones):** reparto inicial de PdE, tirada al usar gadgets, mitigar con PdE, metas intermedias y sumar el atributo al dado.
+- **Reglas adicionales:** modo Phasmophobia, consumibles con usos, recuperar EM durante el caso y lecturas de dispositivos decididas por el productor.
+- **Herramientas y ambientación:** efectos ambientales, caza interactiva, reloj REC, chat del directo, eventos paranormales, herramientas del productor y recordatorios de actividad.
+
+Todos los entes (el bestiario original y los 30 de estilo Phasmophobia) funcionan con ambas reglas. Cada prueba indica si cuenta con las reglas del manual, con el modo Phasmophobia o con las dos.
+
 ## Qué incluye
 
 **Fichas**
@@ -30,13 +40,16 @@ Cada cambio publicado en `main` genera automáticamente una versión nueva, así
 - Encuentros en fase de caza y fantasmas aleatorios.
 - Puntos de Escalofrío compartidos en un panel sincronizado, y cambio de fase gastando PdE.
 
-**Gadgets interactivos:**
-- El EMF da una lectura de 1 a 5.
+**Gadgets controlados por el productor:**
+- Cuando un jugador usa un dispositivo, la lectura queda pendiente hasta que el productor la activa desde el chat: EMF de 1 a 5, temperatura, LEDs, voces, capturas de cámara o reacciones de sensores.
+- Desde la misma tarjeta, el productor puede registrar la prueba, pasar un PdE al grupo y anotarla en el diario.
+- Los dispositivos se pueden **desplegar** en una ubicación; el productor los ve en su Sala de control y provoca lecturas cuando quiere.
 - El dispositivo de respuesta binaria y las varillas tienen LEDs de SÍ y NO que enciende el productor.
 - El productor revela desde el chat lo que registran la grabadora, el spiritbox, el libro de escritura automática y el termómetro.
 - Consumibles con usos: sal, crucifijo, incienso, pastillas, cámara de fotos y velas.
 
 **Para la mesa:**
+- **Sala de control del productor:** PV y EM del grupo, susurros privados con efecto solo en la pantalla de un jugador, fases y actividad de los entes, dispositivos desplegados y todas las herramientas.
 - **Caza interactiva:** alerta con cuenta atrás, latidos y opciones para cada jugador.
 - **Reloj REC** visible para todos.
 - **Chat del directo**, con espectadores ficticios que reaccionan a lo que pasa.

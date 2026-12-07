@@ -2,7 +2,7 @@
   "id": "dark-explorers",
   "title": "Dark Explorers TV (DETV)",
   "description": "Sistema no oficial para jugar a Dark Explorers TV (DETV), el juego narrativo de terror paranormal de Jesús Muñoz / perversod20. Investigadores, fantasmas, Puntos de Escalofrío, fases del ente, gadgets, canal de YouVideo y compendios completos.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351"

@@ -2,9 +2,10 @@
  * Clases de documento de Dark Explorers TV.
  */
 import { DETV, SYSTEM_ID, SYSTEM_PATH, signed } from "./config.mjs";
-import { render, setting, formDialog, gmIds, esc } from "./util.mjs";
-import { tirada, opcionesTirada } from "./dice.mjs";
+import { render, setting, formDialog, gmIds, esc, opt } from "./util.mjs";
+import { tirada, opcionesTirada, tarjetaDispositivo } from "./dice.mjs";
 import * as fx from "./fx.mjs";
+import { modosDePruebas } from "./data/phasmo.mjs";
 
 const OWN = () => CONST.DOCUMENT_OWNERSHIP_LEVELS;
 const DISP = () => CONST.TOKEN_DISPOSITIONS;
@@ -220,7 +221,7 @@ export class DetvActor extends Actor {
       actor: this, fase, def: DETV.fases[fase], anterior: DETV.fases[anterior]?.label, motivo
     });
     await ChatMessage.create({ content, whisper: gmIds(), speaker: { alias: "Productor · Control del ente" } });
-    if (fase === "caza" && anterior !== "caza" && setting("efectoCazaAuto")) game.detv.caza.iniciar({ duracion: setting("duracionCaza"), fantasma: this.name });
+    if (fase === "caza" && anterior !== "caza" && opt("efectoCazaAuto") && opt("cazaInteractiva")) game.detv.caza.iniciar({ duracion: setting("duracionCaza"), fantasma: this.name });
   }
 
   async faseAleatoria({ motivo = "" } = {}) {
@@ -231,7 +232,10 @@ export class DetvActor extends Actor {
     return this.cambiarFase(fase, { motivo: motivo || `1d6 = ${roll.total}` });
   }
 
-  /** Aplica la plantilla de un ente de Phasmophobia (pruebas, rasgos y textos). */
+  /**
+   * Aplica la plantilla de un ente: características y pruebas para las reglas del manual
+   * y para el modo Phasmophobia (cada prueba sabe en qué modo cuenta).
+   */
   async aplicarPlantilla(key) {
     const g = DETV.phasmo[key];
     if (!g || this.type !== "fantasma") return;
@@ -242,10 +246,12 @@ export class DetvActor extends Actor {
     if (viejos.length) await this.deleteEmbeddedDocuments("Item", viejos);
     const nuevos = [];
     for (const n of g.car ?? []) { const c = cars.find(i => i.name === n); if (c) nuevos.push(c.toObject()); }
-    for (const k of g.ev) {
+    const modos = modosDePruebas(g.evBase ?? g.ev, g.ev);
+    for (const [k, modo] of Object.entries(modos)) {
       const p = prs.find(i => i.system.clave === k);
       if (!p) continue;
       const o = p.toObject();
+      o.system.modo = modo;
       if (g.forzada === k) o.system.manifestacion = "Prueba garantizada: este ente siempre la deja.";
       nuevos.push(o);
     }
@@ -254,6 +260,7 @@ export class DetvActor extends Actor {
       if (!p) continue;
       const o = p.toObject();
       o.name = `${o.name} (falsa)`;
+      o.system.modo = "phasmo";
       o.system.manifestacion = "Prueba falsa: aparece siempre, pero no forma parte de sus tres pruebas.";
       nuevos.push(o);
     }
@@ -264,12 +271,16 @@ export class DetvActor extends Actor {
     };
     if (!this.name || this.name.startsWith("Ente") || this.name === game.i18n.localize("TYPES.Actor.fantasma")) upd.name = g.name;
     await this.update(upd);
-    ui.notifications.info(`Plantilla aplicada: ${g.name}.`);
+    ui.notifications.info(`Plantilla aplicada: ${g.name}. Sus pruebas funcionan con las reglas del manual y con el modo Phasmophobia.`);
   }
 
   /** Inicia una caza: fase de caza y aviso a todos los jugadores. */
   async iniciarCaza({ duracion = null } = {}) {
     if (this.type !== "fantasma" || !game.user.isGM) return;
+    if (!opt("cazaInteractiva")) {
+      ui.notifications.info("La alerta de caza interactiva está desactivada; el ente pasa a fase de caza.");
+      return this.cambiarFase("caza", { motivo: "Caza iniciada por el productor" });
+    }
     if (this.system.fase !== "caza") await this.cambiarFase("caza", { motivo: "Caza iniciada por el productor" });
     game.detv.caza.iniciar({ duracion: duracion ?? setting("duracionCaza"), fantasma: this.name });
   }
@@ -337,7 +348,7 @@ export class DetvItem extends Item {
     const actor = this.actor;
     const s = this.system;
     if (s.estado === "roto") return ui.notifications.warn(`${this.name} está roto. Habrá que repararlo o sustituirlo.`);
-    const conUsos = s.usos.max > 0;
+    const conUsos = s.usos.max > 0 && opt("equipoExtra");
     if (conUsos && s.usos.value <= 0) return ui.notifications.warn(`${this.name} está agotado.`);
     const upd = {};
     if (conUsos) upd["system.usos.value"] = s.usos.value - 1;
@@ -348,7 +359,9 @@ export class DetvItem extends Item {
     if (s.sinTirada) {
       let extra = "";
       const rolls = [];
-      if (s.curaEM && actor?.system?.em) {
+      if (s.curaEM && actor?.system?.em && !opt("recuperarEM")) {
+        extra = "<i>La recuperación de EM durante el caso está desactivada (regla adicional «Recuperar EM durante el caso»).</i>";
+      } else if (s.curaEM && actor?.system?.em) {
         const r = await new Roll(s.curaEM).evaluate();
         rolls.push(r);
         await actor.update({ "system.em.value": Math.min(actor.system.em.max, actor.system.em.value + r.total), "system.estado.panico": false }, { detvSilencio: true });
@@ -361,13 +374,16 @@ export class DetvItem extends Item {
       return ChatMessage.create({ content, rolls, speaker: ChatMessage.getSpeaker({ actor }), sound: rolls.length ? CONFIG.sounds.dice : null });
     }
 
+    // Sin tirada: la medición queda pendiente para el productor
+    if (!opt("tiradaGadgets")) return tarjetaDispositivo({ actor, gadget: this });
+
     const modo = s.estado === "averiado" ? "desventaja" : "normal";
     let opts = { atributo: s.atributo, modo, tipo: "basica", bonus: 0 };
     if (!rapido) {
       opts = await opcionesTirada({ actor, atributo: s.atributo, label: `Usar ${this.name}`, modo, gadget: this });
       if (!opts) return;
     }
-    if (s.tipo === "emf" && setting("efectosSonido")) fx.sonar("emf");
+    if (s.tipo === "emf" && setting("efectosSonido") && opt("efectosAmbientales")) fx.sonar("emf");
     return tirada({ actor, ...opts, label: `Usa: ${this.name}`, gadget: this });
   }
 

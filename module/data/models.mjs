@@ -2,6 +2,7 @@
  * DataModels de Dark Explorers TV.
  */
 import { DETV } from "../config.mjs";
+import { pruebaActiva } from "../util.mjs";
 
 const {
   HTMLField, NumberField, SchemaField, StringField, BooleanField, ArrayField, ObjectField
@@ -90,7 +91,7 @@ export class FantasmaData extends foundry.abstract.TypeDataModel {
   get recuento() {
     const circ = game.settings.get("dark-explorers", "subsCircunstancial");
     const conc = game.settings.get("dark-explorers", "subsConcluyente");
-    const pruebas = this.parent.items.filter(i => i.type === "prueba");
+    const pruebas = this.parent.items.filter(i => i.type === "prueba" && pruebaActiva(i));
     const r = { total: pruebas.length, obtenidas: 0, circ: 0, conc: 0, subs: 0 };
     for (const p of pruebas) {
       if (p.system.obtenida === "circunstancial") { r.circ++; r.obtenidas++; }
@@ -173,6 +174,8 @@ export class GadgetData extends foundry.abstract.TypeDataModel {
       estado: str("ok", { choices: () => DETV.estadosGadget }),
       usos: new SchemaField({ value: int(0, { min: 0 }), max: int(0, { min: 0 }) }),
       sinTirada: bool(),
+      desplegado: bool(),
+      ubicacion: str(),
       curaEM: str(),
       efecto: str(),
       detecta: str(),
@@ -215,6 +218,7 @@ export class PruebaData extends foundry.abstract.TypeDataModel {
       ejemplos: str(),
       manifestacion: str(),
       obtenida: str("", { choices: { "": "No obtenida", circunstancial: "Circunstancial", concluyente: "Concluyente" } }),
+      modo: str("", { choices: { "": "Ambas reglas", base: "Solo reglas del manual", phasmo: "Solo modo Phasmophobia" } }),
       descripcion: html()
     };
   }

@@ -5,11 +5,11 @@ import crypto from "node:crypto";
 import { ARQUETIPOS, GADGETS, CARACTERISTICAS, PRUEBAS } from "./content/content-items.mjs";
 import { INVESTIGADORES, BESTIARIO, PNJS, CANALES } from "./content/content-actors.mjs";
 import { REGLAS, AVENTURA } from "./content/content-journals.mjs";
-import { PHASMO, PRUEBAS_EXTRA, GADGETS_EXTRA, EVENTOS } from "./content/content-phasmo.mjs";
+import { PHASMO, PRUEBAS_EXTRA, GADGETS_EXTRA, EVENTOS, modosDePruebas, BESTIARIO_PHASMO } from "./content/content-phasmo.mjs";
 
 const PI = n => `systems/dark-explorers/icons/items/${n}.svg`;
 const pp = (...a) => a.map(t => `<p>${t}</p>`).join("");
-for (const e of PRUEBAS_EXTRA) PRUEBAS.push({ name: e.name, img: PI(e.icon), system: { clave: e.clave, tipo: e.tipo, tabla: e.tabla, gadgets: e.gadgets, ejemplos: e.ejemplos, manifestacion: "", obtenida: "", descripcion: pp(...e.desc) } });
+for (const e of PRUEBAS_EXTRA) PRUEBAS.push({ name: e.name, img: PI(e.icon), system: { clave: e.clave, tipo: e.tipo, tabla: e.tabla, gadgets: e.gadgets, ejemplos: e.ejemplos, manifestacion: "", obtenida: "", modo: "phasmo", descripcion: pp(...e.desc) } });
 for (const g of GADGETS_EXTRA) GADGETS.push({ name: g.name, img: PI(`gadget-${g.icon}`), system: {
   categoria: g.cat, tipo: g.tipo, atributo: g.at, detecta: g.detecta ?? "", descripcion: pp(g.desc), fuenteLuz: !!g.fuenteLuz, enMano: false, encendido: false,
   estado: "ok", interfiere: "", usos: { value: g.usos ?? 0, max: g.usos ?? 0 }, sinTirada: !!g.sinTirada, curaEM: g.curaEM ?? "", efecto: g.efecto ?? "" } });
@@ -80,16 +80,22 @@ INVESTIGADORES.forEach((v, i) => {
   }, i));
 });
 
+const pruebaPorClave = k => PRUEBAS.find(x => x.system.clave === k);
 BESTIARIO.forEach((f, i) => {
+  const tipo = PHASMO.find(g => g.key === BESTIARIO_PHASMO[f.name]);
+  const base = Object.keys(f.pr).map(n => findItem("pruebas", n).system.clave);
+  const modos = modosDePruebas(base, tipo?.ev ?? []);
   const items = [
     ...f.car.map(n => {
       const c = structuredClone(findItem("caracteristicas", n));
       if (f.efectos?.[n]) c.system.efecto = f.efectos[n];
       return { ...c, type: "caracteristica" };
     }),
-    ...Object.entries(f.pr).map(([n, man]) => {
-      const p = structuredClone(findItem("pruebas", n));
-      p.system.manifestacion = man;
+    ...Object.entries(modos).map(([k, modo]) => {
+      const p = structuredClone(pruebaPorClave(k));
+      const man = Object.entries(f.pr).find(([n]) => findItem("pruebas", n).system.clave === k)?.[1];
+      p.system.manifestacion = man ?? `Modo Phasmophobia: se comporta como ${tipo?.name}.`;
+      p.system.modo = modo;
       return { ...p, type: "prueba" };
     })
   ];
@@ -97,6 +103,8 @@ BESTIARIO.forEach((f, i) => {
     name: f.name, type: "fantasma", img: f.img,
     system: {
       fase: "aturdimiento", actividad: { value: f.actividad ?? 1, max: 5 }, zona: f.zona, emplazamiento: f.emplazamiento, alias: f.alias,
+      tipoPhasmo: tipo?.key ?? "", fortaleza: "", debilidad: "", comportamiento: tipo ? `En modo Phasmophobia se comporta como ${tipo.name}: ${tipo.comportamiento}` : "",
+      velocidad: tipo?.velocidad ?? "", umbralCaza: tipo?.umbral ?? 50,
       fraude: !!f.fraude, fraudeDescubierto: false, subsFraude: 150, trasfondo: f.trasfondo, debilidades: f.debilidades, notas: f.notas ?? ""
     },
     items,
@@ -108,14 +116,15 @@ const EVL = { emf5: "Lectura EMF 5", tci: "Spirit box (TCI)", marcas: "Huellas U
 PHASMO.forEach((g, i) => {
   const items = [
     ...(g.car ?? []).map(n => ({ ...structuredClone(findItem("caracteristicas", n)), type: "caracteristica" })),
-    ...g.ev.map(k => {
-      const p = structuredClone(PRUEBAS.find(x => x.system.clave === k));
+    ...Object.entries(modosDePruebas(g.evBase, g.ev)).map(([k, modo]) => {
+      const p = structuredClone(pruebaPorClave(k));
+      p.system.modo = modo;
       if (g.forzada === k) p.system.manifestacion = "Prueba garantizada: este ente siempre la deja.";
       return { ...p, type: "prueba" };
     }),
     ...(g.falsas ?? []).map(k => {
-      const p = structuredClone(PRUEBAS.find(x => x.system.clave === k));
-      p.name += " (falsa)"; p.system.manifestacion = "Prueba falsa: aparece siempre, pero no forma parte de sus tres pruebas.";
+      const p = structuredClone(pruebaPorClave(k));
+      p.name += " (falsa)"; p.system.modo = "phasmo"; p.system.manifestacion = "Prueba falsa: aparece siempre, pero no forma parte de sus tres pruebas.";
       return { ...p, type: "prueba" };
     })
   ];
@@ -128,6 +137,7 @@ PHASMO.forEach((g, i) => {
       tipoPhasmo: g.key, fortaleza: g.fortaleza, debilidad: g.debilidad, comportamiento: g.comportamiento, velocidad: g.velocidad, umbralCaza: g.umbral,
       fraude: false, fraudeDescubierto: false, subsFraude: 150,
       trasfondo: pp(`Tipo de ente inspirado en <i>Phasmophobia</i> (Kinetic Games). Pruebas: <b>${g.ev.map(k => EVL[k]).join(", ")}</b>${g.forzada ? ` (siempre deja: ${EVL[g.forzada]})` : ""}${g.falsas ? `; además muestra siempre ${g.falsas.map(k => EVL[k]).join(", ")} como prueba falsa` : ""}.`,
+        `Con las reglas del manual deja: <b>${g.evBase.map(k => PRUEBAS.find(x => x.system.clave === k)?.name).join(", ")}</b>.`,
         "Elige su zona de influencia, dale una historia y colócalo en tu caso."),
       debilidades: pp(g.debilidad), notas: pp(`<b>Umbral de caza:</b> ${g.umbral} % de EM media del grupo.`, `<b>Velocidad:</b> ${g.velocidad}.`, `<b>Pistas:</b> ${g.comportamiento}`)
     },
@@ -174,7 +184,7 @@ const journal = (pack, j, i) => {
   const tablaEntes = `<table><thead><tr><th>Ente</th><th>EMF 5</th><th>Spirit box</th><th>UV</th><th>Orbes</th><th>Escritura</th><th>Bajo cero</th><th>D.O.T.S.</th><th>Caza</th></tr></thead><tbody>${PHASMO.slice().sort((a, b) => a.name.localeCompare(b.name)).map(fila).join("")}</tbody></table>`;
   const fichas = PHASMO.slice().sort((a, b) => a.name.localeCompare(b.name)).map(g => `<h3>${g.name}${g.name !== g.en ? ` (${g.en})` : ""}</h3><p><b>Fortaleza:</b> ${g.fortaleza}<br><b>Debilidad:</b> ${g.debilidad}<br><b>Pistas:</b> ${g.comportamiento}<br><b>Velocidad:</b> ${g.velocidad} · <b>Umbral de caza:</b> ${g.umbral} %</p>`).join("");
   const pagina = { name: "Entes estilo Phasmophobia", content: `
-<p>Variante opcional que trae a DETV los entes de <i>Phasmophobia</i> (Kinetic Games), el juego que inspiró el manual. Cada ente deja <b>tres pruebas</b>: el grupo debe reunirlas y <b>identificar</b> al ente antes de publicar.</p>
+<p>Variante opcional que trae a DETV los entes de <i>Phasmophobia</i> (Kinetic Games), el juego que inspiró el manual. Se activa en <i>Reglas opcionales y extras → Modo Phasmophobia</i>. Cada ente deja <b>tres pruebas</b>: el grupo debe reunirlas y <b>identificar</b> al ente antes de publicar.</p>
 <h2>Cómo se juega</h2>
 <ul><li>Añade dos pruebas extra a tu caso: <b>Lectura EMF 5</b> (circunstancial) y <b>Silueta D.O.T.S.</b> (concluyente). Las otras cinco ya existen en DETV: transcomunicación (spirit box), marcas y huellas (UV), orbes, escritura automática y descenso de temperaturas.</li>
 <li>Importa un ente del compendio <b>DETV · Entes</b> o usa <i>Aplicar plantilla</i> en la ficha de cualquier fantasma.</li>

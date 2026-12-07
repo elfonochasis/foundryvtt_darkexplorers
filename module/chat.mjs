@@ -2,7 +2,7 @@
  * Botones interactivos de las tarjetas de chat.
  */
 import { SYSTEM_ID, SOCKET } from "./config.mjs";
-import { formDialog, esc } from "./util.mjs";
+import { formDialog, esc, opt, pruebaActiva, gmIds } from "./util.mjs";
 import { tirada } from "./dice.mjs";
 import * as pde from "./pde.mjs";
 
@@ -24,23 +24,86 @@ export function onRenderChatMessage(message, html) {
       b.disabled = true; b.classList.add("usado");
     });
   }
-  // Respuesta del más allá
-  if (flags.respuesta) {
-    const box = html.querySelector(".detv-respuesta");
-    if (box) {
-      box.classList.add("visible", `r-${flags.respuesta.tipo}`);
-      const t = box.querySelector(".detv-respuesta-texto");
-      if (t) t.textContent = flags.respuesta.texto;
-      if (flags.respuesta.tipo === "si") box.querySelector(".led-si")?.classList.add("on");
-      if (flags.respuesta.tipo === "no") box.querySelector(".led-no")?.classList.add("on");
-    }
-  }
+  pintarLectura(html, flags.lectura);
   html.querySelectorAll("[data-detv-action]").forEach(btn => {
     btn.addEventListener("click", ev => {
       ev.preventDefault();
       ev.stopPropagation();
       handle(message, btn.dataset.detvAction, btn).catch(err => console.error("DETV |", err));
     });
+  });
+}
+
+/** Muestra en la tarjeta la lectura que ha decidido el productor. */
+function pintarLectura(html, l) {
+  const box = html.querySelector("[data-lectura]");
+  if (!box || !l) return;
+  const hay = l.valor !== undefined || l.texto !== undefined;
+  box.classList.toggle("pendiente", !hay);
+  if (!hay) return;
+  box.classList.add("revelada");
+  const txt = box.querySelector(".lt-texto");
+  switch (l.tipo) {
+    case "emf": {
+      const v = Number(l.valor) || 0;
+      box.querySelectorAll(".emf-led").forEach((led, i) => led.classList.toggle("on", i < v));
+      box.querySelector(".dc-emf")?.classList.toggle("valida", v >= 4);
+      const e = box.querySelector(".emf-txt");
+      if (e) e.textContent = v >= 4 ? `¡Lectura ${v}!` : v ? `Nivel ${v}` : "Sin lectura";
+      break;
+    }
+    case "binario":
+      box.querySelector(".led-si")?.classList.toggle("on", l.valor === "si");
+      box.querySelector(".led-no")?.classList.toggle("on", l.valor === "no");
+      if (l.valor === "nada") box.classList.add("sin-respuesta");
+      break;
+    case "termometro":
+      if (txt) txt.textContent = l.texto ?? "--,- °C";
+      box.classList.toggle("bajo-cero", Number(l.valor) <= 0 && l.valor !== null && l.valor !== undefined && l.valor !== "");
+      break;
+    default:
+      if (txt) txt.textContent = l.texto ?? "";
+  }
+}
+
+/** Guarda una lectura y lanza el efecto que le corresponde. */
+async function fijarLectura(message, datos, efecto = null) {
+  const actual = message.flags[SYSTEM_ID].lectura ?? {};
+  await message.update({ [`flags.${SYSTEM_ID}.lectura`]: { ...actual, ...datos } });
+  if (efecto && opt("efectosAmbientales")) game.detv.fx.emitir(efecto, { silencioso: true });
+  else if (efecto) game.detv.mesa.directo.emitir(efecto);
+}
+
+/** Diálogo para marcar una prueba del ente como obtenida a partir de una lectura. */
+async function registrarPrueba(message) {
+  const fantasmas = game.actors.filter(a => a.type === "fantasma");
+  if (!fantasmas.length) return ui.notifications.warn("No hay fantasmas en el mundo.");
+  const enEscena = canvas?.scene?.tokens?.find(t => t.actor?.type === "fantasma")?.actor;
+  const opciones = fantasmas.flatMap(f => f.items.filter(i => i.type === "prueba" && pruebaActiva(i)).map(i =>
+    `<option value="${f.id}.${i.id}" ${f === enEscena ? "" : ""}>${esc(f.name)} · ${esc(i.name)}${i.system.obtenida ? " (ya obtenida)" : ""}</option>`)).join("");
+  if (!opciones) return ui.notifications.warn("Los fantasmas no tienen pruebas activas con las reglas actuales.");
+  const pool = pde.pool();
+  const data = await formDialog({
+    title: "Registrar prueba",
+    content: `<div class="detv-form">
+      <div class="form-group"><label>Prueba</label><select name="ref">${opciones}</select></div>
+      <div class="form-group"><label>Cuenta como</label><select name="nivel"><option value="">Su tipo</option><option value="circunstancial">Circunstancial</option><option value="concluyente">Concluyente</option></select></div>
+      <div class="form-group"><label>PdE al grupo</label><input type="checkbox" name="pde" ${pool.productor > 0 ? "checked" : "disabled"}></div>
+      <div class="form-group"><label>Marcar en el diario</label><input type="checkbox" name="diario"></div>
+      <p class="hint">Encontrar una prueba es un éxito: según el manual, un PdE puede pasar al grupo.</p></div>`,
+    ok: "Registrar", icon: "fa-solid fa-file-circle-check"
+  });
+  if (!data) return;
+  const [fid, iid] = data.ref.split(".");
+  const item = game.actors.get(fid)?.items.get(iid);
+  if (!item) return;
+  const nivel = data.nivel || (item.system.tipo === "mixta" ? "circunstancial" : item.system.tipo);
+  await item.update({ "system.obtenida": nivel });
+  if (data.pde) await pde.mover("productor", "grupo", 1);
+  if (data.diario && item.system.clave) await game.detv.canal.canalActivo()?.update({ [`system.diario.${item.system.clave}`]: 1 });
+  await ChatMessage.create({
+    whisper: gmIds(), speaker: { alias: "Productor" },
+    content: `<div class="detv-card detv-mini"><b>Prueba registrada:</b> ${esc(item.name)} (${nivel}) en ${esc(item.parent.name)}.${data.pde ? " Un PdE pasa al grupo." : ""}</div>`
   });
 }
 
@@ -101,25 +164,62 @@ async function handle(message, accion, btn) {
       await marcar(message, accion);
       return actor.tirarPanico();
 
-    /* ---- Respuestas del más allá (solo productor) ---- */
-    case "resp-si":
-    case "resp-no":
+    /* ---- Lecturas de dispositivos (solo productor) ---- */
+    case "lect-emf": {
       if (!game.user.isGM) return;
-      await message.setFlag(SYSTEM_ID, "respuesta", { tipo: accion === "resp-si" ? "si" : "no", texto: accion === "resp-si" ? "SÍ" : "NO" });
-      return game.detv.fx.emitir("golpe");
-
-    case "resp-texto": {
+      const v = Number(btn.dataset.valor);
+      return fijarLectura(message, { valor: v }, v >= 4 ? "emf" : null);
+    }
+    case "lect-si":
+    case "lect-no":
+      if (!game.user.isGM) return;
+      return fijarLectura(message, { valor: accion === "lect-si" ? "si" : "no" }, "golpe");
+    case "lect-nada": {
+      if (!game.user.isGM) return;
+      const tipo = flags.lectura?.tipo;
+      const textos = { termometro: "Temperatura normal", camara: "Nada fuera de lo normal", texto: "Solo estática…" };
+      return fijarLectura(message, { valor: "nada", texto: textos[tipo] ?? "Sin reacción" });
+    }
+    case "lect-temp": {
       if (!game.user.isGM) return;
       const data = await formDialog({
-        title: "Respuesta del otro lado",
-        content: `<div class="detv-form"><div class="form-group stacked"><label>Lo que registra el dispositivo</label>
-          <input type="text" name="texto" placeholder="«…sal de aquí…», -4 °C, garabatos ilegibles…" autofocus></div></div>`,
+        title: "Lectura del termómetro",
+        content: `<div class="detv-form"><div class="form-group"><label>Temperatura (°C)</label><input type="number" name="t" value="-2" step="0.1" autofocus></div>
+          <p class="hint">Bajo cero cuenta como «descenso pronunciado de temperaturas».</p></div>`,
+        ok: "Mostrar"
+      });
+      if (!data) return;
+      const t = Number(data.t);
+      return fijarLectura(message, { valor: t, texto: `${t.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} °C` }, t <= 0 ? "escalofrio" : null);
+    }
+    case "lect-texto": {
+      if (!game.user.isGM) return;
+      const tipo = flags.lectura?.tipo;
+      const ph = { texto: "«…sal de aquí…», risas, tu nombre…", camara: "Una sombra cruza el pasillo; un orbe flota sobre la cama…" }[tipo] ?? "El sensor pita; los puntos láser se distorsionan…";
+      const data = await formDialog({
+        title: "Lectura del dispositivo",
+        content: `<div class="detv-form"><div class="form-group stacked"><label>Lo que registra</label><input type="text" name="texto" placeholder="${ph}" autofocus></div></div>`,
         ok: "Revelar", icon: "fa-solid fa-ghost"
       });
       if (!data?.texto) return;
-      await message.setFlag(SYSTEM_ID, "respuesta", { tipo: "texto", texto: data.texto });
-      return game.detv.fx.emitir("interferencia");
+      return fijarLectura(message, { valor: "texto", texto: data.texto }, tipo === "texto" ? "interferencia" : null);
     }
+    case "rec-actividad": {
+      if (!game.user.isGM) return;
+      const entes = canvas?.scene?.tokens?.filter(t => t.actor?.type === "fantasma").map(t => t.actor) ?? [];
+      const lista = entes.length ? [...new Set(entes)] : game.actors.filter(a => a.type === "fantasma");
+      for (const f of lista) await f.update({ "system.actividad.value": Math.min(5, f.system.actividad.value + 1) });
+      ui.notifications.info(`Actividad +1: ${lista.map(f => f.name).join(", ") || "ningún ente"}.`);
+      return marcar(message, accion);
+    }
+    case "rec-drenaje":
+      if (!game.user.isGM) return;
+      await marcar(message, accion);
+      return game.detv.mesa.drenaje();
+
+    case "registrar-prueba":
+      if (!game.user.isGM) return;
+      return registrarPrueba(message);
 
     /* ---- Resultado de un encuentro de caza ---- */
     case "caza-em": {

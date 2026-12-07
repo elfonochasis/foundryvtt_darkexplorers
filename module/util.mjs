@@ -56,3 +56,21 @@ export function volume() {
   try { return game.settings.get("core", "globalInterfaceVolume") ?? 0.5; }
   catch { return 0.5; }
 }
+
+/* -------------------------------------------- */
+/*  Reglas opcionales                           */
+/* -------------------------------------------- */
+
+/** Lee una regla opcional o extra sin fallar si aún no está registrada. */
+export function opt(key) {
+  try { return game.settings.get(SYSTEM_ID, key); } catch { return false; }
+}
+
+export const modoPhasmo = () => opt("modoPhasmo");
+
+/** ¿La prueba cuenta con las reglas activas? ("" ambas, "base", "phasmo") */
+export function pruebaActiva(item) {
+  const m = item?.system?.modo ?? "";
+  if (!m) return true;
+  return m === (modoPhasmo() ? "phasmo" : "base");
+}

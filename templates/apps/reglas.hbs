@@ -1,0 +1,23 @@
+<div class="detv-reglas-form">
+  <div class="reglas-scroll">
+    {{#each grupos}}
+    <fieldset>
+      <legend><i class="{{icon}}"></i> {{grupo}}</legend>
+      <p class="hint">{{hint}}</p>
+      {{#each opciones}}
+      <div class="regla {{#if isBool}}bool{{/if}}">
+        {{#if isBool}}
+          <label class="sw"><input type="checkbox" name="{{key}}" {{#if value}}checked{{/if}}><span class="slider"></span></label>
+          <div><b>{{label}}</b>{{#if hint}}<p class="hint">{{hint}}</p>{{/if}}</div>
+        {{else}}
+          <div class="regla-label"><b>{{label}}</b>{{#if hint}}<p class="hint">{{hint}}</p>{{/if}}</div>
+          {{#if isNumber}}<input type="number" name="{{key}}" value="{{value}}" min="0">{{/if}}
+          {{#if isSelect}}<select name="{{key}}">{{#each choices}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select>{{/if}}
+        {{/if}}
+      </div>
+      {{/each}}
+    </fieldset>
+    {{/each}}
+  </div>
+  <footer class="reglas-footer"><button type="submit"><i class="fa-solid fa-floppy-disk"></i> Guardar</button></footer>
+</div>

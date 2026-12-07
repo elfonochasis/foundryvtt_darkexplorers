@@ -2,8 +2,9 @@
  * Fichas de actor (ApplicationV2) de Dark Explorers TV.
  */
 import { DETV, SYSTEM_ID, SYSTEM_PATH, signed, deducirEntes } from "../config.mjs";
-import { enrich, setting, formDialog, esc } from "../util.mjs";
+import { enrich, setting, formDialog, esc, opt, modoPhasmo, pruebaActiva } from "../util.mjs";
 import { limitesGadgets, publicarEpisodio, canalActivo } from "../canal.mjs";
+import { tarjetaDispositivo } from "../dice.mjs";
 import * as fx from "../fx.mjs";
 import * as mesa from "../mesa.mjs";
 
@@ -47,6 +48,11 @@ class DetvActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       actor, system: actor.system, systemFields: actor.system.schema.fields,
       config: DETV, isGM: game.user.isGM, owner: actor.isOwner, editable: this.isEditable,
       sysPath: SYSTEM_PATH,
+      reglas: {
+        phasmo: modoPhasmo(), usos: opt("equipoExtra"), efectos: opt("efectosAmbientales"), caza: opt("cazaInteractiva"),
+        eventos: opt("eventosParanormales"), herramientas: opt("herramientasProductor"), metas: opt("metasIntermedias"),
+        control: opt("controlLecturas")
+      },
       tabs: this.constructor.TABS_DEF.map(t => ({ ...t, group: grupo, active: this.tabGroups[grupo] === t.id, cssClass: this.tabGroups[grupo] === t.id ? "active" : "" }))
     });
     ctx.tab = Object.fromEntries(ctx.tabs.map(t => [t.id, t]));
@@ -155,7 +161,8 @@ export class InvestigadorSheet extends DetvActorSheet {
       rasgo: InvestigadorSheet.#rasgo,
       panico: InvestigadorSheet.#panico,
       ajustarAtributo: InvestigadorSheet.#ajustarAtributo,
-      recargar: InvestigadorSheet.#recargar
+      recargar: InvestigadorSheet.#recargar,
+      activarLectura: InvestigadorSheet.#activarLectura
     }
   };
 
@@ -193,14 +200,14 @@ export class InvestigadorSheet extends DetvActorSheet {
       id: g.id, name: g.name, img: g.img, s: g.system,
       categoria: DETV.categoriasGadget[g.system.categoria], estadoLabel: DETV.estadosGadget[g.system.estado],
       atributo: g.system.atributo.toUpperCase(),
-      usos: g.system.usos.max > 0 ? `${g.system.usos.value}/${g.system.usos.max}` : null,
-      agotado: g.system.usos.max > 0 && g.system.usos.value <= 0
+      usos: opt("equipoExtra") && g.system.usos.max > 0 ? `${g.system.usos.value}/${g.system.usos.max}` : null,
+      agotado: opt("equipoExtra") && g.system.usos.max > 0 && g.system.usos.value <= 0
     }));
     const lim = limitesGadgets();
     const nb = gadgets.filter(g => g.system.categoria === "basico").length;
     const ne = gadgets.filter(g => g.system.categoria === "extra").length;
-    const enMano = gadgets.filter(g => g.system.enMano && !g.system.fuenteLuz).length;
-    const luces = gadgets.filter(g => g.system.enMano && g.system.fuenteLuz).length;
+    const enMano = gadgets.filter(g => g.system.enMano && !g.system.desplegado && !g.system.fuenteLuz).length;
+    const luces = gadgets.filter(g => g.system.enMano && !g.system.desplegado && g.system.fuenteLuz).length;
     ctx.limites = {
       nivel: DETV.nivelesCanal[lim.nivel].label,
       basicos: { n: nb, max: lim.basicos === Infinity ? "∞" : lim.basicos, exceso: nb > lim.basicos },
@@ -216,12 +223,26 @@ export class InvestigadorSheet extends DetvActorSheet {
     return ctx;
   }
 
+  _onRender(context, options) {
+    super._onRender(context, options);
+    this.element.querySelectorAll("input[data-item-field]").forEach(inp => {
+      inp.addEventListener("change", ev => {
+        ev.stopPropagation();
+        const item = this._getItem(inp);
+        if (item) item.update({ [`system.${inp.dataset.itemField}`]: inp.value });
+      });
+    });
+  }
+
   static #usarGadget(event, target) { return this._getItem(target)?.usar({ rapido: event.shiftKey }); }
 
   static #toggleGadget(event, target) {
     const item = this._getItem(target);
     const f = target.dataset.field;
-    if (item) return item.update({ [`system.${f}`]: !item.system[f] });
+    if (!item) return;
+    const upd = { [`system.${f}`]: !item.system[f] };
+    if (f === "desplegado" && !item.system.desplegado) Object.assign(upd, { "system.enMano": false, "system.encendido": true });
+    return item.update(upd);
   }
 
   static #estadoGadget(event, target) {
@@ -249,6 +270,12 @@ export class InvestigadorSheet extends DetvActorSheet {
   static #panico() { return this.document.tirarPanico(); }
 
   static #recargar(event, target) { return this._getItem(target)?.recargar(); }
+
+  /** El productor provoca una lectura en un dispositivo del investigador. */
+  static #activarLectura(event, target) {
+    const item = this._getItem(target);
+    if (item && game.user.isGM) return tarjetaDispositivo({ actor: this.document, gadget: item, porProductor: true });
+  }
 
   static #ajustarAtributo(event, target) {
     const k = target.dataset.atributo;
@@ -298,7 +325,10 @@ export class FantasmaSheet extends DetvActorSheet {
     ctx.faseActual = DETV.fases[s.fase];
     ctx.actividad = [1, 2, 3, 4, 5].map(n => ({ n, on: n <= s.actividad.value }));
     ctx.caracteristicas = a.items.filter(i => i.type === "caracteristica").map(i => ({ id: i.id, name: i.name, img: i.img, efecto: i.system.efecto, opuesta: i.system.opuesta }));
-    ctx.pruebas = a.items.filter(i => i.type === "prueba").map(i => ({
+    const todas = a.items.filter(i => i.type === "prueba");
+    ctx.pruebasOcultas = todas.filter(i => !pruebaActiva(i)).map(i => i.name);
+    ctx.modoLabel = modoPhasmo() ? "modo Phasmophobia" : "reglas del manual";
+    ctx.pruebas = todas.filter(i => pruebaActiva(i)).map(i => ({
       id: i.id, name: i.name, img: i.img, tipo: DETV.tiposPrueba[i.system.tipo], tipoKey: i.system.tipo,
       obtenida: i.system.obtenida, obtenidaLabel: i.system.obtenida ? `Obtenida (${i.system.obtenida})` : "Pendiente",
       gadgets: i.system.gadgets, manifestacion: i.system.manifestacion, subs: i.system.subs
@@ -310,7 +340,7 @@ export class FantasmaSheet extends DetvActorSheet {
     ctx.avisoPruebas = ctx.pruebas.length < 3;
     ctx.plantillas = Object.values(DETV.phasmo).sort((x, y) => x.name.localeCompare(y.name)).map(g => ({ key: g.key, name: g.name, en: g.en, sel: g.key === s.tipoPhasmo }));
     ctx.phasmo = s.tipoPhasmo ? DETV.phasmo[s.tipoPhasmo] : null;
-    if (ctx.phasmo) ctx.phasmoPruebas = ctx.phasmo.ev.map(k => ({ ...DETV.pruebas[k], key: k, forzada: ctx.phasmo.forzada === k, img: `${SYSTEM_PATH}/icons/items/${DETV.pruebas[k].icon}.svg` }));
+    if (ctx.phasmo && modoPhasmo()) ctx.phasmoPruebas = ctx.phasmo.ev.map(k => ({ ...DETV.pruebas[k], key: k, forzada: ctx.phasmo.forzada === k, img: `${SYSTEM_PATH}/icons/items/${DETV.pruebas[k].icon}.svg` }));
     ctx.cordura = s.cordura;
     ctx.duracionCaza = setting("duracionCaza");
     ctx.pruebas.forEach(p => { p.clave = a.items.get(p.id)?.system.clave; });
@@ -427,12 +457,12 @@ export class CanalSheet extends DetvActorSheet {
     ctx.digitos = String(s.suscriptores).padStart(5, "0").split("");
     ctx.metas = s.metas.map((m, i) => ({ ...m, i, pos: Math.min(100, m.subs < 500 ? (m.subs / 500) * 50 : 50 + ((m.subs - 500) / 1500) * 50) }));
     ctx.episodios = s.episodios.map((e, i) => ({ ...e, i, tipoLabel: DETV.tiposEpisodio[e.tipo] ?? e.tipo })).reverse();
-    ctx.diario = Object.entries(DETV.pruebas).map(([k, v]) => ({
-      key: k, ...v, estado: Number(s.diario?.[k] ?? 0), img: `${SYSTEM_PATH}/icons/items/${v.icon}.svg`, relevante: DETV.pruebasPhasmo.includes(k),
+    ctx.diario = Object.entries(DETV.pruebas).filter(([, v]) => modoPhasmo() || !v.phasmo).map(([k, v]) => ({
+      key: k, ...v, estado: Number(s.diario?.[k] ?? 0), img: `${SYSTEM_PATH}/icons/items/${v.icon}.svg`, relevante: modoPhasmo() && DETV.pruebasPhasmo.includes(k),
       tipoLabel: DETV.tiposPrueba[v.tipo]
     }));
     ctx.confirmadas = ctx.diario.filter(d => d.estado === 1).length;
-    const candidatos = deducirEntes(s.diario ?? {});
+    const candidatos = modoPhasmo() ? deducirEntes(s.diario ?? {}) : [];
     const total = Object.keys(DETV.phasmo).length;
     ctx.deduccion = {
       total, n: candidatos.length, filtrado: candidatos.length < total,
