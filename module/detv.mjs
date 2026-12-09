@@ -18,6 +18,9 @@ import { quitarHojaCore, generacion } from "./compat.mjs";
 import { PHASMO } from "./data/phasmo.mjs";
 import { registrarReglas } from "./apps/reglas.mjs";
 import { SalaControl, refrescarSala } from "./apps/sala.mjs";
+import { registrarSoporte } from "./soporte.mjs";
+
+registrarSoporte({ id: "dark-explorers", tipo: "system", titulo: "Dark Explorers TV (DETV)", repo: "https://github.com/elfonochasis/foundryvtt_darkexplorers" });
 
 /** Re-renderiza la interfaz del sistema tras cambiar reglas o extras. */
 export function refrescarTodo() {
