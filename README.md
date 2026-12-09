@@ -4,7 +4,7 @@ Sistema **no oficial** para jugar a *Dark Explorers TV*, el juego narrativo de t
 
 ## Instalación
 
-En Foundry VTT **v13**: *Configuración → Sistemas de juego → Instalar sistema*. Pega esta URL en **URL del manifiesto**:
+En Foundry VTT **v13 o v14** (verificado con 14.371): *Configuración → Sistemas de juego → Instalar sistema*. Pega esta URL en **URL del manifiesto**:
 
 ```
 https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/download/system.json

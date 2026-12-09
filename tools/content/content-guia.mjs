@@ -142,6 +142,7 @@ ${tabla(["", "Reglas del manual", "Modo Phasmophobia"], [
 <h3>Un fantasma muestra «Ocultas por el otro modo»</h3><p>Es normal: esas pruebas solo cuentan con el otro juego de reglas. Puedes cambiar el modo de cada prueba en su ficha.</p>
 <h3>El chat de Twitch no conecta</h3><p>Comprueba el nombre del canal, que el directo esté activado y que el productor esté conectado. Algunas redes o extensiones bloquean las conexiones WebSocket con Twitch.</p>
 <h3>Los efectos molestan o marean</h3><p>Cada jugador puede activar <i>Efectos visuales suaves</i> o quitar los sonidos en sus ajustes, y el productor puede desactivar los efectos para toda la mesa.</p>
+<h3>¿Funciona en Foundry v13 y v14?</h3><p>Sí. El sistema detecta la versión y usa la API de cada una (por ejemplo, los modos de visibilidad de los mensajes de la v14). En el diálogo de tirada puedes elegir la visibilidad: pública, solo productor, a ciegas o solo para ti.</p>
 <h3>¿Cómo actualizo el sistema?</h3><p>Desde <i>Configuración → Sistemas de juego → Actualizar</i>: cada cambio publicado en el repositorio genera una versión nueva.</p>` }
   ]
 };

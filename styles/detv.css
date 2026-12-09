@@ -1098,3 +1098,7 @@ body.detv-cazando:has(#detv-caza.suave) #board { animation: none; filter: bright
 #detv-osd[data-pos="derecha"] { left: auto; right: calc(var(--sidebar-width, 300px) + 24px); transform: none; }
 .caza-opciones button { line-height: 1.3; padding: 9px 8px; white-space: normal; }
 .diario-foot { align-items: center; gap: 8px; }
+
+/* v14: los controles de cabecera y menús contextuales comparten API; cualquier icono FA de la cabecera conserva su fuente */
+.application.detv .window-header :is(button, a)[class*="fa-"],
+.application.detv .window-header :is(button, a) > i[class*="fa-"] { font-family: var(--font-awesome, "Font Awesome 6 Pro", "Font Awesome 6 Free"); font-weight: 900; letter-spacing: normal; }

@@ -62,7 +62,7 @@ globalThis.Actor = class {}; globalThis.Item = class {};
 const hooks = {};
 globalThis.Hooks = { once: (n, f) => (hooks[n] = f), on: () => {} };
 globalThis.CONFIG = { Actor: { dataModels: {} }, Item: { dataModels: {} }, specialStatusEffects: {} };
-globalThis.game = { settings: { register() {}, registerMenu() {} }, keybindings: { register() {} } };
+globalThis.game = { release: { generation: 14 }, settings: { register() {}, registerMenu() {} }, keybindings: { register() {} } };
 globalThis.Handlebars = { registerHelper() {} };
 try {
   await import(path.join(ROOT, "module/detv.mjs"));
@@ -78,6 +78,18 @@ try {
   // Cada combinación de 3 pruebas identifica al menos un ente
   const demo = deducirEntes({ emf5: 1, tci: 1, escritura: 1 });
   if (!demo.some(g => g.key === "espiritu")) fallo("deducción incorrecta");
+  // Compatibilidad de visibilidad de mensajes (v14: applyMode; v13: applyRollMode)
+  const { aplicarVisibilidad } = await import(path.join(ROOT, "module/compat.mjs"));
+  let llamado = null;
+  globalThis.ChatMessage = { applyMode: (d, m) => (llamado = ["v14", m]) };
+  aplicarVisibilidad({}, "gmroll");
+  if (llamado?.[1] !== "gm") fallo("visibilidad v14", llamado);
+  globalThis.ChatMessage = { applyRollMode: (d, m) => (llamado = ["v13", m]) };
+  game.settings.get = () => "publicroll";
+  aplicarVisibilidad({}, "blind");
+  if (llamado?.[1] !== "blindroll") fallo("visibilidad v13", llamado);
+  aplicarVisibilidad({});
+  if (llamado?.[1] !== "publicroll") fallo("visibilidad v13 por defecto", llamado);
 } catch (e) { fallo("arranque", e.stack); }
 
 if (errores) { console.error(`\n${errores} error(es).`); process.exit(1); }

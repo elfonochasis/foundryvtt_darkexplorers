@@ -1,7 +1,7 @@
 {
   "name": "foundryvtt-darkexplorers",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Sistema Dark Explorers TV (DETV) para Foundry VTT",
   "type": "module",
   "license": "CC-BY-NC-SA-4.0",

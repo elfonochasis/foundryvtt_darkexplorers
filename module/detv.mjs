@@ -14,6 +14,7 @@ import * as canal from "./canal.mjs";
 import { onRenderChatMessage } from "./chat.mjs";
 import { renderHUD } from "./apps/hud.mjs";
 import * as mesa from "./mesa.mjs";
+import { quitarHojaCore, generacion } from "./compat.mjs";
 import { PHASMO } from "./data/phasmo.mjs";
 import { registrarReglas } from "./apps/reglas.mjs";
 import { SalaControl, refrescarSala } from "./apps/sala.mjs";
@@ -31,7 +32,7 @@ export function refrescarTodo() {
 }
 
 Hooks.once("init", () => {
-  console.log("DETV | Encendiendo la cámara… ● REC");
+  console.log(`DETV | Encendiendo la cámara… ● REC (Foundry v${generacion()})`);
 
   CONFIG.DETV = DETV;
   for (const g of PHASMO) DETV.phasmo[g.key] = g;
@@ -63,8 +64,8 @@ Hooks.once("init", () => {
 
   // Fichas
   const DSC = foundry.applications.apps.DocumentSheetConfig;
-  DSC.unregisterSheet(Actor, "core", foundry.appv1.sheets.ActorSheet);
-  DSC.unregisterSheet(Item, "core", foundry.appv1.sheets.ItemSheet);
+  quitarHojaCore(DSC, Actor, foundry.appv1?.sheets?.ActorSheet);
+  quitarHojaCore(DSC, Item, foundry.appv1?.sheets?.ItemSheet);
   DSC.registerSheet(Actor, SYSTEM_ID, InvestigadorSheet, { types: ["investigador"], makeDefault: true, label: "DETV · Expediente de investigador" });
   DSC.registerSheet(Actor, SYSTEM_ID, FantasmaSheet, { types: ["fantasma"], makeDefault: true, label: "DETV · Expediente clasificado" });
   DSC.registerSheet(Actor, SYSTEM_ID, PnjSheet, { types: ["pnj"], makeDefault: true, label: "DETV · Testigo" });
@@ -222,15 +223,20 @@ Hooks.on("preCreateActor", (actor, data) => {
 
 // Barra de control de escena: botón rápido del panel
 Hooks.on("getSceneControlButtons", controls => {
-  const tokens = controls.tokens ?? controls.token;
-  if (!tokens?.tools) return;
-  if (game.user.isGM) tokens.tools.detvSala = {
-    name: "detvSala", title: "Sala de control del productor", icon: "fa-solid fa-tower-observation",
-    order: 100, button: true, visible: true, onChange: () => SalaControl.abrir()
-  };
-  tokens.tools.detvHud = {
-    name: "detvHud", title: "Panel de Puntos de Escalofrío", icon: "fa-solid fa-snowflake",
-    order: 99, button: true, visible: true,
-    onChange: () => game.settings.set(SYSTEM_ID, "mostrarHUD", !game.settings.get(SYSTEM_ID, "mostrarHUD"))
-  };
+  try {
+    // v13 y v14: objeto de controles indexado por nombre; algunas versiones antiguas usaban un array
+    const tokens = Array.isArray(controls) ? controls.find(c => c.name === "token" || c.name === "tokens") : (controls.tokens ?? controls.token);
+    if (!tokens?.tools) return;
+    const herramienta = (name, title, icon, order, onChange) => ({ name, title, icon, order, button: true, visible: true, onChange });
+    const tools = {
+      ...(game.user.isGM ? { detvSala: herramienta("detvSala", "Sala de control del productor", "fa-solid fa-tower-observation", 100, () => SalaControl.abrir()) } : {}),
+      detvHud: herramienta("detvHud", "Panel de Puntos de Escalofrío", "fa-solid fa-snowflake", 101,
+        () => game.settings.set(SYSTEM_ID, "mostrarHUD", !game.settings.get(SYSTEM_ID, "mostrarHUD")))
+    };
+    if (Array.isArray(tokens.tools)) tokens.tools.push(...Object.values(tools));
+    else Object.assign(tokens.tools, tools);
+  } catch (err) {
+    console.warn("DETV | No se pudieron añadir los botones de escena:", err);
+  }
 });
+

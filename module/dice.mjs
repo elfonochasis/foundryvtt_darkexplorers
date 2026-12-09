@@ -3,6 +3,7 @@
  */
 import { DETV, SYSTEM_ID, signed, resultadoDe } from "./config.mjs";
 import { render, setting, formDialog, esc, opt } from "./util.mjs";
+import { aplicarVisibilidad, MODOS_VISIBILIDAD } from "./compat.mjs";
 
 const FORMULA = { normal: "1d6", ventaja: "2d6kh", desventaja: "2d6kl" };
 
@@ -25,11 +26,12 @@ export async function opcionesTirada({ actor, atributo = "per", label = "", tipo
     <div class="form-group"><label>Dados</label><div class="detv-radios">
       ${radio("modo", "desventaja", "Desventaja", modo)}${radio("modo", "normal", "Normal", modo)}${radio("modo", "ventaja", "Ventaja", modo)}</div></div>
     <div class="form-group"><label>Bonificador</label><input type="number" name="bonus" value="0" step="1"></div>
+    <div class="form-group"><label>Visibilidad</label><select name="visibilidad">${Object.entries(MODOS_VISIBILIDAD).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
     <p class="hint">En las tiradas enfrentadas se suman atributo, bonificadores y los PdE invertidos. Pulsa <b>Mayús</b> al hacer clic para tirar sin este diálogo.</p>
   </div>`;
   const data = await formDialog({ title: gadget ? `Usar: ${gadget.name}` : "Tirada de investigación", content, ok: "¡Tirar!", icon: "fa-solid fa-dice-six" });
   if (!data) return null;
-  return { atributo: data.atributo || null, tipo: data.tipo, modo: data.modo, bonus: Number(data.bonus) || 0 };
+  return { atributo: data.atributo || null, tipo: data.tipo, modo: data.modo, bonus: Number(data.bonus) || 0, rollMode: data.visibilidad || null };
 }
 
 /**
@@ -92,7 +94,7 @@ export async function tirada({
     content, rolls: [roll], flags,
     sound: CONFIG.sounds.dice
   };
-  ChatMessage.applyRollMode(msgData, rollMode ?? game.settings.get("core", "rollMode"));
+  aplicarVisibilidad(msgData, rollMode);
   return ChatMessage.create(msgData);
 }
 
