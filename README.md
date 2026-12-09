@@ -64,6 +64,14 @@ Todos los entes (el bestiario original y los 30 de estilo Phasmophobia) funciona
 - Fantasmas: bestiario con Mr. Karussell y 8 expedientes originales, más 30 entes al estilo Phasmophobia.
 - 13 tablas aleatorias y 24 macros.
 
+## Soporte y otros sistemas
+
+¿Has encontrado un problema o tienes una sugerencia? Dentro de Foundry, en **Configurar ajustes → Dark Explorers TV (DETV) → Soporte y otros sistemas** o con los botones de la sección **Soporte y comunidad** de la pestaña de ajustes, puedes:
+
+- **Abrir una incidencia** en [GitHub](https://github.com/elfonochasis/foundryvtt_darkexplorers/issues) con las versiones ya rellenadas.
+- **Escribir un correo** a [elfonochasis@gmail.com](mailto:elfonochasis@gmail.com) si no tienes cuenta de GitHub.
+- **Descubrir el resto de sistemas y módulos** del autor en el [recopilatorio](https://github.com/elfonochasis/recopilatorio_foundryvtt).
+
 ## Desarrollo
 
 ```bash
