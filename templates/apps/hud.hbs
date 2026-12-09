@@ -32,6 +32,7 @@
     <div class="hud-btns small">
       {{#if t.herramientas}}<button type="button" data-hud="sala" data-tooltip="Sala de control del productor"><i class="fa-solid fa-tower-observation"></i> Sala de control</button>{{/if}}
       <button type="button" data-hud="reglas" data-tooltip="Reglas opcionales y extras"><i class="fa-solid fa-sliders"></i></button>
+      <button type="button" data-hud="guia" data-tooltip="Guía del productor"><i class="fa-solid fa-circle-question"></i></button>
     </div>
     {{#if (detvOr t.rec t.directo)}}<div class="hud-btns small hud-rec">
       {{#if t.rec}}<button type="button" data-hud="rec" class="{{#if grabando}}on{{/if}}" data-tooltip="Grabar / pausar el reloj REC"><i class="fa-solid fa-circle"></i> {{#if grabando}}REC{{else}}Grabar{{/if}}</button>

@@ -108,8 +108,13 @@ function registrarAjustes() {
   reg("recInicio", { scope: "world", config: false, type: Number, default: 0, onChange: osd });
   reg("recAcumulado", { scope: "world", config: false, type: Number, default: 0, onChange: osd });
   reg("directo", { name: "Chat del directo activo", scope: "world", config: false, type: Boolean, default: false, onChange: () => { mesa.directo.render(); osd(); } });
+  reg("posicionOSD", {
+    name: "Posición del reloj REC", scope: "client", config: true, type: String, default: "abajo",
+    choices: { abajo: "Abajo, sobre la barra de macros", arriba: "Arriba, en el centro", izquierda: "Arriba a la izquierda", derecha: "Arriba a la derecha" },
+    onChange: () => mesa.renderOSD()
+  });
   reg("mostrarOSD", { name: "Mostrar el reloj REC de la grabación", scope: "client", config: true, type: Boolean, default: true, onChange: () => mesa.renderOSD() });
-  reg("mostrarDirecto", { name: "Mostrar el chat simulado del directo", hint: "Comentarios de espectadores ficticios cuando el productor activa el modo directo.", scope: "client", config: true, type: Boolean, default: true, onChange: () => mesa.directo.render() });
+  reg("mostrarDirecto", { name: "Mostrar el panel del chat del directo", hint: "Mensajes del público (simulado o de Twitch) cuando el productor activa el modo directo.", scope: "client", config: true, type: Boolean, default: true, onChange: () => mesa.directo.render() });
   reg("mostrarHUD", { name: "Mostrar el panel de Puntos de Escalofrío", scope: "client", config: true, type: Boolean, default: true, onChange: hud });
   reg("hudPlegado", { scope: "client", config: false, type: Boolean, default: false, onChange: hud });
   reg("hudPos", { scope: "client", config: false, type: Object, default: {} });
@@ -163,17 +168,20 @@ Hooks.once("ready", async () => {
     const c = game.actors.find(a => a.type === "canal");
     if (c) await game.settings.set(SYSTEM_ID, "canalActivo", c.id);
   }
-  if (game.user.isGM && !game.user.getFlag(SYSTEM_ID, "bienvenida")) {
-    await game.user.setFlag(SYSTEM_ID, "bienvenida", true);
+  if (game.user.isGM && game.user.getFlag(SYSTEM_ID, "bienvenida") !== "1.3") {
+    const nuevo = !game.user.getFlag(SYSTEM_ID, "bienvenida");
+    await game.user.setFlag(SYSTEM_ID, "bienvenida", "1.3");
     ChatMessage.create({
       whisper: [game.user.id], speaker: { alias: "Dark Explorers TV" },
+      flags: { [SYSTEM_ID]: { card: "bienvenida", usado: {} } },
       content: `<div class="detv-card detv-bienvenida"><div class="detv-rec">● REC</div>
-        <h3>Bienvenido, productor</h3>
-        <p>Empieza por el compendio <b>DETV · Manual de referencia</b> (incluye una guía de uso del sistema).</p>
-        <ol><li>Crea un actor <b>Canal</b> (o importa el del compendio).</li>
-        <li>Los jugadores arrastran un <b>arquetipo</b> a su investigador y obtienen atributos.</li>
-        <li>Monta tu fantasma (bestiario o generador) y pulsa <i>Reiniciar PdE</i> en el panel.</li></ol>
-        <p class="detv-hint">El panel de Puntos de Escalofrío se puede arrastrar y plegar.</p></div>`
+        <h3>${nuevo ? "Bienvenido, productor" : "Novedades de Dark Explorers TV"}</h3>
+        ${nuevo ? `<ol><li>Crea o importa un <b>Canal</b>.</li><li>Los jugadores arrastran un <b>arquetipo</b> a su investigador y obtienen atributos.</li>
+        <li>Monta tu fantasma y pulsa <i>Reiniciar PdE</i> en el panel.</li></ol>`
+        : `<ul><li>Chat del directo conectable a <b>Twitch</b> y público simulado con mucha más variedad.</li>
+        <li>Nueva <b>Guía del productor y configuración</b> en el compendio del manual.</li><li>Fichas que se adaptan al ancho de la ventana.</li></ul>`}
+        <p>Por defecto se juega con las reglas del manual; lo demás se activa en <i>Configurar reglas y extras</i>.</p>
+        <footer class="dc-btns"><button type="button" data-detv-action="abrir-guia"><i class="fa-solid fa-book-open"></i> Abrir la guía</button></footer></div>`
     });
   }
 });

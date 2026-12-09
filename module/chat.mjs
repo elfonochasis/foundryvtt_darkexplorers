@@ -2,7 +2,7 @@
  * Botones interactivos de las tarjetas de chat.
  */
 import { SYSTEM_ID, SOCKET } from "./config.mjs";
-import { formDialog, esc, opt, pruebaActiva, gmIds } from "./util.mjs";
+import { formDialog, esc, opt, pruebaActiva, gmIds, abrirGuia } from "./util.mjs";
 import { tirada } from "./dice.mjs";
 import * as pde from "./pde.mjs";
 
@@ -71,7 +71,7 @@ async function fijarLectura(message, datos, efecto = null) {
   const actual = message.flags[SYSTEM_ID].lectura ?? {};
   await message.update({ [`flags.${SYSTEM_ID}.lectura`]: { ...actual, ...datos } });
   if (efecto && opt("efectosAmbientales")) game.detv.fx.emitir(efecto, { silencioso: true });
-  else if (efecto) game.detv.mesa.directo.emitir(efecto);
+  else game.detv.mesa.directo.emitir(efecto ?? "lectura");
 }
 
 /** Diálogo para marcar una prueba del ente como obtenida a partir de una lectura. */
@@ -216,6 +216,14 @@ async function handle(message, accion, btn) {
       if (!game.user.isGM) return;
       await marcar(message, accion);
       return game.detv.mesa.drenaje();
+
+    case "abrir-guia":
+      return abrirGuia(btn.dataset.pagina || null);
+
+    case "fx-publico":
+      if (!game.user.isGM) return;
+      await marcar(message, accion);
+      return game.detv.fx.emitir(btn.dataset.fx);
 
     case "registrar-prueba":
       if (!game.user.isGM) return;

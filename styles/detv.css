@@ -46,6 +46,20 @@
   letter-spacing: .04em;
   color: var(--detv-ink);
 }
+/* Botones de la cabecera (cerrar, menú, etc.): iconos de Font Awesome intactos */
+.application.detv .window-header .window-title { color: var(--detv-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.application.detv .window-header .window-icon { color: var(--detv-green); }
+.application.detv .window-header button.header-control,
+.application.detv .window-header .header-control {
+  font-family: var(--font-awesome, "Font Awesome 6 Pro", "Font Awesome 6 Free");
+  font-weight: 900; letter-spacing: normal; text-transform: none;
+  background: transparent; border: none; box-shadow: none; color: var(--detv-ink);
+  opacity: .8; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--header-button-size, 24px); height: var(--header-button-size, 24px); padding: 0; margin: 0; line-height: 1;
+}
+.application.detv .window-header .header-control:hover { opacity: 1; color: var(--detv-green); text-shadow: 0 0 6px rgba(140,255,122,.6); }
+.application.detv .window-header .header-control[data-action="close"]:hover { color: var(--detv-red); text-shadow: 0 0 6px rgba(255,59,48,.6); }
+
 .application.detv .window-content {
   background: var(--detv-bg);
   color: var(--detv-ink);
@@ -86,12 +100,12 @@ body.detv-sin-grano .detv-grain { display: none; }
   font-family: var(--detv-f-mono); border-radius: 2px;
 }
 .detv input:focus, .detv select:focus, .detv textarea:focus { outline: none; border-color: var(--detv-green); box-shadow: 0 0 6px rgba(140,255,122,.35); }
-.detv button {
+.detv :where(.window-content) button {
   font-family: var(--detv-f-type); background: #1b211d; color: var(--detv-ink);
   border: 1px solid #39443d; border-radius: 2px; letter-spacing: .03em; cursor: pointer;
   line-height: 1.6; padding: 0 8px; text-transform: none;
 }
-.detv button:hover { border-color: var(--detv-green); color: var(--detv-green); box-shadow: 0 0 8px rgba(140,255,122,.25); }
+.detv :where(.window-content) button:hover { border-color: var(--detv-green); color: var(--detv-green); box-shadow: 0 0 8px rgba(140,255,122,.25); }
 .detv a { cursor: pointer; }
 .detv .detv-hint, .detv .hint { font-size: 11px; color: var(--detv-dim); font-style: italic; margin: 4px 0; }
 .detv .detv-aviso { font-size: 11px; color: var(--detv-amber); margin: 2px 0 6px; }
@@ -919,3 +933,168 @@ body.detv-cazando:has(#detv-caza.suave) #board { animation: none; filter: bright
 .sala-tools button.on { color: #ff6a5e; border-color: #ff3b30; }
 .sala-pde { font-family: var(--detv-f-osd); font-size: 16px; color: var(--detv-cyan); margin-right: 6px; }
 .sala-fx { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+/* ==================================================================
+   v1.3 — Ajustes de maquetación: textos largos, márgenes y anchos
+   ================================================================== */
+
+/* Las fichas se adaptan a su propio ancho (container queries) */
+.application.detv .window-content { container-type: inline-size; container-name: detv; }
+.detv-sheet *, .detv-card *, #detv-hud *, .sala * { min-width: 0; }
+.detv-scroll { padding: 12px 16px 20px; }
+.detv .tab > :first-child { margin-top: 0; }
+.detv-sheet p { margin: 4px 0; }
+
+/* Cabeceras */
+.detv-head { align-items: flex-start; padding: 16px 16px 14px; gap: 16px; }
+.detv-folder { min-width: 0; padding: 26px 16px 14px; }
+.detv-folder .detv-field { margin-bottom: 7px; }
+.detv-folder input[type="text"], .detv-folder .typed { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.detv-field.big input[type="text"] { font-size: clamp(18px, 3.2cqi, 24px); }
+.detv-grid-2 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 14px; }
+.detv-stamp { max-width: 70%; white-space: nowrap; }
+.folder-tab { max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Atributos y constantes */
+.detv-tags { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.detv-tags.small { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.detv-vitales { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.meter-head { flex-wrap: wrap; }
+.meter-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meter-btns { flex-wrap: wrap; margin-top: 4px; }
+.detv-bonus { flex-wrap: wrap; gap: 8px 14px; }
+
+/* Encabezados de sección */
+.detv-h { flex-wrap: wrap; row-gap: 6px; }
+.detv-h > span:first-child { white-space: nowrap; }
+.detv-h::after { min-width: 30px; }
+
+/* Arquetipo y rasgos */
+.detv-arquetipo { flex-wrap: wrap; }
+.arq-body { flex: 1 1 260px; }
+.detv-rasgos { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.detv-rasgos li { overflow-wrap: anywhere; }
+.arq-name { overflow-wrap: anywhere; }
+
+/* Equipo */
+.detv-gadgets li.gadget { flex-wrap: wrap; row-gap: 6px; }
+.g-info { flex: 1 1 200px; }
+.g-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-meta { row-gap: 2px; }
+.g-meta .det { flex-basis: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-ctrl { flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+.detv-row-btns { flex-wrap: wrap; margin-top: 8px; }
+.detv-row-btns button { line-height: 28px; }
+
+/* Fantasma */
+.detv-fases { flex-wrap: wrap; padding: 0 16px 2px; }
+.detv .detv-fases .fase { min-width: 120px; }
+.ph-row { flex-wrap: wrap; }
+.ph-row select { min-width: 180px; }
+.detv-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.detv-cards b { overflow-wrap: anywhere; }
+.detv-pruebas li { flex-wrap: wrap; row-gap: 6px; }
+.p-info { flex: 1 1 220px; }
+.detv .p-toggle { min-width: 0; flex: 0 1 auto; }
+.detv-actividad { row-gap: 6px; }
+.detv-caza-btns { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.detv-fx-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.detv-fx-grid button, .detv .detv-big-btn { white-space: normal; line-height: 1.3; min-height: 34px; padding: 4px 8px; }
+.detv .detv-big-btn { min-height: 46px; }
+.detv-fraude { row-gap: 6px; }
+
+/* Canal */
+.yv-head { flex-wrap: wrap; row-gap: 8px; }
+.yv-title { min-width: 200px; }
+.detv .yv-name, .detv .yv-lema { width: 100%; text-overflow: ellipsis; }
+.yv-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.yv-counter { flex-wrap: wrap; row-gap: 6px; }
+.yv-digits span { width: clamp(28px, 6cqi, 40px); font-size: clamp(36px, 8cqi, 52px); }
+.yv-progress { padding: 8px 24px 4px; }
+.yv-marks span { font-size: 10px; }
+.yv-miembros li { flex-wrap: wrap; }
+.yv-metas li input[type="text"] { min-width: 120px; }
+.yv-episodios li { flex-wrap: wrap; }
+.ep-body { flex: 1 1 220px; }
+.detv-diario { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.diario-page { min-height: 0; }
+.diario-pruebas li { height: auto; min-height: 31px; }
+.diario-pruebas li span { overflow-wrap: anywhere; }
+
+/* Objetos */
+.detv-item-head { flex-wrap: wrap; row-gap: 8px; }
+.ih-body { flex: 1 1 220px; }
+.detv-evidence-label .form-group { flex-wrap: wrap; }
+.detv-evidence-label .form-group > label { flex: 0 0 40%; min-width: 140px; }
+.detv-checks { flex-wrap: wrap; gap: 6px 14px; }
+
+/* Anchos estrechos */
+@container detv (max-width: 640px) {
+  .detv-sheet { overflow-y: auto; }
+  .detv-sheet .detv-scroll { flex: none; overflow: visible; }
+  .detv-head { flex-direction: column; align-items: stretch; }
+  .detv-viewfinder { flex: none; width: 100%; height: 150px; }
+  .detv-polaroid { align-self: center; }
+  .detv-vision-btn { left: auto; right: 24px; top: 24px; }
+  .detv-folder { transform: none; margin-top: 18px; }
+  .detv-tabs > a { padding: 6px 8px 5px; font-size: 11px; }
+  .detv .detv-fases .fase { min-width: 90px; font-size: 12px; }
+  .detv-fases .fase img { display: none; }
+  .yv-logo small { display: none; }
+}
+@container detv (max-width: 480px) {
+  .detv-tabs > a i { display: none; }
+  .detv-scroll { padding: 10px 10px 16px; }
+  .detv-stamp { font-size: 14px; }
+}
+
+/* Tarjetas de chat: nada se sale del ancho del chat */
+.detv-card { overflow-wrap: anywhere; }
+.dc-head h4 { overflow-wrap: anywhere; }
+.dc-dados { flex-wrap: wrap; }
+.dc-btns button { min-width: 0; white-space: normal; line-height: 1.3; padding: 3px 4px; }
+.dc-stamp { max-width: 100%; font-size: clamp(16px, 6cqi, 22px); }
+.detv-card { container-type: inline-size; }
+.dc-emf { flex-wrap: wrap; }
+.lt-gm button { min-width: 26px; }
+.detv-caso dl { grid-template-columns: minmax(110px, auto) 1fr; }
+
+/* Panel y sala */
+#detv-hud { max-width: calc(100vw - 20px); }
+.hud-btns { flex-wrap: wrap; }
+.hud-btns button, .hud-fx button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-fx { flex-wrap: wrap; }
+.sala-grupo li, .sala-entes li, .sala-disp li { flex-wrap: wrap; row-gap: 4px; }
+.sg-info, .se-info, .sd-info { flex: 1 1 160px; }
+.sg-info b, .se-info b, .sd-info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-fases { flex-wrap: wrap; }
+.sala-tools button, .sala-fx button { white-space: nowrap; }
+
+/* Diálogos */
+.detv-form .form-group { flex-wrap: wrap; }
+.detv-form .form-group > label { min-width: 120px; }
+.detv-radios { flex-wrap: wrap; min-width: 200px; }
+.detv-sheet img, .sala img, .detv-card .dc-head > img, .detv-card .dc-die { flex-shrink: 0; }
+
+/* Chat del directo: Twitch y eventos especiales */
+#detv-directo header { flex-wrap: wrap; row-gap: 2px; }
+#detv-directo .fuente .tw { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 0 6px; border-radius: 9px; background: #2a1f3d; color: #bfa6ff; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#detv-directo .fuente .tw.on { background: #9146ff; color: #fff; }
+#detv-directo .fuente .tw.connecting { animation: detv-pendiente 1.2s infinite; }
+#detv-directo .fuente .tw.off { background: #3a1a1a; color: #ff9a90; }
+#detv-directo.twitch { border-color: #4b2d80; }
+#detv-directo .msgs li { overflow-wrap: anywhere; }
+#detv-directo .msgs li.especial { padding: 4px 6px; margin: 4px 0; border-radius: 4px; background: rgba(145,70,255,.22); border-left: 3px solid #9146ff; font-weight: 600; }
+#detv-directo .msgs li.especial.donacion { background: rgba(255,182,39,.18); border-left-color: #ffb627; }
+#detv-directo .msgs li.especial.incursion { background: rgba(255,59,48,.18); border-left-color: #ff3b30; }
+#detv-directo .msgs li.mod { background: rgba(0,173,3,.1); }
+#detv-directo .tw-emote { height: 22px; width: auto; vertical-align: middle; border: none; margin: -3px 1px; }
+.detv-publico { border-left: 3px solid #9146ff; }
+.reglas-intro { margin: 0 0 10px; color: var(--detv-dim); font-size: 12px; }
+.reglas-intro a { color: var(--detv-green); white-space: nowrap; }
+.detv-bienvenida footer { margin-top: 6px; }
+#detv-osd[data-pos="abajo"] { top: auto; bottom: 92px; }
+#detv-osd[data-pos="izquierda"] { left: 80px; transform: none; top: 52px; }
+#detv-osd[data-pos="derecha"] { left: auto; right: calc(var(--sidebar-width, 300px) + 24px); transform: none; }
+.caza-opciones button { line-height: 1.3; padding: 9px 8px; white-space: normal; }
+.diario-foot { align-items: center; gap: 8px; }

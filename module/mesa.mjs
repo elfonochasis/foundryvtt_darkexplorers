@@ -6,6 +6,9 @@ import { setting, render, formDialog, gmIds, esc, isResponsibleGM, audioCtx, vol
 import * as fx from "./fx.mjs";
 import { EVENTOS } from "./data/phasmo.mjs";
 import { canalActivo } from "./canal.mjs";
+import { directo } from "./directo.mjs";
+
+export { directo };
 
 /* ============================================================ */
 /*  Socket                                                      */
@@ -27,7 +30,8 @@ export async function handleSocket(data) {
       }
       break;
     case "directo":
-      directo.reaccionar(data.evento);
+    case "directo-msg":
+      directo.handleSocket(data);
       break;
   }
 }
@@ -184,6 +188,7 @@ export function renderOSD() {
     document.body.appendChild(osd);
     osd.addEventListener("click", () => { if (game.user.isGM) rec("toggle"); });
   }
+  osd.dataset.pos = setting("posicionOSD") || "abajo";
   const pintar = () => {
     const canal = canalActivo();
     const on = grabando();
@@ -191,7 +196,7 @@ export function renderOSD() {
     osd.classList.toggle("directo", setting("directo"));
     osd.innerHTML = `<span class="osd-rec"><i></i>${on ? "REC" : "PAUSA"}</span><span class="osd-time">${fmt(tiempoGrabado())}</span>
       ${canal ? `<span class="osd-canal">${esc(canal.name)}</span>` : ""}
-      ${directo.activo() ? `<span class="osd-live">EN DIRECTO</span><span class="osd-viewers"><i class="fa-solid fa-eye"></i> ${directo.espectadores.toLocaleString("es-ES")}</span>` : ""}
+      ${directo.activo() ? `<span class="osd-live">EN DIRECTO</span>${opt("directoFuente") === "twitch" ? "" : `<span class="osd-viewers"><i class="fa-solid fa-eye"></i> ${directo.espectadores.toLocaleString("es-ES")}</span>`}` : ""}
       <span class="osd-bat"><b></b><b></b><b></b></span>`;
     if (game.user.isGM) osd.dataset.tooltip = "Clic: grabar / pausar";
   };
@@ -199,100 +204,6 @@ export function renderOSD() {
   clearInterval(osdTimer);
   osdTimer = setInterval(pintar, 1000);
 }
-
-/* ============================================================ */
-/*  Chat del directo                                            */
-/* ============================================================ */
-
-const NICKS_A = ["Ghost", "Sombra", "Luna", "Txus", "Mari", "Pakito", "Nerea", "Dani", "Cris", "Lore", "Iker", "Alba", "Paranormal", "Cazador", "Ouija", "Espectro", "Brujita", "Miedica", "Nocturno", "Gallego", "Maño", "Andaluza", "Vasco", "Canario"];
-const NICKS_B = ["_666", "TV", "_88", "Hunter", "Fan", "_xD", "_oficial", "_ES", "2004", "_99", "Lover", "_Tarot", "_Misterio", "Explorer", "_Noche", ""];
-const COMENTARIOS = {
-  general: ["¿Desde dónde emitís?", "Saludos desde Cuenca 👋", "Primera vez que os veo, qué mal rollo el sitio", "¡¡Activad la campanita!!", "Esto es más falso que un billete de 7 €", "Yo no entraría ahí ni de broma", "¿Habéis traído el EMF?", "Pon la visión nocturna", "Qué silencio más incómodo…", "Mi abuela decía que ahí pasaron cosas", "Dadle like para que salga el fantasma", "La de la cámara tiembla más que yo", "¿Alguien más ha visto eso en la esquina?", "Preguntadle su nombre", "Hola desde Argentina 🇦🇷", "Esto lo veo con todas las luces encendidas", "Llevo 20 min y no ha pasado nada 😴", "No os separéis por favor", "¿Eso era una voz o el viento?", "Estoy en clase viendo esto jajaja"],
-  parpadeo: ["¡¡LAS LUCES!!", "¿¿Habéis visto el parpadeo??", "Eso no es el cableado, chavales", "Uuuuh", "Corred 😱", "Me he caído de la silla"],
-  interferencia: ["Se ha ido la imagen?", "¿Qué ha sido esa estática?", "Ha dicho algo en la radio!!", "Rebobinad eso", "Lo he oído, ha dicho «fuera»"],
-  escalofrio: ["Se ve el vaho!!", "Qué frío debe de hacer ahí", "Mirad la cara de la chica", "Eso es el ente, seguro", "Brrr"],
-  golpe: ["¿Qué ha sido ese golpe?", "¡¡ARRIBA!!", "Hay alguien más en la casa", "Os juro que he saltado", "Clip it, clip it"],
-  emf: ["¡¡CINCO!! ¡¡EL EMF A CINCO!!", "Está justo ahí", "Le está pitando todo", "Eso es prueba sí o sí"],
-  caza: ["SALID DE AHÍ", "CORRED CORRED CORRED", "ESCONDEOS", "😱😱😱", "No respiréis", "Apagad la linterna!!!", "Se acabó el canal", "Llamad a alguien", "NO MIRÉIS ATRÁS"],
-  pifia: ["Jajaja qué torpe", "Se ha caído jajaja", "F", "Eso va al vídeo de fails"],
-  critico: ["¡¡Qué crack!!", "BRUTAL", "Eso es contenido", "Toma ya", "GOAT"],
-  exito: ["Bien visto", "¡Eso es!", "Muy bien", "👏👏"],
-  fallo: ["Uff casi", "Otra vez", "Nada…"]
-};
-
-export const directo = {
-  el: null, timer: null, espectadores: 0,
-
-  activo() { return opt("directoChat") && setting("directo") && setting("mostrarDirecto"); },
-
-  render() {
-    if (!this.activo()) { this.el?.remove(); this.el = null; clearTimeout(this.timer); this.timer = null; return; }
-    const subs = canalActivo()?.system.suscriptores ?? 50;
-    this.espectadores ||= Math.max(7, Math.round(subs * (0.15 + Math.random() * 0.15)));
-    if (!this.el) {
-      this.el = document.createElement("section");
-      this.el.id = "detv-directo";
-      this.el.innerHTML = `<header><span class="live">● EN DIRECTO</span><span class="viewers"></span><a class="plegar"><i class="fa-solid fa-minus"></i></a></header><ol class="msgs"></ol>`;
-      this.el.querySelector(".plegar").addEventListener("click", () => this.el.classList.toggle("plegado"));
-      document.body.appendChild(this.el);
-      this._programar();
-    }
-    this._viewers();
-  },
-
-  _viewers() {
-    const v = this.el?.querySelector(".viewers");
-    if (v) v.innerHTML = `<i class="fa-solid fa-eye"></i> ${this.espectadores.toLocaleString("es-ES")}`;
-  },
-
-  _programar() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => {
-      if (!this.el) return;
-      this.decir("general");
-      const subs = canalActivo()?.system.suscriptores ?? 50;
-      const base = Math.max(7, Math.round(subs * 0.25));
-      this.espectadores = Math.max(3, Math.round(this.espectadores + (base - this.espectadores) * 0.1 + (Math.random() - 0.5) * Math.max(4, base * 0.06)));
-      this._viewers();
-      this._programar();
-    }, 3000 + Math.random() * 5000);
-  },
-
-  decir(tipo, n = 1) {
-    if (!this.el) return;
-    const pool = COMENTARIOS[tipo] ?? COMENTARIOS.general;
-    const ol = this.el.querySelector(".msgs");
-    for (let i = 0; i < n; i++) {
-      setTimeout(() => {
-        if (!this.el) return;
-        const nick = NICKS_A[Math.floor(Math.random() * NICKS_A.length)] + NICKS_B[Math.floor(Math.random() * NICKS_B.length)];
-        const hue = Math.floor(Math.random() * 360);
-        const li = document.createElement("li");
-        li.innerHTML = `<b style="color:hsl(${hue} 80% 65%)">${esc(nick)}</b> ${esc(pool[Math.floor(Math.random() * pool.length)])}`;
-        ol.appendChild(li);
-        while (ol.children.length > 40) ol.firstChild.remove();
-        ol.scrollTop = ol.scrollHeight;
-      }, i * (250 + Math.random() * 400));
-    }
-  },
-
-  /** Reacción local a un evento (efecto, tirada, caza). */
-  reaccionar(evento) {
-    if (!this.el) return;
-    const intensidad = { caza: 8, parpadeo: 4, golpe: 4, emf: 4, interferencia: 3, escalofrio: 3, pifia: 2, critico: 3, exito: 1, fallo: 1 }[evento] ?? 1;
-    this.decir(evento, intensidad);
-    if (["caza", "parpadeo", "golpe", "emf", "critico"].includes(evento)) {
-      this.espectadores = Math.round(this.espectadores * (1.05 + Math.random() * 0.15));
-      this._viewers();
-    }
-  },
-
-  /** Reacción en todos los clientes. */
-  emitir(evento) {
-    game.socket.emit(SOCKET, { type: "directo", evento });
-    this.reaccionar(evento);
-  }
-};
 
 /* ============================================================ */
 /*  Drenaje colectivo de EM                                     */

@@ -1,5 +1,6 @@
 <div class="detv-reglas-form">
   <div class="reglas-scroll">
+    <p class="reglas-intro">Por defecto se juega con las reglas del manual. Todo lo añadido por esta adaptación se activa aquí. <a data-action="guia"><i class="fa-solid fa-book-open"></i> Ver la guía</a></p>
     {{#each grupos}}
     <fieldset>
       <legend><i class="{{icon}}"></i> {{grupo}}</legend>
@@ -12,6 +13,7 @@
         {{else}}
           <div class="regla-label"><b>{{label}}</b>{{#if hint}}<p class="hint">{{hint}}</p>{{/if}}</div>
           {{#if isNumber}}<input type="number" name="{{key}}" value="{{value}}" min="0">{{/if}}
+          {{#if isText}}<input type="text" name="{{key}}" value="{{value}}" placeholder="micanal">{{/if}}
           {{#if isSelect}}<select name="{{key}}">{{#each choices}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{v}}</option>{{/each}}</select>{{/if}}
         {{/if}}
       </div>

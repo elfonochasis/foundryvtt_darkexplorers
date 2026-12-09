@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { ARQUETIPOS, GADGETS, CARACTERISTICAS, PRUEBAS } from "./content/content-items.mjs";
 import { INVESTIGADORES, BESTIARIO, PNJS, CANALES } from "./content/content-actors.mjs";
 import { REGLAS, AVENTURA } from "./content/content-journals.mjs";
+import { GUIA } from "./content/content-guia.mjs";
 import { PHASMO, PRUEBAS_EXTRA, GADGETS_EXTRA, EVENTOS, modosDePruebas, BESTIARIO_PHASMO } from "./content/content-phasmo.mjs";
 
 const PI = n => `systems/dark-explorers/icons/items/${n}.svg`;
@@ -196,6 +197,7 @@ const journal = (pack, j, i) => {
   REGLAS.pages.splice(idx, 0, pagina);
 }
 add("reglas", journal("reglas", REGLAS, 0));
+add("reglas", journal("reglas", GUIA, 1));
 add("aventuras", journal("aventuras", AVENTURA, 0));
 
 /* ----------------------------- Tablas ----------------------------- */

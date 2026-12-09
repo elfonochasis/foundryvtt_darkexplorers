@@ -74,3 +74,15 @@ export function pruebaActiva(item) {
   if (!m) return true;
   return m === (modoPhasmo() ? "phasmo" : "base");
 }
+
+/** Abre la guía del productor (opcionalmente en una página concreta). */
+export async function abrirGuia(pagina = null) {
+  const pack = game.packs.get(`${SYSTEM_ID}.reglas`);
+  if (!pack) return;
+  const idx = await pack.getIndex();
+  const e = idx.find(x => x.name === "DETV · Guía del productor y configuración") ?? idx.contents?.[0];
+  if (!e) return;
+  const doc = await pack.getDocument(e._id);
+  const page = pagina ? doc.pages.getName(pagina) : null;
+  return doc.sheet.render({ force: true, ...(page ? { pageId: page.id } : {}) });
+}

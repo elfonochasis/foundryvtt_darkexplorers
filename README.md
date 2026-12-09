@@ -18,7 +18,7 @@ Por defecto el sistema juega con las **reglas del manual**. Todo lo añadido se 
 
 - **Reglas del manual (opciones):** reparto inicial de PdE, tirada al usar gadgets, mitigar con PdE, metas intermedias y sumar el atributo al dado.
 - **Reglas adicionales:** modo Phasmophobia, consumibles con usos, recuperar EM durante el caso y lecturas de dispositivos decididas por el productor.
-- **Herramientas y ambientación:** efectos ambientales, caza interactiva, reloj REC, chat del directo, eventos paranormales, herramientas del productor y recordatorios de actividad.
+- **Herramientas y ambientación:** efectos ambientales, caza interactiva, reloj REC, chat del directo (simulado, Twitch o mixto), eventos paranormales, herramientas del productor y recordatorios de actividad.
 
 Todos los entes (el bestiario original y los 30 de estilo Phasmophobia) funcionan con ambas reglas. Cada prueba indica si cuenta con las reglas del manual, con el modo Phasmophobia o con las dos.
 
@@ -52,12 +52,12 @@ Todos los entes (el bestiario original y los 30 de estilo Phasmophobia) funciona
 - **Sala de control del productor:** PV y EM del grupo, susurros privados con efecto solo en la pantalla de un jugador, fases y actividad de los entes, dispositivos desplegados y todas las herramientas.
 - **Caza interactiva:** alerta con cuenta atrás, latidos y opciones para cada jugador.
 - **Reloj REC** visible para todos.
-- **Chat del directo**, con espectadores ficticios que reaccionan a lo que pasa.
+- **Chat del directo:** público simulado muy variado (saludos, preguntas, consejos, sustos, humor, suscripciones, donaciones, incursiones) que reacciona a lo que pasa, el **chat real de tu canal de Twitch** (lectura anónima, con emotes) o ambos. Los comandos del público (`!luces`, `!golpe`, `!frio`…) llegan al productor como propuesta.
 - Efectos sincronizados con sonido sintetizado: parpadeo, interferencia, escalofrío, golpe, EMF y caza. Hay un modo suave para la fotosensibilidad.
 - Atajos de teclado y colores de dados para *Dice So Nice*.
 
 **Compendios:**
-- Manual de referencia con guía de uso.
+- Manual de referencia y **Guía del productor y configuración** (qué automatiza el sistema, cada opción explicada, dispositivos, sala de control, caza, directo y Twitch, atajos y preguntas frecuentes).
 - El caso «Canción de cuna».
 - Contenido de juego: 6 arquetipos, 39 gadgets, 12 características y 14 pruebas.
 - Personajes: 6 investigadores pregenerados, 5 PNJ y 2 canales.

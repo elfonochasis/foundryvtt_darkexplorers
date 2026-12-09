@@ -7,7 +7,7 @@ import * as pde from "../pde.mjs";
 import * as fx from "../fx.mjs";
 import { generarCaso, publicarEpisodio, generarFantasma } from "../canal.mjs";
 import * as mesa from "../mesa.mjs";
-import { opt } from "../util.mjs";
+import { opt, abrirGuia } from "../util.mjs";
 
 let el = null;
 
@@ -62,6 +62,7 @@ async function onClick(ev) {
     case "fantasma": return generarFantasma();
     case "publicar": return publicarEpisodio();
     case "sala": return game.detv.salaControl();
+    case "guia": return abrirGuia();
     case "reglas": return new (game.settings.menus.get("dark-explorers.reglasMenu").type)().render(true);
     case "rec": return mesa.rec("toggle");
     case "rec-reset": return mesa.rec("reset");
