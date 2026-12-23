@@ -1,5 +1,7 @@
 # Dark Explorers TV (DETV) para Foundry VTT
 
+[![Versión](https://img.shields.io/github/v/release/elfonochasis/foundryvtt_darkexplorers?label=versi%C3%B3n&color=2b6cb0)](https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest) [![Foundry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Felfonochasis%2Ffoundryvtt_darkexplorers%2Fmain%2Fsystem.json&query=%24.compatibility.verified&label=Foundry&prefix=v&color=ff6400)](https://github.com/elfonochasis/foundryvtt_darkexplorers) [![Descargas](https://img.shields.io/github/downloads/elfonochasis/foundryvtt_darkexplorers/total?label=descargas&color=4c9a2a)](https://github.com/elfonochasis/foundryvtt_darkexplorers/releases) [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B83H7BQ)
+
 Sistema **no oficial** para jugar a *Dark Explorers TV*, el juego narrativo de terror paranormal de **Jesús Muñoz / perversod20** ([perversod20.cc/darkexplorers](https://perversod20.cc/darkexplorers)). Estética de expediente policial y cámara de visión nocturna, a medio camino entre Phasmophobia y Expediente Warren.
 
 ## Instalación
@@ -66,11 +68,11 @@ Todos los entes (el bestiario original y los 30 de estilo Phasmophobia) funciona
 
 ## Soporte y otros sistemas
 
-¿Has encontrado un problema o tienes una sugerencia? Dentro de Foundry, en **Configurar ajustes → Dark Explorers TV (DETV) → Soporte y otros sistemas** o con los botones de la sección **Soporte y comunidad** de la pestaña de ajustes, puedes:
+Dentro de Foundry, en **Configurar ajustes → Dark Explorers TV (DETV) → Soporte y otros sistemas** o con los botones de la sección **Soporte y comunidad** de la pestaña de ajustes, tienes:
 
-- **Abrir una incidencia** en [GitHub](https://github.com/elfonochasis/foundryvtt_darkexplorers/issues) con las versiones ya rellenadas.
-- **Escribir un correo** a [elfonochasis@gmail.com](mailto:elfonochasis@gmail.com) si no tienes cuenta de GitHub.
-- **Descubrir el resto de sistemas y módulos** del autor en el [recopilatorio](https://github.com/elfonochasis/recopilatorio_foundryvtt).
+- **Informar de un error:** abre una [incidencia en GitHub](https://github.com/elfonochasis/foundryvtt_darkexplorers/issues) o un correo a [elfonochasis@gmail.com](mailto:elfonochasis@gmail.com) con el diagnóstico ya rellenado (versiones, módulos activos y últimos errores de la consola). También puedes copiarlo para pegarlo donde quieras.
+- **Más sistemas y módulos:** el catálogo del [recopilatorio](https://github.com/elfonochasis/recopilatorio_foundryvtt), con lo que ya usas marcado, aviso cuando hay una versión nueva y el manifiesto de cada uno listo para copiar.
+- **Apoyar el proyecto** en [Ko-fi](https://ko-fi.com/elfonochasis): todo esto se hace en ratos libres y es gratis.
 
 ## Desarrollo
 
