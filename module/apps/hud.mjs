@@ -7,7 +7,7 @@ import * as pde from "../pde.mjs";
 import * as fx from "../fx.mjs";
 import { generarCaso, publicarEpisodio, generarFantasma } from "../canal.mjs";
 import * as mesa from "../mesa.mjs";
-import { opt, abrirGuia } from "../util.mjs";
+import { opt, abrirGuia, accesible } from "../util.mjs";
 
 let el = null;
 
@@ -40,6 +40,7 @@ export async function renderHUD() {
   }
   el.innerHTML = html;
   el.classList.toggle("plegado", data.plegado);
+  accesible(el);
 }
 
 async function onClick(ev) {

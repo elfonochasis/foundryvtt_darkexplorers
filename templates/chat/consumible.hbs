@@ -1,7 +1,7 @@
 <div class="detv-card detv-consumible">
   <header class="dc-head">
     <img src="{{item.img}}" alt="">
-    <div><span class="dc-kicker">{{#if actor}}{{actor.name}} usa{{else}}Se usa{{/if}}</span><h4>{{item.name}}</h4></div>
+    <div><h4>{{item.name}}</h4>{{#if actor}}<span class="dc-meta">Lo usa {{actor.name}}</span>{{/if}}</div>
   </header>
   {{#if efecto}}<p class="dc-texto">{{efecto}}</p>{{/if}}
   {{#if extra}}<p class="dc-detalle">{{{extra}}}</p>{{/if}}

@@ -13,7 +13,6 @@ export const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** El GM activo con menor id ejecuta las operaciones privilegiadas. */
 export const isResponsibleGM = () => game.users.activeGM?.isSelf ?? false;
 
-export const icon = name => `${SYSTEM_PATH}/icons/ui/${name}.svg`;
 
 /** Diálogo con formulario. Devuelve el objeto del formulario o null si se cancela. */
 export async function formDialog({ title, content, ok = "Aceptar", icon: ico = "fa-solid fa-check", width = 420, classes = [] }) {
@@ -85,4 +84,33 @@ export async function abrirGuia(pagina = null) {
   const doc = await pack.getDocument(e._id);
   const page = pagina ? doc.pages.getName(pagina) : null;
   return doc.sheet.render({ force: true, ...(page ? { pageId: page.id } : {}) });
+}
+
+/* -------------------------------------------- */
+/*  Accesibilidad de teclado                    */
+/* -------------------------------------------- */
+
+const CLICABLES = "[data-action]:not(button,input,select,textarea,a[href]),[data-detv-action]:not(button),[data-hud]:not(button)";
+
+/** Da rol de botón y foco de teclado a los elementos clicables que no son botones. */
+export function accesible(root) {
+  root?.querySelectorAll?.(CLICABLES).forEach(el => {
+    if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+    if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+    if (!el.hasAttribute("aria-label") && !el.textContent.trim()) {
+      const t = el.dataset.tooltip || el.getAttribute("title");
+      if (t) el.setAttribute("aria-label", t);
+    }
+  });
+}
+
+/** Enter y Espacio activan esos elementos como si fueran botones (un solo oyente para todo). */
+export function activarTeclado() {
+  document.addEventListener("keydown", ev => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    const el = ev.target;
+    if (!(el instanceof HTMLElement) || !el.matches(CLICABLES) || el.getAttribute("role") !== "button") return;
+    ev.preventDefault();
+    el.click();
+  });
 }

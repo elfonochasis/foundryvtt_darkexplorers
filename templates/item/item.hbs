@@ -3,8 +3,8 @@
   <header class="detv-item-head">
     <img src="{{item.img}}" alt="" {{#if editable}}data-action="editarImagen"{{/if}} data-tooltip="Cambiar icono">
     <div class="ih-body">
+      <input type="text" name="name" value="{{item.name}}" class="ih-name" aria-label="Nombre">
       <span class="ih-tipo">{{tipoLabel}}</span>
-      <input type="text" name="name" value="{{item.name}}" class="ih-name">
     </div>
     <div class="ih-btns">
       {{#if es_gadget}}{{#if item.actor}}<button type="button" data-action="usar"><i class="fa-solid fa-dice-six"></i> Usar</button>{{/if}}{{/if}}

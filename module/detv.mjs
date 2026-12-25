@@ -17,6 +17,7 @@ import * as mesa from "./mesa.mjs";
 import { quitarHojaCore, generacion } from "./compat.mjs";
 import { PHASMO } from "./data/phasmo.mjs";
 import { registrarReglas } from "./apps/reglas.mjs";
+import { accesible, activarTeclado } from "./util.mjs";
 import { SalaControl, refrescarSala } from "./apps/sala.mjs";
 import { registrarSoporte } from "./soporte.mjs";
 
@@ -28,6 +29,7 @@ export function refrescarTodo() {
   mesa.renderOSD();
   mesa.directo.render();
   mesa.iniciarRecordatorios();
+  activarTeclado();
   game.detv?.sala?.rendered && game.detv.sala.render();
   for (const app of foundry.applications.instances.values()) {
     if (app.document && ["Actor", "Item"].includes(app.document.documentName) && app.rendered) app.render();
@@ -166,6 +168,7 @@ Hooks.once("ready", async () => {
   mesa.renderOSD();
   mesa.directo.render();
   mesa.iniciarRecordatorios();
+  activarTeclado();
   document.body.classList.toggle("detv-sin-grano", !game.settings.get(SYSTEM_ID, "efectosFicha"));
   await renderHUD();
   if (game.user.isGM && !game.settings.get(SYSTEM_ID, "canalActivo")) {
@@ -190,7 +193,8 @@ Hooks.once("ready", async () => {
   }
 });
 
-Hooks.on("renderChatMessageHTML", onRenderChatMessage);
+Hooks.on("renderChatMessageHTML", (message, html) => { onRenderChatMessage(message, html); accesible(html); });
+Hooks.on("renderApplicationV2", (app, element) => { if (element?.classList?.contains("detv")) accesible(element); });
 
 // El público del directo reacciona a las tiradas
 Hooks.on("createChatMessage", message => {

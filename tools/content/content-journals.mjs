@@ -170,7 +170,7 @@ ${table(["1d6", "Tipo de episodio", "El gancho", "Localización", "Encendiendo l
 <p><b>Ilustraciones:</b> tomadas del manual de DETV, creadas sobre imágenes de stock de pexels.com.</p>
 <p><b>Iconos:</b> <a href="https://game-icons.net">game-icons.net</a>, de Lorc, Delapouite, Skoll, sbed, Carl Olsen y otros autores, bajo licencia CC BY 3.0. Recoloreados.</p>
 <p><b>Phasmophobia</b> es una marca de Kinetic Games. Los entes «estilo Phasmophobia» son una adaptación no oficial de sus tipos de fantasma, con textos propios, a modo de homenaje (el manual de DETV cita el juego como inspiración).</p>
-<p><b>Fuentes:</b> Special Elite (Astigmatic), Courier Prime (Quote-Unquote Apps) y VT323 (Peter Hull), con licencia SIL Open Font License.</p>` }
+<p><b>Fuentes:</b> Special Elite (Astigmatic), Courier Prime (Quote-Unquote Apps) y VT323 (Peter Hull), con licencia SIL Open Font License; Roboto (Christian Robertson), con licencia Apache 2.0.</p>` }
   ]
 };
 

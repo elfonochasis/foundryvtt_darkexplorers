@@ -2,8 +2,8 @@
   <header class="dc-head">
     {{#if actor}}<img src="{{actor.img}}" alt="">{{/if}}
     <div>
-      <span class="dc-kicker">{{#if porProductor}}Lectura de dispositivo{{else}}Informe de campo{{/if}}</span>
       <h4>{{label}}</h4>
+      {{#if porProductor}}<span class="dc-meta">Lectura provocada por el productor</span>{{/if}}
       {{#if gadget.averiado}}<span class="dc-sub"><i class="fa-solid fa-triangle-exclamation"></i> Averiado</span>{{/if}}
     </div>
     <img class="dc-gadget" src="{{gadget.img}}" alt="" data-tooltip="{{gadget.name}}">

@@ -240,7 +240,7 @@ export async function drenaje() {
   }
   await ChatMessage.create({
     speaker: { alias: "La casa" },
-    content: `<div class="detv-card detv-estado est-em"><header class="dc-head"><div><span class="dc-kicker">Pérdida colectiva · −${n} EM</span><h4>${esc(data.motivo || "Algo os eriza la piel…")}</h4></div></header><ul class="detv-lista">${filas.join("")}</ul></div>`
+    content: `<div class="detv-card detv-estado est-em"><header class="dc-head"><div><h4>${esc(data.motivo || "Algo os eriza la piel…")}</h4><span class="dc-meta">Pérdida colectiva · −${n} EM</span></div></header><ul class="detv-lista">${filas.join("")}</ul></div>`
   });
 }
 
@@ -255,7 +255,7 @@ export async function eventoAleatorio() {
   const texto = EVENTOS[r.total - 1];
   return ChatMessage.create({
     whisper: gmIds(), rolls: [r], speaker: { alias: "Evento paranormal" }, sound: CONFIG.sounds.dice,
-    content: `<div class="detv-card detv-evento"><header class="dc-head"><div><span class="dc-kicker">Solo productor · 1d12 = ${r.total}</span><h4>Evento paranormal</h4></div></header><p class="dc-texto">${esc(texto)}</p></div>`
+    content: `<div class="detv-card detv-evento"><header class="dc-head"><div><h4>Evento paranormal</h4><span class="dc-meta">Solo productor · 1d12 = ${r.total}</span></div></header><p class="dc-texto">${esc(texto)}</p></div>`
   });
 }
 
@@ -276,7 +276,7 @@ export function iniciarRecordatorios() {
     await ChatMessage.create({
       whisper: gmIds(), speaker: { alias: "Recordatorio del productor" },
       flags: { [SYSTEM_ID]: { card: "recordatorio", usado: {} } },
-      content: `<div class="detv-card detv-recordatorio"><header class="dc-head"><div><span class="dc-kicker">REC · ${tramo * min} min</span><h4>El ente se vuelve más activo</h4></div></header>
+      content: `<div class="detv-card detv-recordatorio"><header class="dc-head"><div><h4>El ente se vuelve más activo</h4><span class="dc-meta">REC · ${tramo * min} min de grabación</span></div></header>
         <p class="dc-texto">Cuanto más tiempo pasan en su zona, más interactúan y menos EM tienen, más activo debe estar el ente.</p>
         <footer class="dc-btns"><button type="button" data-gm-only data-detv-action="rec-actividad"><i class="fa-solid fa-arrow-up"></i> +1 actividad</button>
         ${opt("herramientasProductor") ? `<button type="button" data-gm-only data-detv-action="rec-drenaje"><i class="fa-solid fa-brain"></i> −EM colectiva</button>` : ""}</footer></div>`

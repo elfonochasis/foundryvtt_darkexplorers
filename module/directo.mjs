@@ -190,7 +190,7 @@ const twitch = {
       await ChatMessage.create({
         whisper: gmIds(), speaker: { alias: `Twitch · #${this.canal}` },
         flags: { [SYSTEM_ID]: { card: "publico", usado: {} } },
-        content: `<div class="detv-card detv-publico"><header class="dc-head"><div><span class="dc-kicker">Solo productor · el público pide</span><h4>Comandos del chat de Twitch</h4></div></header>
+        content: `<div class="detv-card detv-publico"><header class="dc-head"><div><h4>El público de Twitch pide</h4><span class="dc-meta">Solo productor</span></div></header>
           <p class="dc-texto">${votos.map(v => `${esc(etiquetas[v.k])}: <b>${v.n}</b>`).join(" · ")}${caza ? "<br>Piden una caza: decide tú si el ente está por la labor." : ""}</p>
           ${botones ? `<footer class="dc-btns">${botones}</footer>` : ""}</div>`
       });

@@ -57,8 +57,6 @@ export class DetvActor extends Actor {
 
   /* ------------------------- Investigador ------------------------- */
 
-  get esInvestigador() { return this.type === "investigador"; }
-
   async tirarAtributo(atributo, { rapido = false, modo = "normal", tipo = "basica", label = "" } = {}) {
     let opts = { atributo, modo, tipo, bonus: 0 };
     if (!rapido) {

@@ -5,7 +5,6 @@
 
 /** Generación principal de Foundry (13, 14…). */
 export const generacion = () => Number(game.release?.generation ?? game.version?.split(".")[0] ?? 13);
-export const esV14 = () => generacion() >= 14;
 
 /** Modos de visibilidad de los mensajes. v14 sustituye los «roll modes» por «visibility modes». */
 const LEGADO_A_V14 = { publicroll: "public", roll: "public", gmroll: "gm", blindroll: "blind", selfroll: "self" };

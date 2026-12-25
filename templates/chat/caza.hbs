@@ -1,7 +1,7 @@
 <div class="detv-card detv-caza res-{{res}}">
   <header class="dc-head">
     <img src="{{objetivo.img}}" alt="">
-    <div><span class="dc-kicker">Encuentro con {{fantasma.name}}</span><h4>{{objetivo.name}}</h4></div>
+    <div><h4>{{objetivo.name}}</h4><span class="dc-meta">Encuentro con {{fantasma.name}}</span></div>
   </header>
   <div class="dc-dados">{{#each dados}}<img class="dc-die {{#if descartado}}descartado{{/if}}" src="{{detvDie valor}}" alt="{{valor}}">{{/each}}</div>
   <div class="dc-stamp {{res}}">{{def.label}}</div>

@@ -2,13 +2,12 @@
   <header class="dc-head">
     {{#if actor}}<img src="{{actor.img}}" alt="">{{/if}}
     <div>
-      <span class="dc-kicker">Informe de campo{{#if repeticion}} · repetición (PdE){{/if}}</span>
       <h4>{{label}}</h4>
       <span class="dc-sub">
         {{#if atributo}}{{atributo.abbr}} {{atributo.mod}} ({{atributo.nivel}}){{/if}}
         {{#if enfrentada}} · Enfrentada{{/if}}
         {{#if (detvEq modo "ventaja")}} · Ventaja{{/if}}{{#if (detvEq modo "desventaja")}} · Desventaja{{/if}}
-        {{#if bonus}} · Bono {{bonus}}{{/if}}
+        {{#if bonus}} · Bono {{bonus}}{{/if}}{{#if repeticion}} · Repetición (1 PdE){{/if}}
       </span>
     </div>
     {{#if gadget}}<img class="dc-gadget" src="{{gadget.img}}" alt="" data-tooltip="{{gadget.name}}">{{/if}}

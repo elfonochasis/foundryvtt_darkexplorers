@@ -100,7 +100,7 @@ export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!data?.texto) return;
     await ChatMessage.create({
       whisper: [...users.map(u => u.id), ...gmIds()], speaker: { alias: "Solo tú lo notas…" },
-      content: `<div class="detv-card detv-susurro"><header class="dc-head"><img src="${actor.img}" alt=""><div><span class="dc-kicker">Percepción privada</span><h4>${esc(actor.name)}</h4></div></header><p class="dc-texto">${esc(data.texto)}</p></div>`
+      content: `<div class="detv-card detv-susurro"><header class="dc-head"><img src="${actor.img}" alt=""><div><h4>${esc(actor.name)}</h4><span class="dc-meta">Solo tú lo notas</span></div></header><p class="dc-texto">${esc(data.texto)}</p></div>`
     });
     if (data.efecto && users.length) fx.emitir(data.efecto, { users: users.map(u => u.id), silencioso: true });
     if (Number(data.em) > 0) await actor.modificar("em", -Number(data.em));

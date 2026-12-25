@@ -80,7 +80,7 @@ async function registrarPrueba(message) {
   if (!fantasmas.length) return ui.notifications.warn("No hay fantasmas en el mundo.");
   const enEscena = canvas?.scene?.tokens?.find(t => t.actor?.type === "fantasma")?.actor;
   const opciones = fantasmas.flatMap(f => f.items.filter(i => i.type === "prueba" && pruebaActiva(i)).map(i =>
-    `<option value="${f.id}.${i.id}" ${f === enEscena ? "" : ""}>${esc(f.name)} · ${esc(i.name)}${i.system.obtenida ? " (ya obtenida)" : ""}</option>`)).join("");
+    `<option value="${f.id}.${i.id}" ${f === enEscena && !i.system.obtenida ? "selected" : ""}>${esc(f.name)} · ${esc(i.name)}${i.system.obtenida ? " (ya obtenida)" : ""}</option>`)).join("");
   if (!opciones) return ui.notifications.warn("Los fantasmas no tienen pruebas activas con las reglas actuales.");
   const pool = pde.pool();
   const data = await formDialog({

@@ -98,10 +98,6 @@ export async function tirada({
   return ChatMessage.create(msgData);
 }
 
-/** Tirada simple de 1d6 sin actor (p. ej. del productor). */
-export async function tiradaLibre(label = "Tirada del productor", { rollMode = null } = {}) {
-  return tirada({ label, rollMode });
-}
 
 /* -------------------------------------------- */
 /*  Lecturas de dispositivos                    */
