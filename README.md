@@ -8,6 +8,12 @@
 
 Sistema **no oficial** para jugar a *Dark Explorers TV*, el juego narrativo de terror paranormal de **Jesús Muñoz / perversod20** ([perversod20.cc/darkexplorers](https://perversod20.cc/darkexplorers)). Estética de expediente policial y cámara de visión nocturna, a medio camino entre Phasmophobia y Expediente Warren.
 
+## Capturas
+
+<p align="center"><img src="docs/capturas/investigador.webp" alt="Expediente de investigador: PV como electrocardiograma y EM como medidor EMF" width="720"></p>
+<p align="center"><img src="docs/capturas/fantasma.webp" alt="Expediente clasificado del fantasma" width="440"> <img src="docs/capturas/canal.webp" alt="Canal de YouVideo con suscriptores y diario del caso" width="440"></p>
+<p align="center"><img src="docs/capturas/testigo-y-gadget.webp" alt="Ficha de testigo y de gadget" width="720"></p>
+
 ## Instalación
 
 En Foundry VTT **v13 o v14** (verificado con 14.371): *Configuración → Sistemas de juego → Instalar sistema*. Pega esta URL en **URL del manifiesto**:
@@ -89,6 +95,8 @@ npm run build    # genera packs-src/ y compila los compendios en packs/, y lanza
 El contenido de los compendios vive en `tools/content/` y en `module/data/phasmo.mjs`; `packs/` y `packs-src/` se generan y no se versionan. Para probar en local, enlaza la carpeta del repositorio como `Data/systems/dark-explorers` tras ejecutar `npm run build`.
 
 La acción `.github/workflows/release.yml` compila, comprueba, numera la versión como `MAJOR.MINOR.<nº de ejecución>` y publica una release con `system.json` y `dark-explorers.zip`. Para cambiar de serie (por ejemplo, a 1.2.x), edita `version` en `system.json`.
+
+Las capturas de `docs/capturas` se generan sin Foundry, con las plantillas reales y los datos de los compendios: `npm install --no-save handlebars jsdom playwright` y `node tools/capturas/capturar.mjs` (Chrome o Chromium; ruta en `CHROME` si no se encuentra). Qué se captura está en `tools/capturas/capturas.config.mjs`.
 
 ## Licencia y créditos
 

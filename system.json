@@ -1,7 +1,7 @@
 {
   "id": "dark-explorers",
   "title": "Dark Explorers TV (DETV)",
-  "description": "Sistema no oficial para jugar a Dark Explorers TV (DETV), el juego narrativo de terror paranormal de Jesús Muñoz / perversod20. Investigadores, fantasmas, Puntos de Escalofrío, fases del ente, gadgets, canal de YouVideo y compendios completos.",
+  "description": "Terror paranormal retransmitido en directo: investigadores, gadgets que controla el productor, caza interactiva, efectos de cámara y chat del directo simulado o de Twitch.",
   "version": "1.5.0",
   "compatibility": {
     "minimum": "13",
@@ -262,5 +262,35 @@
   "manifest": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/download/system.json",
   "download": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/download/dark-explorers.zip",
   "bugs": "https://github.com/elfonochasis/foundryvtt_darkexplorers/issues",
-  "changelog": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases"
+  "changelog": "https://github.com/elfonochasis/foundryvtt_darkexplorers/releases",
+  "media": [
+    {
+      "type": "setup",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_darkexplorers/main/docs/capturas/investigador.webp"
+    },
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_darkexplorers/main/docs/capturas/investigador.webp"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_darkexplorers/main/docs/capturas/investigador.webp",
+      "caption": "Expediente de investigador: PV como electrocardiograma y EM como medidor EMF"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_darkexplorers/main/docs/capturas/fantasma.webp",
+      "caption": "Expediente clasificado del fantasma"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_darkexplorers/main/docs/capturas/canal.webp",
+      "caption": "Canal de YouVideo con suscriptores y diario del caso"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_darkexplorers/main/docs/capturas/testigo-y-gadget.webp",
+      "caption": "Ficha de testigo y de gadget"
+    }
+  ]
 }
