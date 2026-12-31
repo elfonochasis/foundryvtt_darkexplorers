@@ -113,10 +113,10 @@ class DetvActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const extra = target.dataset.categoria ? { categoria: target.dataset.categoria } : {};
     const nombres = { gadget: "Nuevo gadget", arquetipo: "Nuevo arquetipo", caracteristica: "Nueva característica", prueba: "Nueva prueba" };
     const [item] = await this.document.createEmbeddedDocuments("Item", [{ name: nombres[type] ?? "Nuevo objeto", type, system: extra }]);
-    item?.sheet.render(true);
+    item?.sheet.render({ force: true });
   }
 
-  static #editarItem(event, target) { this._getItem(target)?.sheet.render(true); }
+  static #editarItem(event, target) { this._getItem(target)?.sheet.render({ force: true }); }
 
   static async #borrarItem(event, target) {
     const item = this._getItem(target);
@@ -140,7 +140,7 @@ class DetvActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static #abrirCompendio(event, target) {
-    game.packs.get(`${SYSTEM_ID}.${target.dataset.pack}`)?.render(true);
+    game.packs.get(`${SYSTEM_ID}.${target.dataset.pack}`)?.render({ force: true });
   }
 }
 

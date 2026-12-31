@@ -134,7 +134,7 @@ export async function generarFantasma() {
       whisper: game.users.filter(u => u.isGM).map(u => u.id), rolls: [r], speaker: { alias: "Generador de fantasmas" },
       content: `<div class="detv-card detv-mini"><b>Nuevo ente (modo Phasmophobia):</b> ${esc(g.name)} (1d${lista.length} = ${r.total}). Elige su zona de influencia y su trasfondo.</div>`
     });
-    actor.sheet.render(true);
+    actor.sheet.render({ force: true });
     return actor;
   }
   const pc = game.packs.get(`${SYSTEM_ID}.caracteristicas`);
@@ -165,6 +165,6 @@ export async function generarFantasma() {
     content: `<div class="detv-card detv-mini"><b>Nuevo fantasma creado</b><br>Características (1d12: ${c.tiradas.join(", ")}): ${c.out.map(i => i.name).join(", ")}<br>
       Pruebas (1d12: ${p.tiradas.join(", ")}): ${p.out.map(i => i.name).join(", ")}<br>No olvides elegir su zona de influencia y su trasfondo.</div>`
   });
-  actor.sheet.render(true);
+  actor.sheet.render({ force: true });
   return actor;
 }

@@ -34,7 +34,7 @@ export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!game.user.isGM) return;
     if (!opt("herramientasProductor")) return ui.notifications.info("Activa «Herramientas del productor» en Reglas opcionales y extras.");
     game.detv.sala ??= new SalaControl();
-    return game.detv.sala.render(true);
+    return game.detv.sala.render({ force: true });
   }
 
   async _prepareContext() {
@@ -76,7 +76,7 @@ export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
-  static #ficha(event, target) { game.actors.get(target.dataset.actor)?.sheet.render(true); }
+  static #ficha(event, target) { game.actors.get(target.dataset.actor)?.sheet.render({ force: true }); }
 
   static #recurso(event, target) {
     const { actor, recurso, delta } = target.dataset;

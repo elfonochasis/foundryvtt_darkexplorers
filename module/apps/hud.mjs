@@ -64,7 +64,7 @@ async function onClick(ev) {
     case "publicar": return publicarEpisodio();
     case "sala": return game.detv.salaControl();
     case "guia": return abrirGuia();
-    case "reglas": return new (game.settings.menus.get("dark-explorers.reglasMenu").type)().render(true);
+    case "reglas": return new (game.settings.menus.get("dark-explorers.reglasMenu").type)().render({ force: true });
     case "rec": return mesa.rec("toggle");
     case "rec-reset": return mesa.rec("reset");
     case "directo": return game.settings.set(SYSTEM_ID, "directo", !setting("directo"));
