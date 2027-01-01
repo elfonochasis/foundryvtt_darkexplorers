@@ -6,6 +6,7 @@ import { SYSTEM_ID, SOCKET } from "./config.mjs";
 import { setting, opt, esc, gmIds, isResponsibleGM } from "./util.mjs";
 import { canalActivo } from "./canal.mjs";
 import { NICK_A, NICK_B, CIUDADES, EMOJIS, RISAS, GRITOS, PLANTILLAS, REACCIONES, ESPECIALES } from "./data/publico.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const RITMO = { tranquilo: [6000, 12000], normal: [3000, 8000], frenetico: [1200, 4000] };
@@ -28,7 +29,7 @@ function nick() { return pick(NICK_A) + pick(NICK_B); }
 
 function rellenar(t) {
   const inv = game.actors?.filter(a => a.type === "investigador" && a.hasPlayerOwner && !a.system.estado.muerto) ?? [];
-  const nombre = inv.length ? pick(inv).name.split(" ")[0] : "el de la cámara";
+  const nombre = inv.length ? pick(inv).name.split(" ")[0] : tr("dark-explorers.UI.ElDeLaCamara");
   const d = new Date();
   return t
     .replaceAll("{inv}", nombre)
@@ -184,14 +185,14 @@ const twitch = {
       const votos = Object.entries(this.votos).map(([k, s]) => ({ k, n: s.size }));
       this.votos = {};
       if (!votos.length) return;
-      const etiquetas = { parpadeo: "Parpadeo de luces", golpe: "Golpe seco", escalofrio: "Escalofrío", interferencia: "Interferencia", emf: "Pitido EMF", caza: "¡Caza!" };
+      const etiquetas = { parpadeo: tr("dark-explorers.UI.ParpadeoDeLuces"), golpe: tr("dark-explorers.UI.GolpeSeco"), escalofrio: tr("dark-explorers.UI.Escalofrio"), interferencia: tr("dark-explorers.UI.Interferencia"), emf: tr("dark-explorers.UI.PitidoEmf"), caza: tr("dark-explorers.UI.Caza2") };
       const botones = votos.filter(v => v.k !== "caza").map(v => `<button type="button" data-gm-only data-detv-action="fx-publico" data-fx="${v.k}">${etiquetas[v.k]} (${v.n})</button>`).join("");
       const caza = votos.find(v => v.k === "caza");
       await ChatMessage.create({
-        whisper: gmIds(), speaker: { alias: `Twitch · #${this.canal}` },
+        whisper: gmIds(), speaker: { alias: tr("dark-explorers.UI.TwitchCanal", { canal: this.canal }) },
         flags: { [SYSTEM_ID]: { card: "publico", usado: {} } },
-        content: `<div class="detv-card detv-publico"><header class="dc-head"><div><h4>El público de Twitch pide</h4><span class="dc-meta">Solo productor</span></div></header>
-          <p class="dc-texto">${votos.map(v => `${esc(etiquetas[v.k])}: <b>${v.n}</b>`).join(" · ")}${caza ? "<br>Piden una caza: decide tú si el ente está por la labor." : ""}</p>
+        content: `<div class="detv-card detv-publico"><header class="dc-head"><div><h4>${tr("dark-explorers.UI.ElPublicoDeTwitchPide")}</h4><span class="dc-meta">${tr("dark-explorers.UI.SoloProductor")}</span></div></header>
+          <p class="dc-texto">${votos.map(v => `${esc(etiquetas[v.k])}: <b>${v.n}</b>`).join(" · ")}${caza ? `<br>${tr("dark-explorers.UI.PidenUnaCazaDecideTuSi")}` : ""}</p>
           ${botones ? `<footer class="dc-btns">${botones}</footer>` : ""}</div>`
       });
     }, 20000);
@@ -221,7 +222,7 @@ export const directo = {
     if (!this.el) {
       this.el = document.createElement("section");
       this.el.id = "detv-directo";
-      this.el.innerHTML = `<header><span class="live">● EN DIRECTO</span><span class="viewers"></span><span class="fuente"></span><a class="plegar" data-tooltip="Plegar"><i class="fa-solid fa-minus"></i></a></header><ol class="msgs"></ol>`;
+      this.el.innerHTML = `<header><span class="live">${tr("dark-explorers.UI.EnDirecto")}</span><span class="viewers"></span><span class="fuente"></span><a class="plegar" data-tooltip="${tr("dark-explorers.UI.Plegar")}"><i class="fa-solid fa-minus"></i></a></header><ol class="msgs"></ol>`;
       this.el.querySelector(".plegar").addEventListener("click", () => this.el.classList.toggle("plegado"));
       document.body.appendChild(this.el);
     }
@@ -237,9 +238,9 @@ export const directo = {
     if (!f) return;
     if (fuente() === "simulado") { f.innerHTML = ""; return; }
     const canal = String(opt("twitchCanal") || "").trim();
-    if (!canal) { f.innerHTML = `<span class="tw off" data-tooltip="Indica el canal de Twitch en Reglas opcionales y extras"><i class="fa-brands fa-twitch"></i> sin canal</span>`; return; }
+    if (!canal) { f.innerHTML = `<span class="tw off" data-tooltip="${tr("dark-explorers.UI.IndicaElCanalDeTwitchEn")}"><i class="fa-brands fa-twitch"></i> ${tr("dark-explorers.UI.SinCanal")}</span>`; return; }
     const estado = game.user.isGM ? twitch.estado : "on";
-    f.innerHTML = `<span class="tw ${estado}" data-tooltip="twitch.tv/${esc(canal)}"><i class="fa-brands fa-twitch"></i> ${esc(canal)}</span>`;
+    f.innerHTML = `<span class="tw ${estado}" data-tooltip="${tr("dark-explorers.UI.TwitchTvCanal", { canal: esc(canal) })}"><i class="fa-brands fa-twitch"></i> ${esc(canal)}</span>`;
   },
 
   _viewers() {

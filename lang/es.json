@@ -18,5 +18,1838 @@
     "EM": "Estabilidad Mental",
     "PdE": "Puntos de Escalofrío",
     "Actividad": "Actividad"
+  },
+  "dark-explorers": {
+    "UI": {
+      "You": "You",
+      "Video": "Video",
+      "Studio": "Studio",
+      "HistoriasParanormalesCadaQuinceDiasEn": "Historias paranormales cada quince días en la red",
+      "Suscriptores": "Suscriptores",
+      "AjusteManual": "Ajuste manual",
+      "N500Afiliado": "500 · afiliado",
+      "N2kPartner": "2k · partner",
+      "SiguienteHitoSiguienteSuscriptores": "Siguiente hito: {siguiente} suscriptores.",
+      "PartnerElDineroYaNoEs": "¡Partner! El dinero ya no es problema: gadgets sin límite.",
+      "MotivacionDelGrupo": "Motivación del grupo",
+      "ExperienciasPasadasCuriosidadFamaDestapa": "Experiencias pasadas, curiosidad, fama, destapar fraudes…",
+      "MetasIntermedias": "Metas intermedias",
+      "ReglaOpcionalAnadidMetasComoUna": "Regla opcional: añadid metas como una colaboración a los 350 subs.",
+      "EquipoDeInvestigacion": "Equipo de investigación",
+      "PvPv": "PV {pv}",
+      "EmEm": "EM {em}",
+      "AunNoHayInvestigadores": "Aún no hay investigadores.",
+      "PublicarEpisodio": "Publicar episodio",
+      "UsarComoCanalActivo": "Usar como canal activo",
+      "CasoEnCurso": "Caso en curso",
+      "NombreDelCasoEmplazamiento": "Nombre del caso / emplazamiento",
+      "PulsaUnaPruebaParaRodearlaConfirmada": "Pulsa una prueba para rodearla (confirmada) y otra vez para tacharla (descartada). Todo el grupo comparte este diario.",
+      "CuentaParaIdentificarElEnte": "· cuenta para identificar el ente",
+      "Confirmadas": "Confirmadas:",
+      "NuevoCaso": "Nuevo caso",
+      "EntesCompatibles": "Entes compatibles",
+      "MarcarComoHipotesisDelGrupo": "Marcar como hipótesis del grupo",
+      "NingunEnteEncajaUnaPruebaMal": "Ningún ente encaja. ¿Una prueba mal anotada… o un fraude?",
+      "RodeaOTachaPruebasLasQue": "Rodea o tacha pruebas (las que tienen punto cuentan para identificar entes al estilo Phasmophobia) y aquí aparecerán los candidatos.",
+      "Hipotesis": "Hipótesis:",
+      "NotasDeLaInvestigacion": "Notas de la investigación",
+      "SuscriptoresGanadosConEpisodios": "Suscriptores ganados con episodios:",
+      "CircCircunstancialesConcConcluyentes": "{circ} circunstanciales · {conc} concluyentes",
+      "ExtraExtra": "· +{extra} extra",
+      "Retirado": "RETIRADO",
+      "TodaviaNoHabeisPublicadoNingunEpisodio": "Todavía no habéis publicado ningún episodio.",
+      "Rec": "REC",
+      "CambiarFiltroDeCamara": "Cambiar filtro de cámara",
+      "ClasificadoSoloProductor": "CLASIFICADO · SOLO PRODUCTOR",
+      "Entidad": "Entidad",
+      "AliasNombreReal": "Alias / nombre real",
+      "Emplazamiento": "Emplazamiento",
+      "ZonaDeInfluencia": "Zona de influencia",
+      "DondeEstaMasActivoYEs": "Donde está más activo… y es más peligroso",
+      "Fraude": "FRAUDE",
+      "TopSecret": "TOP SECRET",
+      "N12Aturdimiento34Alerta": "1-2 Aturdimiento · 3-4 Alerta · 5-6 Caza",
+      "NivelDeActividad": "Nivel de actividad",
+      "SubeConElTiempoEnSu": "Sube con el tiempo en su zona, las interacciones y la baja EM del grupo.",
+      "Plantilla": "Plantilla",
+      "EntePropio": "— Ente propio —",
+      "SustituyeCaracteristicasYPruebasPorLas": "Sustituye características y pruebas por las del ente elegido",
+      "AplicarPlantilla": "Aplicar plantilla",
+      "Garantizada": "(garantizada)",
+      "Fortaleza": "Fortaleza",
+      "Debilidad": "Debilidad",
+      "PistasDeComportamiento": "Pistas de comportamiento",
+      "VelocidadEnLaCaza": "Velocidad en la caza",
+      "UmbralDeCaza": "Umbral de caza",
+      "EmMediaDelGrupo": "EM media del grupo:",
+      "PuedeIniciarUnaCaza": "PUEDE INICIAR UNA CAZA",
+      "AunNoCaza": "aún no caza",
+      "SinInvestigadoresDeJugadores": "Sin investigadores de jugadores",
+      "ReglasDelManualElEnteSe": "Reglas del manual: el ente se vuelve más activo con el tiempo en su zona, las interacciones y la baja EM del grupo. (El umbral de caza es del modo Phasmophobia.)",
+      "Caracteristicas": "Características",
+      "ElManualRecomiendaElegirAlMenos": "El manual recomienda elegir al menos tres características.",
+      "PruebasQueDeja": "Pruebas que deja",
+      "ObtenidasTotalObtenidas": "{obtenidas}/{total} obtenidas ·",
+      "SubsSubs": "+{subs} subs",
+      "ElManualRecomiendaAlMenosTres": "El manual recomienda al menos tres pruebas.",
+      "MostrandoLasPruebasQueCuentanCon": "Mostrando las pruebas que cuentan con las {modoLabel}.",
+      "OcultasPorElOtroModo": "Ocultas por el otro modo:",
+      "TipoSubsSubs": "{tipo} · {subs} subs",
+      "MarcarEnElDiarioDelCanal": "Marcar en el diario del canal (lo verán los jugadores)",
+      "MarcarComoObtenida": "Marcar como obtenida",
+      "EsUnFraudeGiroChungo": "Es un fraude (Giro Chungo™)",
+      "DestapadoPorElGrupo": "Destapado por el grupo",
+      "SubsPorDestaparlo": "Subs por destaparlo",
+      "CuantoTiempoLlevaVagandoTuvoUna": "¿Cuánto tiempo lleva vagando? ¿Tuvo una muerte violenta? ¿Llegó del inframundo? ¿Qué le impide avanzar?",
+      "Trasfondo": "Trasfondo",
+      "Debilidades": "Debilidades",
+      "NotasDelProductor": "Notas del productor",
+      "IniciarCazaDuracioncazaS": "Iniciar caza ({duracionCaza} s)",
+      "TerminarCaza": "Terminar caza",
+      "MuestraATodosLosJugadoresLa": "Muestra a todos los jugadores la alerta de caza, con cuenta atrás y opciones (esconderse, huir, silencio, protección).",
+      "EncuentroInevitable1d6": "Encuentro inevitable (1d6)",
+      "ElProductorLanza1d61El": "El productor lanza 1d6: 1 el investigador escapa ileso · 2-3 pierde EM · 4-6 el ente consigue su objetivo.",
+      "PerdidaColectivaDeEm": "Pérdida colectiva de EM",
+      "EventoParanormal1d12": "Evento paranormal (1d12)",
+      "EfectosAmbientalesParaLaMesa": "Efectos ambientales para la mesa",
+      "SeReproducenEnLaPantallaDe": "Se reproducen en la pantalla de todos los jugadores. Cada jugador puede suavizarlos en los ajustes.",
+      "CambiarRetrato": "Cambiar retrato",
+      "Nightshot": "NIGHTSHOT",
+      "CamExpediente": "CAM-{expediente}",
+      "ExpedienteNExpediente": "EXPEDIENTE Nº {expediente}",
+      "Nombre": "Nombre",
+      "NombreDelInvestigador": "Nombre del investigador",
+      "Arquetipo": "Arquetipo",
+      "NecesitaClave": "(necesita {clave})",
+      "ArrastraUnArquetipo": "— arrastra un arquetipo —",
+      "Canal": "Canal",
+      "Ocupacion": "Ocupación",
+      "Edad": "Edad",
+      "Motivacion": "Motivación",
+      "QueTeLlevoALaInvestigacion": "¿Qué te llevó a la investigación paranormal?",
+      "Atributos": "Atributos",
+      "ObtenerAtributos": "Obtener atributos",
+      "TirarLabelMayusTiradaRapida": "Tirar {label} (Mayús: tirada rápida)",
+      "TiradaEnfrentada": "Tirada enfrentada",
+      "ConstantesVitales": "Constantes vitales",
+      "RecuperarseEntreCasos": "Recuperarse entre casos",
+      "AjustePv": "Ajuste PV",
+      "AjusteEm": "Ajuste EM",
+      "Fallecido": "Fallecido",
+      "PerfilPsicologico": "Perfil psicológico",
+      "InvocarEnElChat": "Invocar en el chat",
+      "QuitarArquetipo": "Quitar arquetipo",
+      "ArrastraAquiUnArquetipoLaGeek": "Arrastra aquí un arquetipo (La Geek, El Escritor, La Reportera, El Sensitivo, La Escéptica, El Conspiranoico) o crea uno propio con el consenso de la mesa.",
+      "AbrirArquetipos": "Abrir arquetipos",
+      "ArquetipoPropio": "Arquetipo propio",
+      "BasicosNMax": "Básicos {n}/{max}",
+      "ExtraNMax": "Extra {n}/{max}",
+      "EnManoN2": "En mano {n}/2",
+      "LuzN1": "Luz {n}/1",
+      "LlevasEncimaDeFormaEfectivaDos": "Llevas encima de forma efectiva dos gadgets y una fuente de luz. Los gadgets averiados tiran con desventaja. Los dispositivos desplegados (",
+      "NoOcupanLasManos": ") no ocupan las manos.",
+      "LasLecturasLasActivaElProductor": "Las lecturas las activa el productor.",
+      "DetectaDetecta": "Detecta: {detecta}",
+      "DondeEstaDesplegadoCocinaPasilloDel": "¿Dónde está desplegado? (cocina, pasillo del 2.º piso…)",
+      "LlevarEnMano": "Llevar en mano",
+      "DesplegarEnUnaUbicacionElProductor": "Desplegar en una ubicación (el productor verá el dispositivo en su sala de control)",
+      "EncenderApagar": "Encender / apagar",
+      "EstadoEstadolabel": "Estado: {estadoLabel}",
+      "ReponerUsos": "Reponer usos",
+      "ProductorProvocarUnaLecturaEnEste": "Productor: provocar una lectura en este dispositivo",
+      "UsarMayusRapido": "Usar (Mayús: rápido)",
+      "Usar": "Usar",
+      "MostrarEnElChat": "Mostrar en el chat",
+      "Eliminar": "Eliminar",
+      "SinEquipoEligeHastaTresGadgets": "Sin equipo. Elige hasta tres gadgets básicos del compendio.",
+      "CatalogoDeGadgets": "Catálogo de gadgets",
+      "GadgetImprovisado": "Gadget improvisado",
+      "Apariencia": "Apariencia",
+      "NotasDeCampo": "Notas de campo",
+      "Testigo": "TESTIGO",
+      "DeclaracionDeTestigo": "DECLARACIÓN DE TESTIGO",
+      "PapelEnElCaso": "Papel en el caso",
+      "VecinaSerenoPropietario": "Vecina, sereno, propietario…",
+      "Actitud": "Actitud",
+      "ColaboraMienteAterrada": "Colabora, miente, aterrada…",
+      "LoQueSabe": "Lo que sabe",
+      "Pv": "PV",
+      "Descripcion": "Descripción",
+      "Objetos": "Objetos",
+      "CazaEnCurso": "CAZA EN CURSO",
+      "EstaCazando": "¡ESTÁ CAZANDO!",
+      "EsperandoReaccionesDeLosInvestigadores": "Esperando reacciones de los investigadores…",
+      "TerminarLaCaza": "Terminar la caza",
+      "NameQueHaces": "{name}, ¿qué haces?",
+      "AsignaUnInvestigadorATuUsuario": "Asigna un investigador a tu usuario para poder reaccionar.",
+      "Ocultar": "Ocultar",
+      "PuntosDeEscalofrio": "Puntos de Escalofrío",
+      "Plegar": "Plegar",
+      "Productor": "Productor",
+      "Grupo": "Grupo",
+      "LaReservaNoSumaTotalReinicia": "La reserva no suma {total}. Reinicia o ajusta.",
+      "ElGrupoGastaUnPde": "El grupo gasta un PdE",
+      "GastarGrupo": "Gastar (grupo)",
+      "GastarParaCambiarLaFaseDe": "Gastar para cambiar la fase de un fantasma",
+      "CambiarFase": "Cambiar fase",
+      "ProductorGrupoExito": "Productor → grupo (éxito)",
+      "GrupoProductorFracaso": "Grupo → productor (fracaso)",
+      "Total1": "Total −1",
+      "Total12": "Total +1",
+      "ReiniciarPdeParaUnNuevoEpisodio": "Reiniciar PdE para un nuevo episodio",
+      "AjustarAlNumeroDeConectadosY": "Ajustar al número de conectados y reiniciar",
+      "SalaDeControlDelProductor": "Sala de control del productor",
+      "SalaDeControl": "Sala de control",
+      "ReglasOpcionalesYExtras": "Reglas opcionales y extras",
+      "GuiaDelProductor": "Guía del productor",
+      "GrabarPausarElRelojRec": "Grabar / pausar el reloj REC",
+      "Grabar": "Grabar",
+      "PonerElRelojACero": "Poner el reloj a cero",
+      "ActivarElChatDelDirectoPara": "Activar el chat del directo para todos",
+      "Directo": "Directo",
+      "IniciarUnaCazaAlertaInteractivaPara": "Iniciar una caza (alerta interactiva para los jugadores)",
+      "Caza": "Caza",
+      "Em": "−EM",
+      "EventoParanormalAleatorio1d12": "Evento paranormal aleatorio (1d12)",
+      "Evento": "Evento",
+      "GenerarCaso4d6": "Generar caso (4d6)",
+      "Caso": "Caso",
+      "FantasmaAleatorio": "Fantasma aleatorio",
+      "Ente": "Ente",
+      "Publicar": "Publicar",
+      "PorDefectoSeJuegaConLas": "Por defecto se juega con las reglas del manual. Todo lo añadido por esta adaptación se activa aquí.",
+      "VerLaGuia": "Ver la guía",
+      "Micanal": "micanal",
+      "Guardar": "Guardar",
+      "Investigadores": "Investigadores",
+      "Escondido": "· escondido",
+      "Inconsciente": "· inconsciente",
+      "Panico": "· ¡pánico!",
+      "Em2": "EM",
+      "PercepcionPrivadaParaEsteInvestigador": "Percepción privada para este investigador",
+      "NoHayInvestigadores": "No hay investigadores.",
+      "Entes": "Entes",
+      "PruebasObtenidasTotalSubsSubs": "Pruebas {obtenidas}/{total} · +{subs} subs",
+      "EmMediaMediaUmbralUmbral": "· EM media {media}% / umbral {umbral}%",
+      "PuedeCazar": "¡puede cazar!",
+      "IniciarCaza": "Iniciar caza",
+      "NoHayFantasmasEnLaEscena": "No hay fantasmas en la escena ni en el mundo.",
+      "DispositivosDesplegadosYEncendidos": "Dispositivos desplegados y encendidos",
+      "PulsaLecturaParaQueElDispositivo": "Pulsa «Lectura» para que el dispositivo registre algo: aparecerá en el chat y tú decides qué marca.",
+      "Lectura": "Lectura",
+      "NingunInvestigadorTieneDispositivosDespl": "Ningún investigador tiene dispositivos desplegados o encendidos.",
+      "Herramientas": "Herramientas",
+      "ProductorProductorGrupoGrupo": "Productor {productor} · Grupo {grupo}",
+      "GastarPdeFase": "Gastar PdE (fase)",
+      "ReiniciarPde": "Reiniciar PdE",
+      "EmColectiva": "−EM colectiva",
+      "PausarRec": "Pausar REC",
+      "GenerarCaso": "Generar caso",
+      "NuevoExpediente": "Nuevo expediente",
+      "GeneradorDeCasos4d6": "Generador de casos · 4d6",
+      "AnadeAntecedentesImplicadosLaLocalizacio": "Añade antecedentes, implicados, la localización concreta y monta tu fantasma.",
+      "EncuentroConName": "Encuentro con {name}",
+      "AplicarPerdidaDeEm": "Aplicar pérdida de EM",
+      "AplicarDestinoFatal": "Aplicar destino fatal",
+      "LoUsaName": "Lo usa {name}",
+      "UsosRestantesUsos": "Usos restantes: {usos}",
+      "LecturaProvocadaPorElProductor": "Lectura provocada por el productor",
+      "Averiado": "Averiado",
+      "Nuevo": "NUEVO",
+      "LosFiltrosDeLaPlataformaHan": "Los filtros de la plataforma han bloqueado el vídeo por su contenido. No suma suscriptores.",
+      "PruebasCircunstanciales": "pruebas circunstanciales",
+      "PruebasConcluyentes": "pruebas concluyentes",
+      "FraudeDestapado": "Fraude destapado",
+      "PorEspectacularidad": "por espectacularidad",
+      "EnteIdentificadoEra": "¡Ente identificado! Era",
+      "Dijisteis": "Dijisteis",
+      "PeroEra": "… pero era",
+      "Suscriptores2": "suscriptores",
+      "ElCanalAlcanzaElEstatusDe": "¡El canal alcanza el estatus de",
+      "CadaInvestigadorPuedeElegirUnGadget": "Cada investigador puede elegir un gadget extra.",
+      "GadgetsIlimitadosDeCualquierLista": "Gadgets ilimitados de cualquier lista.",
+      "MetaAlcanzadaSubsTexto": "Meta alcanzada ({subs}): {texto}",
+      "Mitigar1PdeDelGrupo": "Mitigar (1 PdE del grupo)",
+      "Mitigar1Pde": "Mitigar (1 PdE)",
+      "TirarEnLaTablaDePanico": "Tirar en la tabla de pánico",
+      "FaseDeLabel": "Fase de {label}",
+      "SoloProductorName": "Solo productor · {name}",
+      "AntesAnterior": "Antes: {anterior}.",
+      "MotivoMotivo": "Motivo: {motivo}.",
+      "Emf": "EMF",
+      "Midiendo": "midiendo…",
+      "Si": "SÍ",
+      "No": "NO",
+      "Rec2": "● REC",
+      "ProcesandoImagen": "procesando imagen…",
+      "Estatica": "…estática…",
+      "SinReaccionPorAhora": "sin reacción por ahora…",
+      "Si2": "Sí",
+      "No2": "No",
+      "Nada": "Nada",
+      "Temperatura": "Temperatura",
+      "Normal": "Normal",
+      "Captura": "Captura",
+      "Respuesta": "Respuesta",
+      "Reaccion": "Reacción",
+      "MarcarUnaPruebaDelEnteComo": "Marcar una prueba del ente como obtenida",
+      "RegistrarPrueba": "Registrar prueba",
+      "Panico1d6N": "Pánico · 1d6 = {n}",
+      "PasadoElPanicoRecobraLaCalma": "Pasado el pánico recobra la calma: EM {em}.",
+      "Enfrentada": "· Enfrentada",
+      "Ventaja": "· Ventaja",
+      "Desventaja": "· Desventaja",
+      "BonoBonus": "· Bono {bonus}",
+      "Repeticion1Pde": "· Repetición (1 PdE)",
+      "LecturaNivelPruebaValida": "¡Lectura {nivel}! Prueba válida",
+      "NivelNivel": "Nivel {nivel}",
+      "TiradaEnfrentadaGanaLaPuntuacionMas": "Tirada enfrentada: gana la puntuación más alta.",
+      "PifiaNatural": "Pifia natural.",
+      "CriticoNatural": "Crítico natural.",
+      "ElGadgetEstaAveriado": "El gadget está averiado.",
+      "ElExitoDaUnPdeAl": "El éxito da un PdE al grupo",
+      "PdeGrupo": "PdE → grupo",
+      "ElFracasoDevuelveUnPdeAl": "El fracaso devuelve un PdE al productor",
+      "PdeProductor": "PdE → productor",
+      "Repetir1Pde": "Repetir (1 PdE)",
+      "CambiarIcono": "Cambiar icono",
+      "Categoria": "Categoría",
+      "Funcionamiento": "Funcionamiento",
+      "AtributoAlUsarlo": "Atributo al usarlo",
+      "Estado": "Estado",
+      "FuenteDeLuz": "Fuente de luz",
+      "EnMano": "En mano",
+      "Encendido": "Encendido",
+      "Desplegado": "Desplegado",
+      "Ubicacion": "Ubicación",
+      "Usos0Ilimitado": "Usos (0 = ilimitado)",
+      "CuraEmAlUsarlo": "Cura EM al usarlo",
+      "PEj1d3": "p. ej. 1d3",
+      "SeUsaSinTiradaEfectoDirecto": "Se usa sin tirada (efecto directo)",
+      "EfectoAlUsarlo": "Efecto al usarlo",
+      "PruebasQueAyudaARegistrar": "Pruebas que ayuda a registrar",
+      "InterferenciasIncompatibilidades": "Interferencias / incompatibilidades",
+      "NecesitaPuntosEn": "Necesita puntos en",
+      "Lema": "Lema",
+      "PositivosUnoPorLinea": "Positivos (uno por línea)",
+      "NegativosUnoPorLinea": "Negativos (uno por línea)",
+      "ResultadoEnLaTabla1d12": "Resultado en la tabla (1d12)",
+      "OpuestaA": "Opuesta a",
+      "EfectoEnJuegoResumen": "Efecto en juego (resumen)",
+      "Tipo": "Tipo",
+      "ClaveDelDiario": "Clave del diario",
+      "SeRegistraCon": "Se registra con",
+      "Ejemplos": "Ejemplos",
+      "ComoSeManifiestaEnEsteCaso": "Cómo se manifiesta en este caso",
+      "PEjElTiovivoDeJuguete": "p. ej. El tiovivo de juguete suena solo",
+      "CuentaCon": "Cuenta con",
+      "Obtenida": "Obtenida",
+      "PuntosDeVida": "Puntos de Vida",
+      "Perder1Pv": "Perder 1 PV",
+      "Recuperar1Pv": "Recuperar 1 PV",
+      "EstabilidadMental": "Estabilidad Mental",
+      "Perder1Em": "Perder 1 EM",
+      "Recuperar1Em": "Recuperar 1 EM",
+      "TirarPanico": "Tirar pánico",
+      "SoloElProductorPuedePublicarEpisodios": "Solo el productor puede publicar episodios.",
+      "CreaPrimeroUnActorDeTipo": "Crea primero un actor de tipo Canal.",
+      "NameCircCircConcConclP": "{name} — {circ} circ. / {conc} concl.{p}",
+      "PublicarEpisodioEnName": "Publicar episodio en «{name}»",
+      "HipotesisDelGrupo": "Hipótesis del grupo",
+      "SinIdentificar": "— Sin identificar —",
+      "Titulo": "Título",
+      "CasoFantasma": "Caso / fantasma",
+      "SinFantasmaManual": "— Sin fantasma (manual) —",
+      "PruebasCircunstancialesExtra": "Pruebas circunstanciales extra",
+      "PruebasConcluyentesExtra": "Pruebas concluyentes extra",
+      "SuscriptoresExtraEspectacularidad": "Suscriptores extra (espectacularidad)",
+      "CensuradoPorLaPlataforma": "Censurado por la plataforma",
+      "CircunstancialPSubsConcluyenteP2Subs": "Circunstancial: {p} subs · Concluyente: {p2} subs. Un accidente grave (demasiada sangre, una muerte…) impide publicar el episodio: márcalo como censurado.",
+      "Notas": "Notas",
+      "YouvideoName": "YouVideo · {name}",
+      "GeneradorDeCasos": "Generador de casos",
+      "GeneradorDeFantasmas": "Generador de fantasmas",
+      "NuevoEnteModoPhasmophobia": "Nuevo ente (modo Phasmophobia):",
+      "Name1dLengthTotalEligeSu": "{name} (1d{length} = {total}). Elige su zona de influencia y su trasfondo.",
+      "NoSeEncuentranLosCompendiosDel": "No se encuentran los compendios del sistema.",
+      "EnteSinIdentificar": "Ente sin identificar",
+      "NuevoFantasmaCreado": "Nuevo fantasma creado",
+      "Caracteristicas1d12PP2": "Características (1d12: {p}): {p2}",
+      "Pruebas1d12PP2": "Pruebas (1d12: {p}): {p2}",
+      "NoOlvidesElegirSuZonaDe": "No olvides elegir su zona de influencia y su trasfondo.",
+      "LecturaV": "¡Lectura {v}!",
+      "NivelV": "Nivel {v}",
+      "SinLectura": "Sin lectura",
+      "NoHayFantasmasEnElMundo": "No hay fantasmas en el mundo.",
+      "LosFantasmasNoTienenPruebasActivas": "Los fantasmas no tienen pruebas activas con las reglas actuales.",
+      "Prueba": "Prueba",
+      "CuentaComo": "Cuenta como",
+      "SuTipo": "Su tipo",
+      "Circunstancial": "Circunstancial",
+      "Concluyente": "Concluyente",
+      "PdeAlGrupo": "PdE al grupo",
+      "MarcarEnElDiario": "Marcar en el diario",
+      "EncontrarUnaPruebaEsUnExito": "Encontrar una prueba es un éxito: según el manual, un PdE puede pasar al grupo.",
+      "UnPdePasaAlGrupo": " Un PdE pasa al grupo.",
+      "PruebaRegistrada": "Prueba registrada:",
+      "NameNivelEnName2P": "{name} ({nivel}) en {name2}.{p}",
+      "ElProductorNoTienePdeQue": "El productor no tiene PdE que ceder.",
+      "ElGrupo": "el grupo",
+      "ElExitoDe": "El éxito de",
+      "HaceQueUnPuntoDeEscalofrio": "hace que un Punto de Escalofrío pase al grupo.",
+      "ElGrupoNoTienePde": "El grupo no tiene PdE.",
+      "ElFracasoDe": "El fracaso de",
+      "DevuelveUnPuntoDeEscalofrioAl": "devuelve un Punto de Escalofrío al productor.",
+      "RecuperaPerdidaEm": "Recupera {perdida} EM.",
+      "TemperaturaNormal": "Temperatura normal",
+      "NadaFueraDeLoNormal": "Nada fuera de lo normal",
+      "SoloEstatica": "Solo estática…",
+      "SinReaccion": "Sin reacción",
+      "LecturaDelTermometro": "Lectura del termómetro",
+      "TemperaturaC": "Temperatura (°C)",
+      "BajoCeroCuentaComoDescensoPronunciado": "Bajo cero cuenta como «descenso pronunciado de temperaturas».",
+      "SalDeAquiRisasTuNombre": "«…sal de aquí…», risas, tu nombre…",
+      "UnaSombraCruzaElPasilloUn": "Una sombra cruza el pasillo; un orbe flota sobre la cama…",
+      "ElSensorPitaLosPuntosLaser": "El sensor pita; los puntos láser se distorsionan…",
+      "LecturaDelDispositivo": "Lectura del dispositivo",
+      "LoQueRegistra": "Lo que registra",
+      "NingunEnte": "ningún ente",
+      "Actividad1P": "Actividad +1: {p}.",
+      "PerdidaDeEstabilidadMental": "Pérdida de Estabilidad Mental",
+      "EmQuePierdeName": "EM que pierde {name}",
+      "NoVolveraASubirVideosRecordad": "no volverá a subir vídeos. Recordad: la muerte de un investigador impide publicar el episodio.",
+      "YouvideoAviso": "YouVideo · Aviso",
+      "Actor": "Actor",
+      "Item": "Item",
+      "DetvExpedienteDeInvestigador": "DETV · Expediente de investigador",
+      "DetvExpedienteClasificado": "DETV · Expediente clasificado",
+      "DetvFichaDeObjeto": "DETV · Ficha de objeto",
+      "PdeDelProductor": "PdE del productor",
+      "PdeDelGrupo": "PdE del grupo",
+      "PuntosDeEscalofrioEnJuego": "Puntos de Escalofrío en juego",
+      "TantosComoIntegrantesDeLaMesa": "Tantos como integrantes de la mesa, productor incluido.",
+      "SuscriptoresPorPruebaCircunstancial": "Suscriptores por prueba circunstancial",
+      "SuscriptoresPorPruebaConcluyente": "Suscriptores por prueba concluyente",
+      "CanalActivo": "Canal activo",
+      "ChatDelDirectoActivo": "Chat del directo activo",
+      "PosicionDelRelojRec": "Posición del reloj REC",
+      "AbajoSobreLaBarraDeMacros": "Abajo, sobre la barra de macros",
+      "ArribaEnElCentro": "Arriba, en el centro",
+      "ArribaALaIzquierda": "Arriba a la izquierda",
+      "ArribaALaDerecha": "Arriba a la derecha",
+      "MostrarElRelojRecDeLa": "Mostrar el reloj REC de la grabación",
+      "MostrarElPanelDelChatDel": "Mostrar el panel del chat del directo",
+      "MensajesDelPublicoSimuladoODe": "Mensajes del público (simulado o de Twitch) cuando el productor activa el modo directo.",
+      "MostrarElPanelDePuntosDe": "Mostrar el panel de Puntos de Escalofrío",
+      "EfectosVisualesSuavesFotosensibilidad": "Efectos visuales suaves (fotosensibilidad)",
+      "SustituyeLosParpadeosRapidosPorTransicio": "Sustituye los parpadeos rápidos por transiciones lentas.",
+      "SonidosAmbientalesSintetizados": "Sonidos ambientales sintetizados",
+      "GranoYLineasDeEscaneoEn": "Grano y líneas de escaneo en las fichas",
+      "MostrarOcultarPanelDePde": "Mostrar/ocultar panel de PdE",
+      "GastarUnPuntoDeEscalofrio": "Gastar un Punto de Escalofrío",
+      "GrabarPausarProductor": "Grabar / pausar (productor)",
+      "EfectoParpadeoProductor": "Efecto: parpadeo (productor)",
+      "EfectoGolpeSecoProductor": "Efecto: golpe seco (productor)",
+      "SalaDeControlProductor": "Sala de control (productor)",
+      "EventoParanormalAleatorioProductor": "Evento paranormal aleatorio (productor)",
+      "DarkExplorersTv": "Dark Explorers TV",
+      "BienvenidoProductor": "Bienvenido, productor",
+      "NovedadesDeDarkExplorersTv": "Novedades de Dark Explorers TV",
+      "CreaOImportaUn": "Crea o importa un",
+      "LosJugadoresArrastranUn": "Los jugadores arrastran un",
+      "ASuInvestigadorYObtienenAtributos": "a su investigador y obtienen atributos.",
+      "MontaTuFantasmaYPulsa": "Monta tu fantasma y pulsa",
+      "EnElPanel": "en el panel.",
+      "ChatDelDirectoConectableA": "Chat del directo conectable a",
+      "Twitch": "Twitch",
+      "YPublicoSimuladoConMuchaMas": "y público simulado con mucha más variedad.",
+      "Nueva": "Nueva",
+      "GuiaDelProductorYConfiguracion": "Guía del productor y configuración",
+      "EnElCompendioDelManual": "en el compendio del manual.",
+      "FichasQueSeAdaptanAlAncho": "Fichas que se adaptan al ancho de la ventana.",
+      "PorDefectoSeJuegaConLas2": "Por defecto se juega con las reglas del manual; lo demás se activa en",
+      "ConfigurarReglasYExtras": "Configurar reglas y extras",
+      "AbrirLaGuia": "Abrir la guía",
+      "DetvVisionNocturna": "DETV · Visión nocturna",
+      "DetvCintaRoja": "DETV · Cinta roja",
+      "PanelDePuntosDeEscalofrio": "Panel de Puntos de Escalofrío",
+      "Basica": "Básica",
+      "Atributo": "Atributo",
+      "Ninguno": "— Ninguno —",
+      "Tirada": "Tirada",
+      "Dados": "Dados",
+      "Bonificador": "Bonificador",
+      "Visibilidad": "Visibilidad",
+      "EnLasTiradasEnfrentadasSeSuman": "En las tiradas enfrentadas se suman atributo, bonificadores y los PdE invertidos. Pulsa",
+      "Mayus": "Mayús",
+      "AlHacerClicParaTirarSin": "al hacer clic para tirar sin este diálogo.",
+      "UsarName": "Usar: {name}",
+      "TiradaDeInvestigacion": "Tirada de investigación",
+      "Tirar": "¡Tirar!",
+      "TiradaDeLabel": "Tirada de {label}",
+      "DeName": " de {name}",
+      "UsaName": "Usa: {name}",
+      "ElDeLaCamara": "el de la cámara",
+      "ParpadeoDeLuces": "Parpadeo de luces",
+      "GolpeSeco": "Golpe seco",
+      "Escalofrio": "Escalofrío",
+      "Interferencia": "Interferencia",
+      "PitidoEmf": "Pitido EMF",
+      "Caza2": "¡Caza!",
+      "TwitchCanal": "Twitch · #{canal}",
+      "PidenUnaCazaDecideTuSi": "Piden una caza: decide tú si el ente está por la labor.",
+      "ElPublicoDeTwitchPide": "El público de Twitch pide",
+      "SoloProductor": "Solo productor",
+      "EnDirecto": "● EN DIRECTO",
+      "IndicaElCanalDeTwitchEn": "Indica el canal de Twitch en Reglas opcionales y extras",
+      "SinCanal": "sin canal",
+      "TwitchTvCanal": "twitch.tv/{canal}",
+      "LaMenteSeQuiebra": "La mente se quiebra.",
+      "Panico2": "¡Pánico!",
+      "ElInvestigadorPierdePorCompletoLa": "El investigador pierde por completo la razón.",
+      "EstabilidadMentalActualMaxCuantoMenos": "Estabilidad Mental: {actual}/{max}. Cuanto menos EM, más visible será para el ente.",
+      "SusPuntosDeVidaHanLlegado": "Sus Puntos de Vida han llegado a cero. Si no es rescatado y tratado pronto,",
+      "Morira": "morirá",
+      "PierdeTotalPv": "Pierde {total} PV.",
+      "DanoCausado": "Daño causado:",
+      "AQuienTengaAlLadoO": "(a quien tenga al lado o, si está solo, a sí mismo: aplícalo a mano).",
+      "Pierde3PvYQuedaInconsciente": "Pierde 3 PV y queda inconsciente.",
+      "MantieneLaCompostura": "Mantiene la compostura.",
+      "KCueCuePerPerCon": "{k}: CUE {cue} · PER {per} · CON {con}",
+      "Metodo": "Método",
+      "Tirar1d6EnLaTablaDe": "Tirar 1d6 en la tabla de atributos",
+      "ElegirUnaFilaConElConsenso": "Elegir una fila (con el consenso de la mesa)",
+      "N1d6PorAtributoMasArriesgado": "1d6 por atributo (más arriesgado)",
+      "FilaElegida": "Fila elegida",
+      "DespuesSeRecalculanPv6Cue": "Después se recalculan PV (6 + CUE) y EM (6 + CON) y se restauran al máximo.",
+      "FilaFilaCueCuePerPer": "Fila {fila}: CUE {cue} · PER {per} · CON {con}",
+      "PvPvmaxEmEmmax": "PV {pvMax} · EM {emMax}",
+      "RasgoPositivo": "Rasgo positivo",
+      "RasgoNegativo": "Rasgo negativo",
+      "ElProductorPuedeConcederVentajaO": "El productor puede conceder ventaja o un detalle a favor.",
+      "ElProductorPuedeImponerDesventajaO": "El productor puede imponer desventaja o una complicación.",
+      "ProductorControlDelEnte": "Productor · Control del ente",
+      "PruebaGarantizadaEsteEnteSiempreLa": "Prueba garantizada: este ente siempre la deja.",
+      "PruebaFalsaApareceSiemprePeroNo": "Prueba falsa: aparece siempre, pero no forma parte de sus tres pruebas.",
+      "PlantillaAplicadaNameSusPruebasFuncionan": "Plantilla aplicada: {name}. Sus pruebas funcionan con las reglas del manual y con el modo Phasmophobia.",
+      "LaAlertaDeCazaInteractivaEsta": "La alerta de caza interactiva está desactivada; el ente pasa a fase de caza.",
+      "CazaIniciadaPorElProductor": "Caza iniciada por el productor",
+      "NoHayInvestigadoresEnElMundo": "No hay investigadores en el mundo.",
+      "NameEmValue": "{name} (EM {value})",
+      "EncuentroName": "Encuentro: {name}",
+      "Victima": "Víctima",
+      "VentajaParaElEnte": "Ventaja para el ente",
+      "DesventajaParaElEnte": "Desventaja para el ente",
+      "N1PifiaEscapaIleso23": "1 pifia: escapa ileso · 2-3 fallo: pierde EM · 4-6 éxito: el ente acaba con su vida.",
+      "Lanzar1d6": "Lanzar 1d6",
+      "UnPNoPuedeTenerObjetos": "Un {p} no puede tener objetos de tipo «{p2}».",
+      "NameEstaRotoHabraQueRepararlo": "{name} está roto. Habrá que repararlo o sustituirlo.",
+      "NameEstaAgotado": "{name} está agotado.",
+      "LaRecuperacionDeEmDuranteEl": "La recuperación de EM durante el caso está desactivada (regla adicional «Recuperar EM durante el caso»).",
+      "TotalEm": "+{total} EM",
+      "UsarName2": "Usar {name}",
+      "SoloElProductorPuedeLanzarEfectos": "Solo el productor puede lanzar efectos ambientales.",
+      "LosEfectosAmbientalesEstanDesactivadosEn": "Los efectos ambientales están desactivados en «Reglas opcionales y extras».",
+      "LaAlertaDeCazaInteractivaEsta2": "La alerta de caza interactiva está desactivada en «Reglas opcionales y extras».",
+      "MeEscondo": "Me escondo",
+      "PerEncontrarUnEsconditeATiempo": "PER: encontrar un escondite a tiempo",
+      "Huyo": "Huyo",
+      "CueCorrerHaciaLaSalida": "CUE: correr hacia la salida",
+      "ContengoLaRespiracion": "Contengo la respiración",
+      "ConApagarEquipoYNoHacer": "CON: apagar equipo y no hacer ruido",
+      "UsoUnaProteccion": "Uso una protección",
+      "CrucifijoInciensoSalElProductorDecide": "Crucifijo, incienso, sal… (el productor decide)",
+      "LaCazaHaTerminado": "La caza ha terminado.",
+      "DecideSiElEnteVuelveA": "Decide si el ente vuelve a alerta o sigue cazando.",
+      "AsignaUnInvestigadorATuUsuario2": "Asigna un investigador a tu usuario para reaccionar a la caza.",
+      "UsaUnaProteccionDuranteLaCaza": "usa una protección durante la caza. El productor decide si funciona.",
+      "CazaLabel": "Caza: {label}",
+      "EnDirecto2": "EN DIRECTO",
+      "ClicGrabarPausar": "Clic: grabar / pausar",
+      "PerdidaColectivaDeEstabilidadMental": "Pérdida colectiva de Estabilidad Mental",
+      "EmQueSePierde": "EM que se pierde",
+      "AfectaA": "Afecta a",
+      "InvestigadoresEnLaEscena": "Investigadores en la escena",
+      "TokensSeleccionados": "Tokens seleccionados",
+      "TodosLosInvestigadores": "Todos los investigadores",
+      "Motivo": "Motivo",
+      "TiempoEnLaZonaDeInfluencia": "Tiempo en la zona de influencia, una aparición…",
+      "NoHayInvestigadoresALosQue": "No hay investigadores a los que aplicar la pérdida.",
+      "Panico3": "¡PÁNICO!",
+      "LaCasa": "La casa",
+      "AlgoOsErizaLaPiel": "Algo os eriza la piel…",
+      "PerdidaColectivaNEm": "Pérdida colectiva · −{n} EM",
+      "LosEventosParanormalesEstanDesactivadosE": "Los eventos paranormales están desactivados en «Reglas opcionales y extras».",
+      "EventoParanormal": "Evento paranormal",
+      "SoloProductor1d12Total": "Solo productor · 1d12 = {total}",
+      "RecordatorioDelProductor": "Recordatorio del productor",
+      "ElEnteSeVuelveMasActivo": "El ente se vuelve más activo",
+      "RecMinMinDeGrabacion": "REC · {min} min de grabación",
+      "CuantoMasTiempoPasanEnSu": "Cuanto más tiempo pasan en su zona, más interactúan y menos EM tienen, más activo debe estar el ente.",
+      "N1Actividad": "+1 actividad",
+      "HaceFaltaQueElProductorGm": "Hace falta que el productor (GM) esté conectado para mover Puntos de Escalofrío.",
+      "NuevoEpisodio": "Nuevo episodio.",
+      "HayTotalPuntosDeEscalofrioEn": "Hay {total} Puntos de Escalofrío en juego: {grupo} para el productor y {grupo2} para el grupo.",
+      "ElGrupoNoTienePuntosDe": "El grupo no tiene Puntos de Escalofrío.",
+      "GastaUnPuntoDeEscalofrio": "gasta un Punto de Escalofrío:",
+      "PElPuntoVuelveALa": ".{p} El punto vuelve a la reserva del productor.",
+      "Uso": "Uso",
+      "DetalleOpcional": "Detalle (opcional)",
+      "QueIntroducesEnLaHistoria": "¿Qué introduces en la historia?",
+      "ParaRepetirUnaTiradaOMitigar": "Para repetir una tirada o mitigar daño mental también puedes usar los botones de las tarjetas del chat.",
+      "NoTeQuedanPuntosDeEscalofrio": "No te quedan Puntos de Escalofrío.",
+      "NoHayFantasmasEnElMundo2": "No hay fantasmas en el mundo. Crea uno o impórtalo del bestiario.",
+      "GastarPdeCambiarDeFase": "Gastar PdE: cambiar de fase",
+      "Fantasma": "Fantasma",
+      "NuevaFase": "Nueva fase",
+      "AlAzar1d6": "Al azar (1d6)",
+      "N12Aturdimiento34Alerta2": "1-2 Aturdimiento · 3-4 Alerta · 5-6 Caza. El punto pasa a la reserva del grupo.",
+      "PuntoDeEscalofrio": "Punto de Escalofrío",
+      "Cancelar": "Cancelar",
+      "TodoLoQueNoEsDel": "Todo lo que no es del manual base se activa o desactiva aquí.",
+      "ReglasYExtrasActualizados": "Reglas y extras actualizados.",
+      "ActivaHerramientasDelProductorEnReglas": "Activa «Herramientas del productor» en Reglas opcionales y extras.",
+      "EnMano2": "en mano",
+      "SusurroAName": "Susurro a {name}",
+      "EfectoSoloEnSuPantalla": "Efecto solo en su pantalla",
+      "LoQueSoloNotaEsteInvestigador": "Lo que solo nota este investigador",
+      "AlgoTeRozaLaNucaNadie": "Algo te roza la nuca. Nadie más parece haberlo notado.",
+      "PierdeEm": "Pierde EM",
+      "IdealParaSensitivosYParaFantasmas": "Ideal para sensitivos y para fantasmas que interactúan en solitario.",
+      "SoloTuLoNotas": "Solo tú lo notas…",
+      "SoloTuLoNotas2": "Solo tú lo notas",
+      "SinRequisitos": "Sin requisitos",
+      "NoObtenida": "No obtenida",
+      "AmbasReglas": "Ambas reglas",
+      "SoloReglasDelManual": "Solo reglas del manual",
+      "SoloModoPhasmophobia": "Solo modo Phasmophobia",
+      "NuevoGadget": "Nuevo gadget",
+      "NuevoArquetipo": "Nuevo arquetipo",
+      "NuevaCaracteristica": "Nueva característica",
+      "NuevaPrueba": "Nueva prueba",
+      "NuevoObjeto": "Nuevo objeto",
+      "Eliminar2": "¿Eliminar",
+      "CorduraEstable": "Cordura estable",
+      "NerviosAFlorDePiel": "Nervios a flor de piel",
+      "AlLimiteElEnteTeVe": "Al límite: el ente te ve",
+      "EnPanico": "EN PÁNICO",
+      "SinCanal2": "Sin canal",
+      "RecuperacionEntreCasos": "Recuperación entre casos",
+      "EntreCasosLosInvestigadoresRecuperanTodo": "Entre casos los investigadores recuperan todos sus PV y EM iniciales. ¿Restaurar al máximo?",
+      "SiEncajaConSuHistoriaPuedes": "Si encaja con su historia, puedes empezar el siguiente caso con menos.",
+      "ReglasDelManual": "reglas del manual",
+      "ObtenidaObtenida": "Obtenida ({obtenida})",
+      "EligeUnEnteEnElDesplegable": "Elige un ente en el desplegable.",
+      "SeSustituiranLasCaracteristicasYPruebas": "Se sustituirán las características y pruebas actuales por las de",
+      "Continuar": ". ¿Continuar?",
+      "HaceFaltaUnCanalActivoY": "Hace falta un canal activo y que la prueba tenga clave de diario.",
+      "NameMarcadaEnElDiarioDe": "«{name}» marcada en el diario de {name2}.",
+      "LimpiarElDiarioDePruebasPara": "¿Limpiar el diario de pruebas para un caso nuevo?",
+      "ColaboracionConOtroCanal": "Colaboración con otro canal",
+      "BorrarEpisodio": "Borrar episodio",
+      "BorrarElEpisodioDelHistorialNo": "¿Borrar el episodio del historial? (No resta suscriptores.)",
+      "CuerpoCue": "Cuerpo (CUE)",
+      "PercepcionPer": "Percepción (PER)",
+      "ConocimientoCon": "Conocimiento (CON)"
+    },
+    "Datos": {
+      "GENERADOR": {
+        "tipo": {
+          "label": "Tipo de episodio"
+        },
+        "gancho": {
+          "label": "El gancho",
+          "valores": {
+            "0": "La llamada de un conocido",
+            "1": "Contacto de las autoridades",
+            "2": "Un correo electrónico anónimo",
+            "3": "Una noticia en la sección de sucesos",
+            "4": "Una leyenda urbana",
+            "5": "Comentarios en redes sociales"
+          }
+        },
+        "localizacion": {
+          "label": "Localización",
+          "valores": {
+            "0": "Exploración urbana; lugares en ruinas",
+            "1": "Castillos; edificaciones antiguas",
+            "2": "Monasterios; centros religiosos",
+            "3": "Colegios; institutos",
+            "4": "Hoteles; apartamentos; casas habitadas",
+            "5": "Hospitales; morgues; cementerios"
+          }
+        },
+        "mecha": {
+          "label": "Encendiendo la mecha",
+          "valores": {
+            "0": "Alguien desapareció / murió hace tiempo",
+            "1": "Extrañas marcas en las paredes",
+            "2": "Sonidos / lamentos fuera de lugar",
+            "3": "Nadie quiere volver a entrar allí",
+            "4": "Apariciones",
+            "5": "Movimiento de objetos sin control"
+          }
+        }
+      },
+      "MODOS_VISIBILIDAD": {
+        "_": "Predeterminada (la del chat)",
+        "public": "Pública",
+        "gm": "Solo productor (y quien tira)",
+        "self": "Solo para mí"
+      },
+      "_": {
+        "Cuerpo": "Cuerpo",
+        "EsfuerzosFisicosCorrerEscalarCargarPeso": "Esfuerzos físicos: correr, escalar, cargar peso. +1 PV por punto.",
+        "Percepcion": "Percepción",
+        "SensibilidadAnteLosFenomenosParanormales": "Sensibilidad ante los fenómenos paranormales.",
+        "Conocimiento": "Conocimiento",
+        "HorasDeRadioDeMisterioLibros": "Horas de radio de misterio, libros y foros. +1 EM por punto.",
+        "Pesimo": "Pésimo",
+        "Promedio": "Promedio",
+        "Bueno": "Bueno",
+        "Experto": "Experto",
+        "Legendario": "Legendario",
+        "Pifia": "Pifia",
+        "HasFalladoYBienLasAcciones": "Has fallado, y bien. Las acciones contra ti en los próximos turnos tendrán ventaja o el productor decidirá otras consecuencias (perder EM, una lesión…).",
+        "Fallo": "Fallo",
+        "EstuvoCercaNoConsiguesLoQue": "¡Estuvo cerca! No consigues lo que pretendías, aunque según tus atributos quizá encuentres algo que no esperabas.",
+        "Exito": "Éxito",
+        "ConsiguesLoQueTePropones": "Consigues lo que te propones.",
+        "Critico": "Crítico",
+        "LoConsiguesDeFormaTanContundente": "Lo consigues de forma tan contundente que el productor puede otorgarte una ventaja adicional.",
+        "Aturdimiento": "Aturdimiento",
+        "ElEnteEstaEnLetargoNo": "El ente está en letargo. No hay manifestaciones hasta que algo las desencadene (una sensitiva, entrar en su zona de influencia, manipular un objeto ligado a él…).",
+        "Alerta": "Alerta",
+        "ElEnteEstaActivoYProduce": "El ente está activo y produce fenomenología leve, no letal, moviéndose por su zona de influencia. Exponerse aún puede costar EM o PV.",
+        "LaActividadSeSaleDeLa": "La actividad se sale de la escala. Su único objetivo es acabar, uno por uno, con los investigadores. Huid o esconderos.",
+        "PifiaDelEnte": "Pifia del ente",
+        "ElEnteNoConsigueSuObjetivo": "El ente no consigue su objetivo: el investigador escapa ileso física y mentalmente.",
+        "FalloDelEnte": "Fallo del ente",
+        "HaIdoPorPocoElInvestigador": "Ha ido por poco. El investigador pierde puntos de Estabilidad Mental (a elección del productor).",
+        "ExitoDelEnte": "Éxito del ente",
+        "ElFantasmaConsigueLoQueSe": "El fantasma consigue lo que se propone… lo que viene a ser un eufemismo para decir que acaba con la vida del investigador.",
+        "ColapsoTotal": "Colapso total",
+        "SufreUnAtaqueCardiacoConvulsivoQue": "Sufre un ataque (cardíaco, convulsivo…) que reduce sus PV a cero.",
+        "VisionDeTunel": "Visión de túnel",
+        "IntentaHuirSinImportarleNadaNi": "Intenta huir sin importarle nada ni nadie. Pierde 1d6 PV en la desastrosa huida.",
+        "RespuestaViolenta": "Respuesta violenta",
+        "AtacaAQuienTengaAlLado": "Ataca a quien tenga al lado o se hiere a sí mismo si no hay nadie cerca (1d6 PV).",
+        "Enajenacion": "Enajenación",
+        "CorreEnBuscaDelEnte": "Corre en busca del ente.",
+        "ColapsoMenor": "Colapso menor",
+        "QuedaInconscienteYPierde3Pv": "Queda inconsciente y pierde 3 PV.",
+        "DisposicionInquebrantable": "Disposición inquebrantable",
+        "MantieneLaCompostura1Em": "Mantiene la compostura (+1 EM).",
+        "Basico": "Básico",
+        "Extra": "Extra",
+        "Situacional": "Situacional",
+        "Operativo": "Operativo",
+        "Roto": "Roto",
+        "Generico": "Genérico",
+        "MedidorEmfLectura15": "Medidor EMF (lectura 1-5)",
+        "Termometro": "Termómetro",
+        "RespuestaBinariaSiNo": "Respuesta binaria (Sí/No)",
+        "ComunicacionRespuestaEscrita": "Comunicación (respuesta escrita)",
+        "RegistroVisual": "Registro visual",
+        "ConsumibleHerramientaDeProteccion": "Consumible / herramienta de protección",
+        "CircunstancialConcluyente": "Circunstancial / Concluyente",
+        "Psicoquinesis": "Psicoquinesis",
+        "EscrituraAutomatica": "Escritura automática",
+        "TranscomunicacionInstrumental": "Transcomunicación instrumental",
+        "MarcasYHuellas": "Marcas y huellas",
+        "AnomaliasElectricas": "Anomalías eléctricas",
+        "BolasDeLuzOrbes": "Bolas de luz / Orbes",
+        "RapsLamentosYMimofonias": "Raps, lamentos y mimofonías",
+        "Dermografias": "Dermografías",
+        "DescensoDeTemperatura": "Descenso de temperatura",
+        "Fantasmogenesis": "Fantasmogénesis",
+        "Posesion": "Posesión",
+        "CombustionEspontanea": "Combustión espontánea",
+        "LecturaEmf5": "Lectura EMF 5",
+        "SiluetaDOTS": "Silueta D.O.T.S.",
+        "CanalNovato": "Canal novato",
+        "Afiliado": "Afiliado",
+        "Partner": "Partner",
+        "DocumentalPeriodistico": "Documental periodístico",
+        "StreamingEnDirecto": "Streaming en directo",
+        "DocumentalTestimonial": "Documental testimonial",
+        "MetrajeEncontrado": "Metraje encontrado",
+        "DocumentalDeObservacion": "Documental de observación",
+        "DocumentalParticipativo": "Documental participativo",
+        "MitigarDanoMental": "Mitigar daño mental",
+        "RepetirUnaTirada": "Repetir una tirada",
+        "IntroducirAlgoEnLaNarracion": "Introducir algo en la narración",
+        "Sumar1AUnaTiradaEnfrentada": "Sumar +1 a una tirada enfrentada",
+        "ForzarUnaCazaProductorEntesAgresivos": "Forzar una caza (productor, entes agresivos)",
+        "Inconsciente": "Inconsciente",
+        "EnPanico": "En pánico",
+        "Muerto": "Muerto",
+        "Poseido": "Poseído",
+        "Escondido": "Escondido",
+        "Herido": "Herido",
+        "Aterrado": "Aterrado",
+        "ConVentaja": "Con ventaja",
+        "DarkExplorersTvDetv": "Dark Explorers TV (DETV)"
+      },
+      "EFECTOS": {
+        "parpadeo": {
+          "label": "Parpadeo de luces"
+        },
+        "interferencia": {
+          "label": "Interferencia / estática"
+        },
+        "escalofrio": {
+          "label": "Escalofrío (frío repentino)"
+        },
+        "golpe": {
+          "label": "Golpe seco (rap)"
+        },
+        "emf": {
+          "label": "Pitido EMF"
+        },
+        "caza": {
+          "label": "Comienza la caza"
+        }
+      },
+      "PHASMO": {
+        "0": {
+          "name": "Espíritu",
+          "car": {
+            "0": "Interactúa con el grupo"
+          },
+          "fortaleza": "Ninguna en particular: es el ente «de manual», constante y previsible.",
+          "debilidad": "El incienso lo calma durante el doble de tiempo que a otros entes: tras purificar la zona no podrá iniciar una caza durante un buen rato.",
+          "comportamiento": "Actividad moderada y regular. Ideal para un primer episodio."
+        },
+        "1": {
+          "name": "Espectro errante",
+          "car": {
+            "0": "De avance rápido"
+          },
+          "fortaleza": "Puede desvanecerse y reaparecer junto a un investigador concreto, sin recorrer el camino.",
+          "debilidad": "Nunca pisa la sal: no deja huellas en ella. La sal tampoco lo frena.",
+          "comportamiento": "Aparece de la nada al lado de alguien. La sal esparcida permanece intacta aunque haya pasado por allí."
+        },
+        "2": {
+          "name": "Fantasma",
+          "car": {
+            "0": "Interactúa con el grupo"
+          },
+          "fortaleza": "Mirarlo directamente durante una manifestación hace perder EM al instante (1 EM adicional).",
+          "debilidad": "Si se le fotografía, desaparece de inmediato (fuera de la caza).",
+          "comportamiento": "Durante la caza se vuelve casi invisible y parpadea muy poco. Le gusta acercarse a un investigador al azar."
+        },
+        "3": {
+          "name": "Poltergeist",
+          "car": {
+            "0": "Es muy ruidoso",
+            "1": "Interactúa con el grupo"
+          },
+          "fortaleza": "Puede lanzar varios objetos a la vez y con violencia; quien presencie el estallido pierde EM.",
+          "debilidad": "En una habitación vacía de objetos pierde casi todo su poder.",
+          "comportamiento": "Objetos que vuelan, cajones abiertos, cosas apiladas que caen. Muy fácil de grabar."
+        },
+        "4": {
+          "name": "Banshee",
+          "car": {
+            "0": "Interactúa en solitario"
+          },
+          "fortaleza": "Elige una víctima y solo la persigue a ella. Su umbral se mide con la EM de esa persona, no con la del grupo.",
+          "debilidad": "Su grito o su canto quedan registrados en un micrófono parabólico o en una grabadora.",
+          "comportamiento": "Siempre se manifiesta cerca de la misma persona. Canta o tararea más que ningún otro ente."
+        },
+        "5": {
+          "name": "Djinn",
+          "velocidad": "Rápida si hay corriente",
+          "car": {
+            "0": "De avance rápido",
+            "1": "Le gusta la luz"
+          },
+          "fortaleza": "Con la luz eléctrica encendida se lanza a toda velocidad sobre quien vea a lo lejos.",
+          "debilidad": "Si se corta la luz del edificio pierde su habilidad (y nunca corta la corriente él mismo).",
+          "comportamiento": "Puede drenar de golpe EM a quien esté cerca de él. Jamás hace saltar los plomos."
+        },
+        "6": {
+          "name": "Pesadilla",
+          "car": {
+            "0": "Es más agresivo en la oscuridad"
+          },
+          "fortaleza": "En la oscuridad caza antes (umbral 60 %).",
+          "debilidad": "Con la luz encendida su umbral baja al 40 %. Nunca enciende una luz; apaga las que se encienden.",
+          "comportamiento": "Apaga las luces nada más encenderlas y revienta bombillas."
+        },
+        "7": {
+          "name": "Aparecido",
+          "velocidad": "Muy lenta / muy rápida",
+          "car": {
+            "0": "De avance lento",
+            "1": "De avance rápido"
+          },
+          "fortaleza": "Cuando detecta a alguien durante la caza corre muchísimo: huir es casi imposible (desventaja al huir si te ve).",
+          "debilidad": "Mientras no detecta a nadie se arrastra con una lentitud exasperante. Esconderse funciona.",
+          "comportamiento": "Pasos lentos que de pronto se aceleran al ver a alguien."
+        },
+        "8": {
+          "name": "Sombra",
+          "car": {
+            "0": "Interactúa en solitario"
+          },
+          "fortaleza": "Su timidez la hace muy difícil de encontrar: poca actividad.",
+          "debilidad": "No caza ni interactúa si hay alguien en su habitación. Solo caza con la EM muy baja (35 %).",
+          "comportamiento": "Se manifiesta como una silueta oscura o una nube de humo más a menudo que como figura."
+        },
+        "9": {
+          "name": "Demonio",
+          "car": {
+            "0": "Es más agresivo en la oscuridad"
+          },
+          "fortaleza": "El más agresivo: empieza a cazar con la EM alta (70 %) y, muy de vez en cuando, a cualquier nivel.",
+          "debilidad": "El crucifijo es mucho más eficaz contra él (alcance mayor).",
+          "comportamiento": "Cazas frecuentes y seguidas. El productor puede gastar un PdE para iniciar una caza sin importar la EM."
+        },
+        "10": {
+          "car": {
+            "0": "Interactúa con el grupo"
+          },
+          "fortaleza": "Puede cerrar una puerta lentamente y en silencio: quien esté cerca pierde 2 EM.",
+          "debilidad": "El incienso lo encierra en su habitación favorita un tiempo.",
+          "comportamiento": "Puertas que se cierran del todo, despacio, sin ruido. Drena EM más rápido de lo normal."
+        },
+        "11": {
+          "name": "Oni",
+          "car": {
+            "0": "Interactúa con el grupo",
+            "1": "Es muy ruidoso"
+          },
+          "fortaleza": "Muy activo cuando hay gente cerca: lanza objetos con fuerza.",
+          "debilidad": "Durante la caza es más visible, así que es más fácil verlo venir. No genera vaho ni niebla.",
+          "comportamiento": "Se aparece de cuerpo entero con frecuencia."
+        },
+        "12": {
+          "car": {
+            "0": "Detecta a los sensitivos",
+            "1": "No puede oír"
+          },
+          "fortaleza": "Hablar cerca de él lo enfurece: con conversación cerca caza con la EM al 80 %.",
+          "debilidad": "Durante la caza solo oye voces y aparatos a muy corta distancia (2-3 metros).",
+          "comportamiento": "Reacciona a cada palabra. En la caza, el silencio y apagar los aparatos salvan vidas."
+        },
+        "13": {
+          "name": "Hantu",
+          "velocidad": "Según la temperatura",
+          "car": {
+            "0": "De avance rápido"
+          },
+          "fortaleza": "Cuanto más frío hace, más rápido se mueve.",
+          "debilidad": "En zonas cálidas se vuelve lento. Nunca enciende la calefacción ni la luz general.",
+          "comportamiento": "Su aliento se vuelve visible en el aire durante la caza si la luz está cortada. Siempre deja temperaturas bajo cero."
+        },
+        "14": {
+          "name": "Goryō",
+          "car": {
+            "0": "Interactúa en solitario"
+          },
+          "fortaleza": "Su silueta en el proyector D.O.T.S. solo aparece en cámara y con la habitación vacía.",
+          "debilidad": "No se aleja de su habitación favorita y apenas deambula.",
+          "comportamiento": "Hay que dejar la cámara grabando y salir de la habitación para cazarlo con el D.O.T.S."
+        },
+        "15": {
+          "name": "Myling",
+          "car": {
+            "0": "Es muy ruidoso"
+          },
+          "fortaleza": "Durante la caza sus pasos apenas se oyen hasta que está encima.",
+          "debilidad": "Produce sonidos paranormales (lamentos, risas) en grabadoras y micrófonos con mucha frecuencia.",
+          "comportamiento": "Un niño que llora o ríe en el micro parabólico. En la caza: silencio absoluto… y de repente."
+        },
+        "16": {
+          "name": "Onryō",
+          "car": {
+            "0": "Le gusta la luz"
+          },
+          "fortaleza": "Apagar llamas lo irrita: si apaga varias velas puede cazar sin importar la EM.",
+          "debilidad": "Teme el fuego: una vela encendida cerca le impide iniciar una caza (actúa como un crucifijo).",
+          "comportamiento": "Velas y mecheros que se apagan solos. Su umbral cae al 40 % si hay una llama cerca."
+        },
+        "17": {
+          "name": "Los Gemelos",
+          "en": "The Twins",
+          "velocidad": "Uno lento, otro rápido",
+          "car": {
+            "0": "Interactúa con el grupo",
+            "1": "De avance rápido"
+          },
+          "fortaleza": "Pueden actuar en dos lugares a la vez.",
+          "debilidad": "Las interacciones dobles y casi simultáneas los delatan.",
+          "comportamiento": "Dos fenómenos a la vez en sitios distintos. En la caza, uno se mueve más rápido que el otro."
+        },
+        "18": {
+          "name": "Raijū",
+          "velocidad": "Rápida cerca de aparatos",
+          "car": {
+            "0": "Odia la tecnología",
+            "1": "De avance rápido"
+          },
+          "fortaleza": "Se alimenta de los aparatos encendidos: cerca de ellos corre más y caza antes (65 %).",
+          "debilidad": "Su interferencia afecta a más distancia, así que es fácil de rastrear con el EMF.",
+          "comportamiento": "Los gadgets fallan a varios metros de él. Apagar el equipo es vital en la caza."
+        },
+        "19": {
+          "name": "Obake",
+          "car": {
+            "0": "Interactúa con el grupo"
+          },
+          "fortaleza": "Deja menos huellas y desaparecen antes.",
+          "debilidad": "A veces cambia de forma y puede dejar huellas de manos con seis dedos.",
+          "comportamiento": "En la caza su silueta se transforma un instante. Una mano de seis dedos bajo la luz UV es definitiva."
+        },
+        "20": {
+          "name": "El Mímico",
+          "en": "The Mimic",
+          "velocidad": "La del ente que imita",
+          "car": {
+            "0": "Interactúa con el grupo"
+          },
+          "fortaleza": "Imita el comportamiento, la velocidad y las rarezas de otros entes.",
+          "debilidad": "Siempre muestra orbes como cuarta prueba falsa.",
+          "comportamiento": "Cambia de «personalidad» durante el caso. Orbes + otras tres pruebas = Mímico."
+        },
+        "21": {
+          "name": "Moroi",
+          "velocidad": "Más rápido con poca EM",
+          "car": {
+            "0": "No puede ver"
+          },
+          "fortaleza": "Maldice a quien oye su voz por el spiritbox: esa persona pierde EM el doble de rápido.",
+          "debilidad": "El incienso lo ciega más tiempo; las pastillas de cordura levantan la maldición.",
+          "comportamiento": "Cuanto menor es la EM del grupo, más rápido se mueve durante la caza."
+        },
+        "22": {
+          "name": "Deogen",
+          "velocidad": "Rapidísimo lejos / lentísimo cerca",
+          "car": {
+            "0": "De avance rápido",
+            "1": "De avance lento"
+          },
+          "fortaleza": "Siempre sabe dónde está cada investigador: esconderse no sirve.",
+          "debilidad": "Al acercarse a su víctima se vuelve lentísimo: se le puede esquivar dando vueltas.",
+          "comportamiento": "Por el spiritbox responde con una respiración de toro. Corre como un tren y frena en seco al llegar."
+        },
+        "23": {
+          "name": "Thaye",
+          "velocidad": "Rápido de joven, lento de viejo",
+          "car": {
+            "0": "De avance rápido"
+          },
+          "fortaleza": "Recién despierto es rápido, activo y caza muy pronto (75 %).",
+          "debilidad": "Envejece mientras hay gente cerca: cada vez es más lento, menos activo y caza más tarde (hasta 15 %).",
+          "comportamiento": "El productor baja su actividad y su umbral a medida que pasa tiempo con el grupo."
+        },
+        "24": {
+          "name": "Aswang",
+          "velocidad": "Lenta, pero acelera muchísimo si te ve",
+          "car": {
+            "0": "De avance rápido"
+          },
+          "fortaleza": "Si te mantiene a la vista acelera más que ningún otro ente.",
+          "debilidad": "Su velocidad base es baja y esconderse en un armario o taquilla termina su caza.",
+          "comportamiento": "Hay que romper la línea de visión y meterse en un escondite cerrado."
+        },
+        "25": {
+          "name": "Kormos",
+          "velocidad": "Rápido hacia los ruidos",
+          "car": {
+            "0": "No puede ver"
+          },
+          "fortaleza": "Oye pasos a gran distancia, sobre todo si alguien corre (umbral 70 % si se corre en su sala).",
+          "debilidad": "Casi ciego: solo ve a quien se mueve a unos pocos metros.",
+          "comportamiento": "Quedarse quieto y en silencio es la mejor defensa. Correr es una invitación."
+        },
+        "26": {
+          "name": "Gallu",
+          "velocidad": "Normal / enfurecido / debilitado",
+          "car": {
+            "0": "Odia la tecnología"
+          },
+          "fortaleza": "El crucifijo, el incienso o la sal lo enfurecen: caza antes (60 %) y más rápido.",
+          "debilidad": "Si termina una caza estando enfurecido queda debilitado: más lento y caza más tarde (40 %).",
+          "comportamiento": "Usar herramientas de protección tiene consecuencias. Tres estados: normal, enfurecido, debilitado."
+        },
+        "27": {
+          "name": "Dayan",
+          "velocidad": "Según te muevas",
+          "car": {
+            "0": "Interactúa en solitario"
+          },
+          "fortaleza": "Cerca de alguien que se mueve se vuelve más rápido y caza antes (65 %).",
+          "debilidad": "Cerca de alguien quieto es lenta y caza más tarde (45 %).",
+          "comportamiento": "Quedarse inmóvil cerca de ella es contraintuitivo… y eficaz."
+        },
+        "28": {
+          "name": "Obambo",
+          "velocidad": "Lenta en calma, rápida agresiva",
+          "car": {
+            "0": "Interactúa con el grupo"
+          },
+          "fortaleza": "En estado agresivo es rápido y caza con la EM alta (65 %).",
+          "debilidad": "En calma solo caza con la EM bajísima (10 %) y es lento.",
+          "comportamiento": "Alterna entre calma y agresividad. El productor tira 1d6 cada hora de juego: 4-6 agresivo."
+        },
+        "29": {
+          "name": "Deildegast",
+          "velocidad": "Arranca muy rápido",
+          "car": {
+            "0": "De avance rápido",
+            "1": "Es muy ruidoso"
+          },
+          "fortaleza": "Empieza sus cazas a toda velocidad.",
+          "debilidad": "Cada objeto distinto que ha movido lo frena un poco: mover cosas por la casa lo agota.",
+          "comportamiento": "No acelera al verte, pero sale disparado desde el principio. Los objetos desordenados son tu aliado."
+        }
+      },
+      "PRUEBAS_EXTRA": {
+        "0": {
+          "name": "Lectura EMF de nivel 5",
+          "gadgets": "Medidor EMF, medidor MEL",
+          "ejemplos": "El medidor se dispara al máximo",
+          "desc": {
+            "0": "El medidor marca el máximo de su escala junto a una interacción del ente.",
+            "2": "Prueba adicional para partidas al estilo Phasmophobia."
+          }
+        },
+        "1": {
+          "name": "Silueta en el proyector D.O.T.S.",
+          "gadgets": "Proyector D.O.T.S., cámara de vídeo",
+          "ejemplos": "Una figura que atraviesa la malla de puntos verdes",
+          "desc": {
+            "0": "Una figura translúcida cruza la malla de puntos verdes del proyector, a veces solo visible a través de una cámara.",
+            "1": "Prueba adicional para partidas al estilo Phasmophobia."
+          }
+        }
+      },
+      "GADGETS_EXTRA": {
+        "0": {
+          "name": "Proyector D.O.T.S.",
+          "detecta": "Silueta D.O.T.S.",
+          "desc": "Proyecta una malla de puntos de luz verde. Si algo la atraviesa, se recorta su silueta."
+        },
+        "1": {
+          "name": "Cámara de fotos",
+          "detecta": "Cualquier prueba visual (foto de evidencia)",
+          "desc": "Cámara instantánea con flash. Cada foto de una prueba es material para el episodio. Fotografiar a ciertos entes los hace desvanecerse."
+        },
+        "2": {
+          "name": "Micrófono parabólico",
+          "detecta": "Raps, lamentos, mimofonías a distancia",
+          "desc": "Capta sonidos lejanos a través de las paredes. Útil para localizar la zona de influencia."
+        },
+        "3": {
+          "name": "Crucifijo",
+          "efecto": "Colocado en la zona del ente, impide que inicie una caza cerca de él. Se consume con cada caza evitada.",
+          "desc": "Un crucifijo bendecido. El productor gasta un uso cada vez que el ente intentaría iniciar una caza a su alcance."
+        },
+        "4": {
+          "name": "Sal",
+          "efecto": "Una línea de sal en el suelo: si el ente la pisa, deja huellas (marcas y huellas).",
+          "desc": "Un salero de cocina de toda la vida. Las huellas en la sal se ven mejor con luz UV."
+        },
+        "5": {
+          "name": "Incienso / atado de salvia",
+          "efecto": "Quemado cerca del ente: interrumpe su caza unos instantes o, fuera de ella, le impide cazar durante un tiempo.",
+          "desc": "Purificar la zona con humo. Algunos entes reaccionan de forma especial."
+        },
+        "6": {
+          "name": "Pastillas de cordura",
+          "efecto": "Recupera 1d3 EM. (Regla opcional: el manual solo permite recuperar EM entre casos.)",
+          "desc": "Un bote de pastillas tranquilizantes sin receta. Uso opcional, a criterio del productor."
+        },
+        "7": {
+          "name": "Vela",
+          "desc": "Luz tenue y temblorosa. Algunos entes temen el fuego; otros lo apagan en cuanto pueden."
+        },
+        "8": {
+          "name": "Mechero",
+          "desc": "Para encender velas e incienso. En una emergencia, una llama pequeña es mejor que nada."
+        },
+        "9": {
+          "name": "Cámara de cabeza",
+          "detecta": "Registro en primera persona",
+          "desc": "Cámara de casco con visión nocturna. Permite grabar con las manos libres (no ocupa una de las dos manos)."
+        },
+        "10": {
+          "name": "Trípode",
+          "detecta": "Plano fijo para cualquier cámara",
+          "desc": "Para dejar una cámara grabando una zona sin nadie delante."
+        }
+      },
+      "EVENTOS": {
+        "0": "Alguien oye su nombre susurrado al oído. Pierde 1 EM.",
+        "1": "Una silueta aparece un instante al final del pasillo y se desvanece.",
+        "2": "Una puerta se cierra de golpe detrás del grupo.",
+        "3": "Las luces parpadean y una bombilla estalla.",
+        "4": "Un objeto sale despedido de una estantería.",
+        "5": "Pasos lentos en el piso de arriba… donde no hay nadie.",
+        "6": "Una respiración fría en la nuca del investigador más aislado.",
+        "7": "Un juguete o aparato se enciende solo y suena.",
+        "8": "Vaho al respirar: la temperatura cae de golpe en la habitación.",
+        "9": "El grifo se abre y el lavabo se llena de agua turbia.",
+        "10": "En la imagen de una cámara aparece una sombra que nadie ve en persona.",
+        "11": "Por el walkie-talkie se oye una voz que no es de ningún miembro del grupo."
+      },
+      "CARACTERISTICAS_BASE": {
+        "espiritu": {
+          "0": "Interactúa con el grupo",
+          "1": "Es más agresivo en la oscuridad",
+          "2": "Es muy ruidoso"
+        },
+        "espectro": {
+          "0": "De avance rápido",
+          "1": "Interactúa en solitario",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "fantasma": {
+          "0": "Interactúa con el grupo",
+          "1": "Detecta a los sensitivos",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "poltergeist": {
+          "0": "Es muy ruidoso",
+          "1": "Interactúa con el grupo",
+          "2": "Odia la tecnología"
+        },
+        "banshee": {
+          "0": "Interactúa en solitario",
+          "1": "Detecta a los sensitivos",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "jinn": {
+          "0": "De avance rápido",
+          "1": "Le gusta la luz",
+          "2": "Interactúa en solitario"
+        },
+        "pesadilla": {
+          "0": "Es más agresivo en la oscuridad",
+          "1": "Odia la tecnología",
+          "2": "Interactúa en solitario"
+        },
+        "aparecido": {
+          "0": "De avance lento",
+          "1": "De avance rápido",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "sombra": {
+          "0": "Interactúa en solitario",
+          "1": "De avance lento",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "demonio": {
+          "0": "Es más agresivo en la oscuridad",
+          "1": "De avance rápido",
+          "2": "Interactúa con el grupo"
+        },
+        "yurei": {
+          "0": "Interactúa con el grupo",
+          "1": "De avance lento",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "oni": {
+          "0": "Interactúa con el grupo",
+          "1": "Es muy ruidoso",
+          "2": "De avance rápido"
+        },
+        "yokai": {
+          "0": "Detecta a los sensitivos",
+          "1": "No puede oír",
+          "2": "Interactúa con el grupo"
+        },
+        "hantu": {
+          "0": "De avance rápido",
+          "1": "Es más agresivo en la oscuridad",
+          "2": "No puede «hablar»"
+        },
+        "goryo": {
+          "0": "Interactúa en solitario",
+          "1": "De avance lento",
+          "2": "No puede «hablar»"
+        },
+        "myling": {
+          "0": "Es muy ruidoso",
+          "1": "Interactúa con el grupo",
+          "2": "De avance rápido"
+        },
+        "onryo": {
+          "0": "Le gusta la luz",
+          "1": "Interactúa con el grupo",
+          "2": "De avance rápido"
+        },
+        "gemelos": {
+          "0": "Interactúa con el grupo",
+          "1": "De avance rápido",
+          "2": "De avance lento"
+        },
+        "raiju": {
+          "0": "Odia la tecnología",
+          "1": "De avance rápido",
+          "2": "Interactúa con el grupo"
+        },
+        "obake": {
+          "0": "Interactúa con el grupo",
+          "1": "No puede «hablar»",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "mimico": {
+          "0": "Interactúa con el grupo",
+          "1": "De avance rápido",
+          "2": "Detecta a los sensitivos"
+        },
+        "moroi": {
+          "0": "No puede ver",
+          "1": "Detecta a los sensitivos",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "deogen": {
+          "0": "De avance rápido",
+          "1": "De avance lento",
+          "2": "Detecta a los sensitivos"
+        },
+        "thaye": {
+          "0": "De avance rápido",
+          "1": "Interactúa con el grupo",
+          "2": "Es muy ruidoso"
+        },
+        "aswang": {
+          "0": "De avance rápido",
+          "1": "De avance lento",
+          "2": "Es más agresivo en la oscuridad"
+        },
+        "kormos": {
+          "0": "No puede ver",
+          "1": "Es más agresivo en la oscuridad",
+          "2": "De avance rápido"
+        },
+        "gallu": {
+          "0": "Odia la tecnología",
+          "1": "Es muy ruidoso",
+          "2": "De avance rápido"
+        },
+        "dayan": {
+          "0": "Interactúa en solitario",
+          "1": "De avance rápido",
+          "2": "Detecta a los sensitivos"
+        },
+        "obambo": {
+          "0": "Interactúa con el grupo",
+          "1": "De avance lento",
+          "2": "De avance rápido"
+        },
+        "deildegast": {
+          "0": "De avance rápido",
+          "1": "Es muy ruidoso",
+          "2": "Interactúa con el grupo"
+        }
+      },
+      "NICK_A": {
+        "20": "Maño",
+        "75": "Muñeca"
+      },
+      "NICK_B": {
+        "26": "Sin_Sueño"
+      },
+      "CIUDADES": {
+        "0": "Cuenca",
+        "1": "Lugo",
+        "2": "Zaragoza",
+        "3": "Bilbao",
+        "4": "Sevilla",
+        "5": "Cádiz",
+        "6": "Albacete",
+        "7": "Soria",
+        "8": "Teruel",
+        "9": "Valladolid",
+        "10": "Murcia",
+        "11": "Oviedo",
+        "12": "Gijón",
+        "13": "Tenerife",
+        "14": "Las Palmas",
+        "15": "Palma",
+        "16": "Girona",
+        "17": "Lleida",
+        "18": "Badajoz",
+        "19": "Cáceres",
+        "20": "Jaén",
+        "21": "Almería",
+        "22": "Burgos",
+        "23": "León",
+        "24": "Pamplona",
+        "25": "Logroño",
+        "26": "Santander",
+        "27": "Vigo",
+        "28": "A Coruña",
+        "29": "Toledo",
+        "30": "Ciudad Real",
+        "31": "Huesca",
+        "32": "Ávila",
+        "33": "Segovia",
+        "34": "Zamora",
+        "35": "Buenos Aires",
+        "36": "Ciudad de México",
+        "37": "Bogotá",
+        "38": "Santiago de Chile",
+        "39": "Montevideo",
+        "40": "Lima",
+        "41": "Caracas",
+        "42": "Quito",
+        "43": "Miami",
+        "44": "París",
+        "45": "Berlín"
+      },
+      "GRITOS": {
+        "3": "QUÉ",
+        "5": "MADRE MÍA"
+      },
+      "PLANTILLAS": {
+        "saludo": {
+          "0": "Hola desde {ciudad} 👋",
+          "1": "Buenas noches a todos {emoji}",
+          "2": "Llego tarde, ¿qué me he perdido?",
+          "3": "Primera vez en el canal, qué ambientazo",
+          "4": "Saludos desde {ciudad}, aquí son las {hora}",
+          "5": "Holaaa {canal} {emoji}",
+          "6": "Vengo del clip de TikTok",
+          "7": "Me lo ha pasado mi prima, hola",
+          "8": "Presente desde {ciudad}",
+          "9": "Buenas, ¿ya habéis entrado?",
+          "10": "Hola {inv}!!",
+          "11": "Hola chat",
+          "12": "Ya estoy en la cama con las luces encendidas",
+          "13": "Recién llegado del curro, a ver qué tal",
+          "14": "Llevo toda la semana esperando este directo",
+          "15": "Holi desde {ciudad} 🕯️"
+        },
+        "pregunta": {
+          "0": "¿Qué sitio es este?",
+          "1": "¿Cuánto lleva abandonado?",
+          "2": "¿Habéis pedido permiso para entrar?",
+          "3": "¿Por qué no encendéis la luz del techo?",
+          "4": "¿Qué marca el EMF?",
+          "5": "¿Alguien sabe qué pasó aquí?",
+          "6": "{inv}, ¿estás bien? Te veo pálido",
+          "7": "¿Cuánta batería os queda?",
+          "8": "¿Eso es sal en el suelo?",
+          "9": "¿Vais a usar la ouija?",
+          "10": "¿Y si preguntáis su nombre?",
+          "11": "¿Por qué siempre os separáis?",
+          "12": "¿Ese ruido era de la calle?",
+          "13": "¿Hay alguien más en la casa?",
+          "14": "¿Grabáis también con la térmica?",
+          "15": "¿Cuántos sois hoy?",
+          "16": "{inv}, ¿qué llevas en la mano?",
+          "17": "¿A qué hora termina el directo?",
+          "18": "¿Es el mismo sitio del vídeo de la semana pasada?"
+        },
+        "consejo": {
+          "0": "No os separéis por favor",
+          "1": "Preguntadle si quiere jugar",
+          "2": "Apagad la linterna a ver qué pasa",
+          "3": "Poned la grabadora en el pasillo",
+          "4": "Id al sótano, ahí es donde siempre pasa todo",
+          "5": "{inv} no vayas sola",
+          "6": "{inv} no vayas solo",
+          "7": "Dejad la cámara fija en la habitación",
+          "8": "Usad la UV en la puerta",
+          "9": "Mirad detrás de vosotros",
+          "10": "Que alguien vigile la escalera",
+          "11": "Decid su nombre tres veces (no lo hagáis)",
+          "12": "Probad con el spiritbox",
+          "13": "Callad todos un momento",
+          "14": "Volved a la habitación del principio",
+          "15": "Encended una vela",
+          "16": "Si se cierra la puerta salid corriendo",
+          "17": "Llevad sal, por si acaso",
+          "18": "No le deis la espalda al espejo",
+          "19": "Tocad la pared fría"
+        },
+        "esceptico": {
+          "0": "Esto es más falso que un billete de 7 €",
+          "1": "Seguro que es el viento",
+          "2": "Eso son ratas, fijo",
+          "3": "Todo guionizado",
+          "4": "El cámara lo ha movido con el pie",
+          "5": "Pareidolia de manual",
+          "6": "Las casas viejas crujen, no hay más",
+          "7": "Venga ya {risa}",
+          "8": "Mucha linterna y poco fantasma",
+          "9": "Yo ahí dormía tan tranquilo",
+          "10": "Eso es humedad, mi abuelo era fontanero",
+          "11": "Esto lo he visto en 20 canales ya",
+          "12": "Spoiler: no hay nada",
+          "13": "Se nota que {inv} está actuando"
+        },
+        "miedo": {
+          "0": "Yo no entraría ahí ni de broma",
+          "1": "Me estoy cagando de miedo",
+          "2": "Lo estoy viendo con la manta hasta los ojos",
+          "3": "Qué mal rollo {emoji}",
+          "4": "Esto lo veo con todas las luces encendidas",
+          "5": "Mañana no duermo",
+          "6": "Tengo la piel de gallina",
+          "7": "Mi perro se ha puesto a ladrar",
+          "8": "Mi gato está mirando a la esquina 😨",
+          "9": "No puedo con esa habitación",
+          "10": "Esa puerta me da muy mala espina",
+          "11": "Siento que me observan a mí también",
+          "12": "Tengo el corazón a mil",
+          "13": "Me he tapado los ojos y aun así me da miedo",
+          "14": "Por qué hago esto a estas horas"
+        },
+        "humor": {
+          "0": "{inv} corre más que el fantasma {risa}",
+          "1": "El fantasma pidiendo que bajéis el volumen",
+          "2": "Ese fantasma tiene más vida social que yo",
+          "3": "Pedidle que pague la luz",
+          "4": "Le falta un café al ente",
+          "5": "Si el fantasma sabe hacer la declaración de la renta, que me ayude",
+          "6": "El EMF pitando como mi madre cuando llego tarde",
+          "7": "Fantasma: existe. {inv}: ¿hola? {risa}",
+          "8": "Más miedo da mi factura de la luz",
+          "9": "¿El fantasma acepta Bizum?",
+          "10": "Saludos al fantasma de parte de mi suegra",
+          "11": "Lo único paranormal aquí es el pelo de {inv} {risa}"
+        },
+        "meta": {
+          "0": "Activad la campanita!!",
+          "1": "¡¡Dadle like para que salga el fantasma!!",
+          "2": "Compartid el directo",
+          "3": "Clip it, clip it",
+          "4": "Esto va al Top 10 del canal",
+          "5": "Ojalá lleguéis a afiliados pronto",
+          "6": "Este canal merece más subs",
+          "7": "El mejor directo del mes",
+          "8": "Me suscribo ya mismo",
+          "9": "Recomendado por el algoritmo y no me arrepiento",
+          "10": "Que alguien recorte eso",
+          "11": "Subidlo entero a YouVideo luego",
+          "12": "La calidad de imagen ha mejorado un montón",
+          "13": "Se escucha un poco bajo",
+          "14": "Se os oye entrecortado",
+          "15": "Bitrate llorando"
+        },
+        "tecnico": {
+          "0": "La cámara se ve borrosa",
+          "1": "Poned la visión nocturna",
+          "2": "Se ha congelado la imagen",
+          "3": "Bajad la ganancia del micro",
+          "4": "La térmica no se ve en directo",
+          "5": "Se os va el audio a ratos",
+          "6": "¿Qué cámara usáis?",
+          "7": "El walkie hace interferencias en el stream",
+          "8": "Cambiad de plano, no se ve nada",
+          "9": "Enfoca a la izquierda",
+          "10": "Ahora sí se ve bien",
+          "11": "La imagen tiembla mucho"
+        },
+        "lore": {
+          "0": "Mi abuela decía que ahí pasaron cosas",
+          "1": "Dicen que en esa casa murió alguien en los años 70",
+          "2": "Mi tío trabajó ahí y nunca volvió a hablar de ello",
+          "3": "Leí en un foro que se oyen campanas por la noche",
+          "4": "Hay una leyenda de una niña que sale a las tres",
+          "5": "En mi pueblo hay una casa igual",
+          "6": "La Santa Compaña también pasaba por un sitio así",
+          "7": "Eso me recuerda al caso de la casa de las caras",
+          "8": "En los 80 cerraron ese sitio por algo",
+          "9": "Un amigo entró ahí de joven y salió llorando",
+          "10": "Mi bisabuela veía cosas, de verdad",
+          "11": "Las ouijas abren puertas, cuidado"
+        }
+      },
+      "REACCIONES": {
+        "parpadeo": {
+          "0": "¡¡LAS LUCES!!",
+          "1": "¿¿Habéis visto el parpadeo??",
+          "2": "Eso no es el cableado, chavales",
+          "3": "Uuuuh {emoji}",
+          "4": "Corred 😱",
+          "5": "Me he caído de la silla",
+          "7": "Se han apagado solas",
+          "8": "Ha sido justo cuando ha preguntado {inv}",
+          "9": "Eso ha sido una respuesta",
+          "10": "Las luces 👀👀",
+          "11": "Ni de broma ha sido casualidad"
+        },
+        "interferencia": {
+          "0": "¿Se ha ido la imagen?",
+          "1": "¿Qué ha sido esa estática?",
+          "2": "¡¡Ha dicho algo en la radio!!",
+          "3": "Rebobinad eso",
+          "4": "Lo he oído, ha dicho «fuera»",
+          "5": "Ha dicho un nombre",
+          "6": "Eso era una voz de niño",
+          "7": "{grito} la radio",
+          "8": "Subid el volumen",
+          "9": "Psicofonía en directo, brutal",
+          "10": "Me he quitado los cascos"
+        },
+        "escalofrio": {
+          "0": "¡¡Se ve el vaho!!",
+          "1": "Qué frío debe de hacer ahí",
+          "2": "Mirad la cara de {inv}",
+          "3": "Eso es el ente, seguro",
+          "4": "Brrr 🥶",
+          "5": "Bajo cero en una habitación cerrada…",
+          "6": "Está justo al lado",
+          "7": "{inv} está temblando",
+          "8": "El termómetro no miente"
+        },
+        "golpe": {
+          "0": "¿Qué ha sido ese golpe?",
+          "1": "¡¡ARRIBA!!",
+          "2": "Hay alguien más en la casa",
+          "3": "Os juro que he saltado",
+          "4": "Clip it, clip it",
+          "6": "Ha sonado en la pared",
+          "7": "Ha contestado con un golpe",
+          "8": "Otro golpe y me voy",
+          "9": "Eso ha sido un SÍ",
+          "10": "Me ha sonado en los cascos y casi me muero"
+        },
+        "emf": {
+          "0": "¡¡CINCO!! ¡¡EL EMF A CINCO!!",
+          "1": "Está justo ahí",
+          "2": "Le está pitando todo",
+          "3": "Eso es prueba sí o sí",
+          "4": "El EMF se ha vuelto loco",
+          "5": "Ahí, ahí, AHÍ",
+          "6": "Nivel máximo 👀",
+          "7": "No os mováis de esa habitación",
+          "8": "Preguntadle algo ahora"
+        },
+        "caza": {
+          "0": "SALID DE AHÍ",
+          "4": "No respiréis",
+          "5": "¡¡Apagad la linterna!!",
+          "6": "Se acabó el canal",
+          "7": "Llamad a alguien",
+          "8": "NO MIRÉIS ATRÁS",
+          "9": "{inv} ESCÓNDETE",
+          "11": "No hagáis ruido",
+          "12": "Está cazando, está cazando",
+          "13": "Me tiemblan las manos",
+          "14": "Que alguien llame a la policía",
+          "16": "Por favor que salgan vivos",
+          "17": "No grabéis, CORRED"
+        },
+        "pifia": {
+          "0": "{risa} qué torpe",
+          "1": "Se ha caído {risa}",
+          "3": "Eso va al vídeo de fails",
+          "5": "Pobre {inv}",
+          "6": "Lo de {inv} es arte {risa}",
+          "7": "Ese golpe ha dolido hasta aquí"
+        },
+        "critico": {
+          "0": "¡¡Qué crack!!",
+          "2": "Eso es contenido",
+          "3": "Toma ya",
+          "6": "Qué nivelazo",
+          "7": "Lo ha clavado",
+          "8": "Esto es lo que vine a ver"
+        },
+        "exito": {
+          "0": "Bien visto",
+          "1": "¡Eso es!",
+          "2": "Muy bien {inv}",
+          "4": "Buena esa",
+          "5": "Así se hace",
+          "6": "Bien jugado"
+        },
+        "fallo": {
+          "0": "Uff casi",
+          "1": "Otra vez",
+          "2": "Nada…",
+          "3": "Vaya",
+          "4": "La próxima sale",
+          "5": "Paciencia",
+          "6": "Mala suerte {inv}"
+        },
+        "lectura": {
+          "0": "¿Qué ha marcado?",
+          "1": "Lo he visto en la pantalla",
+          "2": "Hacedle zoom",
+          "3": "Eso no es normal",
+          "4": "Repetid la medición",
+          "5": "Es una prueba, ¿no?"
+        }
+      },
+      "ESPECIALES": {
+        "sub": {
+          "0": "{nick} se ha suscrito",
+          "1": "{nick} se ha suscrito durante {num} meses",
+          "2": "{nick} regala una suscripción a {nick2}",
+          "3": "{nick} se ha hecho miembro del canal"
+        },
+        "donacion": {
+          "0": "{nick} ha donado {euros}: «Entrad al sótano»",
+          "1": "{nick} ha donado {euros}: «Saludos a {inv}»",
+          "2": "{nick} ha donado {euros}: «Preguntadle su nombre»",
+          "3": "{nick} ha donado {euros}: «Para pilas nuevas»",
+          "4": "{nick} ha donado {euros}: «Apagad todas las luces»",
+          "6": "{nick} ha donado {euros}: «Para el café de después»",
+          "7": "{nick} ha donado {euros}: «Sois los mejores»"
+        },
+        "incursion": {
+          "0": "¡{nick} llega de incursión con {num} espectadores!"
+        }
+      },
+      "REGLAS": {
+        "0": {
+          "grupo": "Reglas del manual",
+          "hint": "Opciones contempladas por el propio manual de DETV.",
+          "opciones": {
+            "0": {
+              "label": "Reparto inicial de los Puntos de Escalofrío",
+              "choices": {
+                "productor": "Todos para el productor (regla básica)",
+                "comun": "Reserva común: mitad para el grupo (regla opcional del manual)"
+              }
+            },
+            "1": {
+              "label": "Tirada al usar gadgets",
+              "hint": "El investigador tira 1d6 al usar un dispositivo; el resultado orienta al productor."
+            },
+            "2": {
+              "label": "Ofrecer «mitigar con PdE» al perder EM"
+            },
+            "3": {
+              "label": "Metas intermedias del canal (regla opcional)"
+            },
+            "4": {
+              "label": "Sumar el atributo al dado en tiradas básicas",
+              "hint": "El manual usa el atributo para modular el resultado; con esto se suma (1 y 6 naturales siguen siendo pifia y crítico)."
+            }
+          }
+        },
+        "1": {
+          "hint": "Añadidos de esta adaptación que cambian cómo se juega.",
+          "opciones": {
+            "0": {
+              "label": "Modo Phasmophobia",
+              "hint": "Pruebas EMF 5 y D.O.T.S., tres pruebas por ente, deducción de entes en el diario, hipótesis con bonificación y umbral de caza. Sin activar, todos los entes usan las pruebas del manual."
+            },
+            "1": {
+              "label": "Suscriptores por identificar el ente (modo Phasmophobia)"
+            },
+            "2": {
+              "label": "Consumibles con usos",
+              "hint": "Sal, crucifijo, incienso, cámara de fotos, velas… gastan usos al utilizarse."
+            },
+            "3": {
+              "label": "Recuperar EM durante el caso",
+              "hint": "Permite que objetos como las pastillas de cordura devuelvan EM. El manual solo permite recuperarla entre casos."
+            },
+            "4": {
+              "label": "El productor decide las lecturas de los dispositivos",
+              "hint": "Cuando un jugador usa un gadget, la medición queda pendiente hasta que el productor la activa (EMF, termómetro, LEDs, voces, cámaras…). Sin activar, el EMF marca el resultado del dado."
+            }
+          }
+        },
+        "2": {
+          "grupo": "Herramientas y ambientación",
+          "hint": "Ayudas para la mesa que no alteran las reglas.",
+          "opciones": {
+            "0": {
+              "label": "Efectos ambientales para toda la mesa",
+              "hint": "Parpadeo, interferencia, escalofrío, golpe, pitido EMF."
+            },
+            "1": {
+              "label": "Alerta de caza interactiva",
+              "hint": "Cuenta atrás y opciones de reacción en la pantalla de los jugadores."
+            },
+            "2": {
+              "label": "Lanzar la alerta al pasar un ente a fase de caza",
+              "hint": "Revela algo a los jugadores: el manual pide que solo lo intuyan."
+            },
+            "3": {
+              "label": "Duración de la alerta de caza (segundos)"
+            },
+            "4": {
+              "label": "Reloj REC de la grabación"
+            },
+            "5": {
+              "label": "Chat del directo",
+              "hint": "Panel de chat para los episodios en streaming: público simulado, el chat real de tu canal de Twitch o ambos."
+            },
+            "6": {
+              "label": "Origen de los mensajes del directo",
+              "choices": {
+                "simulado": "Público simulado",
+                "twitch": "Chat real de Twitch",
+                "mixto": "Twitch + público simulado"
+              }
+            },
+            "7": {
+              "label": "Canal de Twitch",
+              "hint": "Nombre del canal (o su URL). Solo lectura y sin contraseña: el productor se conecta y reenvía los mensajes a la mesa."
+            },
+            "8": {
+              "label": "Comandos del público de Twitch",
+              "hint": "!luces, !golpe, !frio, !radio, !emf y !caza se agrupan cada 20 s y te llegan como propuesta: tú decides si lanzar el efecto."
+            },
+            "9": {
+              "label": "Ritmo del público simulado",
+              "choices": {
+                "tranquilo": "Tranquilo",
+                "normal": "Normal",
+                "frenetico": "Frenético"
+              }
+            },
+            "10": {
+              "label": "Eventos paranormales aleatorios (1d12)"
+            },
+            "11": {
+              "label": "Herramientas del productor",
+              "hint": "Sala de control, pérdida colectiva de EM y susurros privados."
+            },
+            "12": {
+              "label": "Recordatorio de actividad cada N minutos de grabación (0 = nunca)",
+              "hint": "Te recuerda que el ente se vuelve más activo con el tiempo, con botones para subir su actividad o drenar EM."
+            }
+          }
+        }
+      },
+      "InvestigadorSheet_TABS_DEF": {
+        "0": {
+          "label": "Expediente"
+        },
+        "1": {
+          "label": "Equipo"
+        },
+        "2": {
+          "label": "Historia"
+        }
+      },
+      "FantasmaSheet_TABS_DEF": {
+        "0": {
+          "label": "Perfil del ente"
+        },
+        "1": {
+          "label": "Trasfondo"
+        },
+        "2": {
+          "label": "Sala de control"
+        }
+      },
+      "CanalSheet_TABS_DEF": {
+        "0": {
+          "label": "Estudio"
+        },
+        "1": {
+          "label": "Diario del caso"
+        },
+        "2": {
+          "label": "Episodios"
+        }
+      }
+    }
   }
 }

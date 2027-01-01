@@ -4,6 +4,7 @@
 import { DETV, SYSTEM_ID, signed, resultadoDe } from "./config.mjs";
 import { render, setting, formDialog, esc, opt } from "./util.mjs";
 import { aplicarVisibilidad, MODOS_VISIBILIDAD } from "./compat.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const FORMULA = { normal: "1d6", ventaja: "2d6kh", desventaja: "2d6kl" };
 
@@ -20,16 +21,16 @@ export async function opcionesTirada({ actor, atributo = "per", label = "", tipo
   const content = `
   <div class="detv-form">
     ${label ? `<p class="detv-form-title">${esc(label)}</p>` : ""}
-    <div class="form-group"><label>Atributo</label><select name="atributo"><option value="">— Ninguno —</option>${attrs}</select></div>
-    <div class="form-group"><label>Tirada</label><div class="detv-radios">
-      ${radio("tipo", "basica", "Básica", tipo)}${radio("tipo", "enfrentada", "Enfrentada", tipo)}</div></div>
-    <div class="form-group"><label>Dados</label><div class="detv-radios">
+    <div class="form-group"><label>${tr("dark-explorers.UI.Atributo")}</label><select name="atributo"><option value="">${tr("dark-explorers.UI.Ninguno")}</option>${attrs}</select></div>
+    <div class="form-group"><label>${tr("dark-explorers.UI.Tirada")}</label><div class="detv-radios">
+      ${radio("tipo", "basica", tr("dark-explorers.UI.Basica"), tipo)}${radio("tipo", "enfrentada", "Enfrentada", tipo)}</div></div>
+    <div class="form-group"><label>${tr("dark-explorers.UI.Dados")}</label><div class="detv-radios">
       ${radio("modo", "desventaja", "Desventaja", modo)}${radio("modo", "normal", "Normal", modo)}${radio("modo", "ventaja", "Ventaja", modo)}</div></div>
-    <div class="form-group"><label>Bonificador</label><input type="number" name="bonus" value="0" step="1"></div>
-    <div class="form-group"><label>Visibilidad</label><select name="visibilidad">${Object.entries(MODOS_VISIBILIDAD).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
-    <p class="hint">En las tiradas enfrentadas se suman atributo, bonificadores y los PdE invertidos. Pulsa <b>Mayús</b> al hacer clic para tirar sin este diálogo.</p>
+    <div class="form-group"><label>${tr("dark-explorers.UI.Bonificador")}</label><input type="number" name="bonus" value="0" step="1"></div>
+    <div class="form-group"><label>${tr("dark-explorers.UI.Visibilidad")}</label><select name="visibilidad">${Object.entries(MODOS_VISIBILIDAD).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></div>
+    <p class="hint">${tr("dark-explorers.UI.EnLasTiradasEnfrentadasSeSuman")} <b>${tr("dark-explorers.UI.Mayus")}</b> ${tr("dark-explorers.UI.AlHacerClicParaTirarSin")}</p>
   </div>`;
-  const data = await formDialog({ title: gadget ? `Usar: ${gadget.name}` : "Tirada de investigación", content, ok: "¡Tirar!", icon: "fa-solid fa-dice-six" });
+  const data = await formDialog({ title: gadget ? tr("dark-explorers.UI.UsarName", { name: gadget.name }) : tr("dark-explorers.UI.TiradaDeInvestigacion"), content, ok: tr("dark-explorers.UI.Tirar"), icon: "fa-solid fa-dice-six" });
   if (!data) return null;
   return { atributo: data.atributo || null, tipo: data.tipo, modo: data.modo, bonus: Number(data.bonus) || 0, rollMode: data.visibilidad || null };
 }
@@ -54,7 +55,7 @@ export async function tirada({
   const resultado = resultadoDe(natural, total);
 
   const ctx = {
-    actor, label: label || (atributo ? `Tirada de ${DETV.atributos[atributo].label}` : "Tirada"),
+    actor, label: label || (atributo ? tr("dark-explorers.UI.TiradaDeLabel", { label: DETV.atributos[atributo].label }) : tr("dark-explorers.UI.Tirada")),
     atributo: atributo ? { ...DETV.atributos[atributo], mod: signed(mod), nivel: DETV.nivelAtributo[String(mod)] } : null,
     tipo, modo, bonus: bonus ? signed(bonus) : null,
     enfrentada: tipo === "enfrentada",
@@ -120,7 +121,7 @@ export function lecturaInicial(gadget) {
 export async function tarjetaDispositivo({ actor = null, gadget, porProductor = false, lectura = null, whisper = null } = {}) {
   const ctx = {
     actor, porProductor,
-    label: porProductor ? `${gadget.name}${actor ? ` de ${actor.name}` : ""}` : `Usa: ${gadget.name}`,
+    label: porProductor ? `${gadget.name}${actor ? tr("dark-explorers.UI.DeName", { name: actor.name }) : ""}` : tr("dark-explorers.UI.UsaName", { name: gadget.name }),
     gadget: { name: gadget.name, img: gadget.img, averiado: gadget.system.estado === "averiado" },
     lectura: lecturaInicial(gadget)
   };

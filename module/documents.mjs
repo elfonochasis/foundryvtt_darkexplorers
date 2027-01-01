@@ -6,6 +6,7 @@ import { render, setting, formDialog, gmIds, esc, opt } from "./util.mjs";
 import { tirada, opcionesTirada, tarjetaDispositivo } from "./dice.mjs";
 import * as fx from "./fx.mjs";
 import { modosDePruebas } from "./data/phasmo.mjs";
+import { t } from "./i18n.mjs";
 
 const OWN = () => CONST.DOCUMENT_OWNERSHIP_LEVELS;
 const DISP = () => CONST.TOKEN_DISPOSITIONS;
@@ -79,8 +80,8 @@ export class DetvActor extends Actor {
       actor: this, clase: "em",
       titulo: `${this.name} pierde ${perdida} EM`,
       texto: actual <= 0
-        ? "La mente se quiebra. <b>¡Pánico!</b> El investigador pierde por completo la razón."
-        : `Estabilidad Mental: ${actual}/${this.system.em.max}. Cuanto menos EM, más visible será para el ente.`,
+        ? `${t("dark-explorers.UI.LaMenteSeQuiebra")} <b>${t("dark-explorers.UI.Panico2")}</b> ${t("dark-explorers.UI.ElInvestigadorPierdePorCompletoLa")}`
+        : t("dark-explorers.UI.EstabilidadMentalActualMaxCuantoMenos", { actual, max: this.system.em.max }),
       mitigar: setting("botonMitigar") && actual >= 0,
       perdida,
       panico: actual <= 0
@@ -100,7 +101,7 @@ export class DetvActor extends Actor {
     const content = await render("chat/estado.hbs", {
       actor: this, clase: "pv",
       titulo: `${this.name} cae inconsciente`,
-      texto: "Sus Puntos de Vida han llegado a cero. Si no es rescatado y tratado pronto, <b>morirá</b>."
+      texto: `${t("dark-explorers.UI.SusPuntosDeVidaHanLlegado")} <b>${t("dark-explorers.UI.Morira")}</b>.`
     });
     await ChatMessage.create({ content, speaker: ChatMessage.getSpeaker({ actor: this }) });
   }
@@ -118,18 +119,18 @@ export class DetvActor extends Actor {
         upd["system.pv.value"] = 0; detalle = "PV a 0."; break;
       case "pv1d6": {
         const d = await new Roll("1d6").evaluate();
-        upd["system.pv.value"] = Math.max(0, pv - d.total); detalle = `Pierde ${d.total} PV.`; break;
+        upd["system.pv.value"] = Math.max(0, pv - d.total); detalle = t("dark-explorers.UI.PierdeTotalPv", { total: d.total }); break;
       }
       case "violento": {
         const d = await new Roll("1d6").evaluate();
-        detalle = `Daño causado: <b>${d.total} PV</b> (a quien tenga al lado o, si está solo, a sí mismo: aplícalo a mano).`; break;
+        detalle = `${t("dark-explorers.UI.DanoCausado")} <b>${d.total} PV</b> ${t("dark-explorers.UI.AQuienTengaAlLadoO")}`; break;
       }
       case "pv3":
-        upd["system.pv.value"] = Math.max(0, pv - 3); detalle = "Pierde 3 PV y queda inconsciente.";
+        upd["system.pv.value"] = Math.max(0, pv - 3); detalle = t("dark-explorers.UI.Pierde3PvYQuedaInconsciente");
         await this.toggleStatusEffect("inconsciente", { active: true });
         break;
       case "em1":
-        detalle = "Mantiene la compostura."; break;
+        detalle = t("dark-explorers.UI.MantieneLaCompostura"); break;
     }
     // Tras el pánico recupera 1 EM (2 con «Disposición inquebrantable»).
     upd["system.em.value"] = def.efecto === "em1" ? 2 : 1;
@@ -144,16 +145,16 @@ export class DetvActor extends Actor {
   /** Genera atributos según el manual. */
   async generarAtributos() {
     const filas = Object.entries(DETV.tablaAtributos).map(([k, v]) =>
-      `<option value="${k}">${k}: CUE ${signed(v.cue)} · PER ${signed(v.per)} · CON ${signed(v.con)}</option>`).join("");
+      `<option value="${k}">${t("dark-explorers.UI.KCueCuePerPerCon", { k, cue: signed(v.cue), per: signed(v.per), con: signed(v.con) })}</option>`).join("");
     const data = await formDialog({
-      title: "Obtener atributos",
+      title: t("dark-explorers.UI.ObtenerAtributos"),
       content: `<div class="detv-form">
-        <div class="form-group"><label>Método</label><select name="metodo">
-          <option value="tabla">Tirar 1d6 en la tabla de atributos</option>
-          <option value="elegir">Elegir una fila (con el consenso de la mesa)</option>
-          <option value="individual">1d6 por atributo (más arriesgado)</option></select></div>
-        <div class="form-group"><label>Fila elegida</label><select name="fila">${filas}</select></div>
-        <p class="hint">Después se recalculan PV (6 + CUE) y EM (6 + CON) y se restauran al máximo.</p></div>`,
+        <div class="form-group"><label>${t("dark-explorers.UI.Metodo")}</label><select name="metodo">
+          <option value="tabla">${t("dark-explorers.UI.Tirar1d6EnLaTablaDe")}</option>
+          <option value="elegir">${t("dark-explorers.UI.ElegirUnaFilaConElConsenso")}</option>
+          <option value="individual">${t("dark-explorers.UI.N1d6PorAtributoMasArriesgado")}</option></select></div>
+        <div class="form-group"><label>${t("dark-explorers.UI.FilaElegida")}</label><select name="fila">${filas}</select></div>
+        <p class="hint">${t("dark-explorers.UI.DespuesSeRecalculanPv6Cue")}</p></div>`,
       ok: "Obtener", icon: "fa-solid fa-dice"
     });
     if (!data) return;
@@ -175,7 +176,7 @@ export class DetvActor extends Actor {
         rolls.push(r); fila = r.total;
       }
       attrs = DETV.tablaAtributos[fila];
-      texto = `Fila ${fila}: CUE ${signed(attrs.cue)} · PER ${signed(attrs.per)} · CON ${signed(attrs.con)}`;
+      texto = t("dark-explorers.UI.FilaFilaCueCuePerPer", { fila, cue: signed(attrs.cue), per: signed(attrs.per), con: signed(attrs.con) });
     }
     const pvMax = DETV.basePV + attrs.cue + this.system.bonus.pv;
     const emMax = DETV.baseEM + attrs.con + this.system.bonus.em;
@@ -184,7 +185,7 @@ export class DetvActor extends Actor {
     }, { detvSilencio: true });
     const content = await render("chat/estado.hbs", {
       actor: this, clase: "atributos", titulo: `${this.name}: atributos`,
-      texto: `${texto}<br><b>PV ${pvMax} · EM ${emMax}</b>`
+      texto: `${texto}<br><b>${t("dark-explorers.UI.PvPvmaxEmEmmax", { pvMax, emMax })}</b>`
     });
     return ChatMessage.create({ content, rolls, speaker: ChatMessage.getSpeaker({ actor: this }), sound: rolls.length ? CONFIG.sounds.dice : null });
   }
@@ -201,10 +202,10 @@ export class DetvActor extends Actor {
   async invocarRasgo(texto, positivo = true) {
     const content = await render("chat/estado.hbs", {
       actor: this, clase: positivo ? "positivo" : "negativo",
-      titulo: positivo ? "Rasgo positivo" : "Rasgo negativo",
+      titulo: positivo ? t("dark-explorers.UI.RasgoPositivo") : t("dark-explorers.UI.RasgoNegativo"),
       texto: `«${esc(texto)}»<br><span class="detv-hint">${positivo
-        ? "El productor puede conceder ventaja o un detalle a favor."
-        : "El productor puede imponer desventaja o una complicación."}</span>`
+        ? t("dark-explorers.UI.ElProductorPuedeConcederVentajaO")
+        : t("dark-explorers.UI.ElProductorPuedeImponerDesventajaO")}</span>`
     });
     return ChatMessage.create({ content, speaker: ChatMessage.getSpeaker({ actor: this }) });
   }
@@ -218,14 +219,14 @@ export class DetvActor extends Actor {
     const content = await render("chat/fase.hbs", {
       actor: this, fase, def: DETV.fases[fase], anterior: DETV.fases[anterior]?.label, motivo
     });
-    await ChatMessage.create({ content, whisper: gmIds(), speaker: { alias: "Productor · Control del ente" } });
+    await ChatMessage.create({ content, whisper: gmIds(), speaker: { alias: t("dark-explorers.UI.ProductorControlDelEnte") } });
     if (fase === "caza" && anterior !== "caza" && opt("efectoCazaAuto") && opt("cazaInteractiva")) game.detv.caza.iniciar({ duracion: setting("duracionCaza"), fantasma: this.name });
   }
 
   async faseAleatoria({ motivo = "" } = {}) {
     const roll = await new Roll("1d6").evaluate();
     const fase = DETV.tablaFaseAleatoria[roll.total];
-    const msg = { content: `<div class="detv-card detv-mini"><b>${esc(this.name)}</b>: 1d6 = ${roll.total} → ${DETV.fases[fase].label}</div>`, rolls: [roll], whisper: gmIds(), blind: true, speaker: { alias: "Productor" } };
+    const msg = { content: `<div class="detv-card detv-mini"><b>${esc(this.name)}</b>: 1d6 = ${roll.total} → ${DETV.fases[fase].label}</div>`, rolls: [roll], whisper: gmIds(), blind: true, speaker: { alias: t("dark-explorers.UI.Productor") } };
     await ChatMessage.create(msg);
     return this.cambiarFase(fase, { motivo: motivo || `1d6 = ${roll.total}` });
   }
@@ -250,7 +251,7 @@ export class DetvActor extends Actor {
       if (!p) continue;
       const o = p.toObject();
       o.system.modo = modo;
-      if (g.forzada === k) o.system.manifestacion = "Prueba garantizada: este ente siempre la deja.";
+      if (g.forzada === k) o.system.manifestacion = t("dark-explorers.UI.PruebaGarantizadaEsteEnteSiempreLa");
       nuevos.push(o);
     }
     for (const k of g.falsas ?? []) {
@@ -259,7 +260,7 @@ export class DetvActor extends Actor {
       const o = p.toObject();
       o.name = `${o.name} (falsa)`;
       o.system.modo = "phasmo";
-      o.system.manifestacion = "Prueba falsa: aparece siempre, pero no forma parte de sus tres pruebas.";
+      o.system.manifestacion = t("dark-explorers.UI.PruebaFalsaApareceSiemprePeroNo");
       nuevos.push(o);
     }
     await this.createEmbeddedDocuments("Item", nuevos);
@@ -269,17 +270,17 @@ export class DetvActor extends Actor {
     };
     if (!this.name || this.name.startsWith("Ente") || this.name === game.i18n.localize("TYPES.Actor.fantasma")) upd.name = g.name;
     await this.update(upd);
-    ui.notifications.info(`Plantilla aplicada: ${g.name}. Sus pruebas funcionan con las reglas del manual y con el modo Phasmophobia.`);
+    ui.notifications.info(t("dark-explorers.UI.PlantillaAplicadaNameSusPruebasFuncionan", { name: g.name }));
   }
 
   /** Inicia una caza: fase de caza y aviso a todos los jugadores. */
   async iniciarCaza({ duracion = null } = {}) {
     if (this.type !== "fantasma" || !game.user.isGM) return;
     if (!opt("cazaInteractiva")) {
-      ui.notifications.info("La alerta de caza interactiva está desactivada; el ente pasa a fase de caza.");
-      return this.cambiarFase("caza", { motivo: "Caza iniciada por el productor" });
+      ui.notifications.info(t("dark-explorers.UI.LaAlertaDeCazaInteractivaEsta"));
+      return this.cambiarFase("caza", { motivo: t("dark-explorers.UI.CazaIniciadaPorElProductor") });
     }
-    if (this.system.fase !== "caza") await this.cambiarFase("caza", { motivo: "Caza iniciada por el productor" });
+    if (this.system.fase !== "caza") await this.cambiarFase("caza", { motivo: t("dark-explorers.UI.CazaIniciadaPorElProductor") });
     game.detv.caza.iniciar({ duracion: duracion ?? setting("duracionCaza"), fantasma: this.name });
   }
 
@@ -287,14 +288,14 @@ export class DetvActor extends Actor {
   async encuentroCaza(objetivo = null, modo = "normal") {
     if (!objetivo) {
       const inv = game.actors.filter(a => a.type === "investigador" && !a.system.estado.muerto);
-      if (!inv.length) return ui.notifications.warn("No hay investigadores en el mundo.");
-      const opts = inv.map(a => `<option value="${a.id}">${esc(a.name)} (EM ${a.system.em.value})</option>`).join("");
+      if (!inv.length) return ui.notifications.warn(t("dark-explorers.UI.NoHayInvestigadoresEnElMundo"));
+      const opts = inv.map(a => `<option value="${a.id}">${t("dark-explorers.UI.NameEmValue", { name: esc(a.name), value: a.system.em.value })}</option>`).join("");
       const data = await formDialog({
-        title: `Encuentro: ${this.name}`,
-        content: `<div class="detv-form"><div class="form-group"><label>Víctima</label><select name="id">${opts}</select></div>
-          <div class="form-group"><label>Dados</label><select name="modo"><option value="normal">Normal</option><option value="ventaja">Ventaja para el ente</option><option value="desventaja">Desventaja para el ente</option></select></div>
-          <p class="hint">1 pifia: escapa ileso · 2-3 fallo: pierde EM · 4-6 éxito: el ente acaba con su vida.</p></div>`,
-        ok: "Lanzar 1d6", icon: "fa-solid fa-skull"
+        title: t("dark-explorers.UI.EncuentroName", { name: this.name }),
+        content: `<div class="detv-form"><div class="form-group"><label>${t("dark-explorers.UI.Victima")}</label><select name="id">${opts}</select></div>
+          <div class="form-group"><label>${t("dark-explorers.UI.Dados")}</label><select name="modo"><option value="normal">${t("dark-explorers.UI.Normal")}</option><option value="ventaja">${t("dark-explorers.UI.VentajaParaElEnte")}</option><option value="desventaja">${t("dark-explorers.UI.DesventajaParaElEnte")}</option></select></div>
+          <p class="hint">${t("dark-explorers.UI.N1PifiaEscapaIleso23")}</p></div>`,
+        ok: t("dark-explorers.UI.Lanzar1d6"), icon: "fa-solid fa-skull"
       });
       if (!data) return;
       objetivo = game.actors.get(data.id);
@@ -329,7 +330,7 @@ export class DetvItem extends Item {
       canal: ["gadget"]
     }[actor.type] ?? [];
     if (!permitidos.includes(this.type)) {
-      ui.notifications.warn(`Un ${game.i18n.localize(`TYPES.Actor.${actor.type}`)} no puede tener objetos de tipo «${game.i18n.localize(`TYPES.Item.${this.type}`)}».`);
+      ui.notifications.warn(t("dark-explorers.UI.UnPNoPuedeTenerObjetos", { p: game.i18n.localize(`TYPES.Actor.${actor.type}`), p2: game.i18n.localize(`TYPES.Item.${this.type}`) }));
       return false;
     }
     const persistido = !actor.pack && (actor.isToken || game.actors.has(actor.id));
@@ -345,9 +346,9 @@ export class DetvItem extends Item {
     if (this.type !== "gadget") return;
     const actor = this.actor;
     const s = this.system;
-    if (s.estado === "roto") return ui.notifications.warn(`${this.name} está roto. Habrá que repararlo o sustituirlo.`);
+    if (s.estado === "roto") return ui.notifications.warn(t("dark-explorers.UI.NameEstaRotoHabraQueRepararlo", { name: this.name }));
     const conUsos = s.usos.max > 0 && opt("equipoExtra");
-    if (conUsos && s.usos.value <= 0) return ui.notifications.warn(`${this.name} está agotado.`);
+    if (conUsos && s.usos.value <= 0) return ui.notifications.warn(t("dark-explorers.UI.NameEstaAgotado", { name: this.name }));
     const upd = {};
     if (conUsos) upd["system.usos.value"] = s.usos.value - 1;
     if (!s.encendido && ["emf", "termometro", "binario", "texto", "camara", "luz"].includes(s.tipo)) upd["system.encendido"] = true;
@@ -358,12 +359,12 @@ export class DetvItem extends Item {
       let extra = "";
       const rolls = [];
       if (s.curaEM && actor?.system?.em && !opt("recuperarEM")) {
-        extra = "<i>La recuperación de EM durante el caso está desactivada (regla adicional «Recuperar EM durante el caso»).</i>";
+        extra = `<i>${t("dark-explorers.UI.LaRecuperacionDeEmDuranteEl")}</i>`;
       } else if (s.curaEM && actor?.system?.em) {
         const r = await new Roll(s.curaEM).evaluate();
         rolls.push(r);
         await actor.update({ "system.em.value": Math.min(actor.system.em.max, actor.system.em.value + r.total), "system.estado.panico": false }, { detvSilencio: true });
-        extra = `<b>+${r.total} EM</b> (${actor.system.em.value}/${actor.system.em.max}).`;
+        extra = `<b>${t("dark-explorers.UI.TotalEm", { total: r.total })}</b> (${actor.system.em.value}/${actor.system.em.max}).`;
       }
       const content = await render("chat/consumible.hbs", {
         item: this, actor, efecto: s.efecto, extra,
@@ -378,11 +379,11 @@ export class DetvItem extends Item {
     const modo = s.estado === "averiado" ? "desventaja" : "normal";
     let opts = { atributo: s.atributo, modo, tipo: "basica", bonus: 0 };
     if (!rapido) {
-      opts = await opcionesTirada({ actor, atributo: s.atributo, label: `Usar ${this.name}`, modo, gadget: this });
+      opts = await opcionesTirada({ actor, atributo: s.atributo, label: t("dark-explorers.UI.UsarName2", { name: this.name }), modo, gadget: this });
       if (!opts) return;
     }
     if (s.tipo === "emf" && setting("efectosSonido") && opt("efectosAmbientales")) fx.sonar("emf");
-    return tirada({ actor, ...opts, label: `Usa: ${this.name}`, gadget: this });
+    return tirada({ actor, ...opts, label: t("dark-explorers.UI.UsaName", { name: this.name }), gadget: this });
   }
 
   /** Recarga los usos de un consumible. */

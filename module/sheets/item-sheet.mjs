@@ -3,6 +3,7 @@
  */
 import { DETV, SYSTEM_PATH } from "../config.mjs";
 import { enrich } from "../util.mjs";
+import { t } from "../i18n.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -45,11 +46,11 @@ export class DetvItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       categoria: DETV.categoriasGadget,
       tipoGadget: DETV.tiposGadget,
       estado: DETV.estadosGadget,
-      atributo: { cue: "Cuerpo (CUE)", per: "Percepción (PER)", con: "Conocimiento (CON)" },
-      atributoClave: { "": "Sin requisitos", cue: "Cuerpo (CUE)", per: "Percepción (PER)", con: "Conocimiento (CON)" },
+      atributo: { cue: t("dark-explorers.UI.CuerpoCue"), per: t("dark-explorers.UI.PercepcionPer"), con: t("dark-explorers.UI.ConocimientoCon") },
+      atributoClave: { "": t("dark-explorers.UI.SinRequisitos"), cue: t("dark-explorers.UI.CuerpoCue"), per: t("dark-explorers.UI.PercepcionPer"), con: t("dark-explorers.UI.ConocimientoCon") },
       tipoPrueba: DETV.tiposPrueba,
-      obtenida: { "": "No obtenida", circunstancial: "Circunstancial", concluyente: "Concluyente" },
-      modo: { "": "Ambas reglas", base: "Solo reglas del manual", phasmo: "Solo modo Phasmophobia" }
+      obtenida: { "": t("dark-explorers.UI.NoObtenida"), circunstancial: t("dark-explorers.UI.Circunstancial"), concluyente: t("dark-explorers.UI.Concluyente") },
+      modo: { "": t("dark-explorers.UI.AmbasReglas"), base: t("dark-explorers.UI.SoloReglasDelManual"), phasmo: t("dark-explorers.UI.SoloModoPhasmophobia") }
     };
     return ctx;
   }

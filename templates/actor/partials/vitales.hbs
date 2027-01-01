@@ -2,7 +2,7 @@
   <div class="detv-meter pv">
     <div class="meter-head">
       <img class="meter-ico" src="{{detvIcon 'corazon'}}" alt="">
-      <span class="meter-label">Puntos de Vida</span>
+      <span class="meter-label">{{localize "dark-explorers.UI.PuntosDeVida"}}</span>
       <span class="meter-num"><b>{{system.pv.value}}</b>/{{system.pv.max}}</span>
     </div>
     <div class="meter-ecg {{#if estados.inconsciente}}flat{{/if}}"><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 20 H60 L70 20 L78 6 L86 34 L94 14 L100 20 H170 L180 20 L188 4 L196 36 L204 12 L210 20 H300"/></svg></div>
@@ -10,15 +10,15 @@
       {{#each pvSeg}}<span class="led {{#if on}}on{{/if}} {{tono}}"></span>{{/each}}
     </div>
     {{#if owner}}<div class="meter-btns">
-      <button type="button" data-action="recurso" data-recurso="pv" data-delta="-1" data-tooltip="Perder 1 PV"><i class="fa-solid fa-minus"></i></button>
-      <button type="button" data-action="recurso" data-recurso="pv" data-delta="1" data-tooltip="Recuperar 1 PV"><i class="fa-solid fa-plus"></i></button>
+      <button type="button" data-action="recurso" data-recurso="pv" data-delta="-1" data-tooltip="{{localize "dark-explorers.UI.Perder1Pv"}}"><i class="fa-solid fa-minus"></i></button>
+      <button type="button" data-action="recurso" data-recurso="pv" data-delta="1" data-tooltip="{{localize "dark-explorers.UI.Recuperar1Pv"}}"><i class="fa-solid fa-plus"></i></button>
     </div>{{/if}}
   </div>
 
   <div class="detv-meter em cordura-{{system.cordura}}">
     <div class="meter-head">
       <img class="meter-ico" src="{{detvIcon 'cerebro'}}" alt="">
-      <span class="meter-label">Estabilidad Mental</span>
+      <span class="meter-label">{{localize "dark-explorers.UI.EstabilidadMental"}}</span>
       <span class="meter-num"><b>{{system.em.value}}</b>/{{system.em.max}}</span>
     </div>
     <div class="meter-emf">
@@ -26,9 +26,9 @@
     </div>
     <div class="meter-cordura">{{cordura}}</div>
     {{#if owner}}<div class="meter-btns">
-      <button type="button" data-action="recurso" data-recurso="em" data-delta="-1" data-tooltip="Perder 1 EM"><i class="fa-solid fa-minus"></i></button>
-      <button type="button" data-action="recurso" data-recurso="em" data-delta="1" data-tooltip="Recuperar 1 EM"><i class="fa-solid fa-plus"></i></button>
-      {{#if estados.panico}}<button type="button" class="detv-btn-panico" data-action="panico"><i class="fa-solid fa-person-running"></i> Tirar pánico</button>{{/if}}
+      <button type="button" data-action="recurso" data-recurso="em" data-delta="-1" data-tooltip="{{localize "dark-explorers.UI.Perder1Em"}}"><i class="fa-solid fa-minus"></i></button>
+      <button type="button" data-action="recurso" data-recurso="em" data-delta="1" data-tooltip="{{localize "dark-explorers.UI.Recuperar1Em"}}"><i class="fa-solid fa-plus"></i></button>
+      {{#if estados.panico}}<button type="button" class="detv-btn-panico" data-action="panico"><i class="fa-solid fa-person-running"></i> {{localize "dark-explorers.UI.TirarPanico"}}</button>{{/if}}
     </div>{{/if}}
   </div>
 </div>

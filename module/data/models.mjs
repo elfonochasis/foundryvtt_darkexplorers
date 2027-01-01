@@ -3,6 +3,7 @@
  */
 import { DETV } from "../config.mjs";
 import { pruebaActiva } from "../util.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const {
   HTMLField, NumberField, SchemaField, StringField, BooleanField, ArrayField, ObjectField
@@ -188,7 +189,7 @@ export class GadgetData extends foundry.abstract.TypeDataModel {
 export class ArquetipoData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      atributoClave: str("", { choices: { "": "Sin requisitos", cue: "CUE", per: "PER", con: "CON" } }),
+      atributoClave: str("", { choices: { "": tr("dark-explorers.UI.SinRequisitos"), cue: "CUE", per: "PER", con: "CON" } }),
       lema: str(),
       positivos: new ArrayField(new StringField({ blank: true })),
       negativos: new ArrayField(new StringField({ blank: true })),
@@ -217,8 +218,8 @@ export class PruebaData extends foundry.abstract.TypeDataModel {
       gadgets: str(),
       ejemplos: str(),
       manifestacion: str(),
-      obtenida: str("", { choices: { "": "No obtenida", circunstancial: "Circunstancial", concluyente: "Concluyente" } }),
-      modo: str("", { choices: { "": "Ambas reglas", base: "Solo reglas del manual", phasmo: "Solo modo Phasmophobia" } }),
+      obtenida: str("", { choices: { "": tr("dark-explorers.UI.NoObtenida"), circunstancial: tr("dark-explorers.UI.Circunstancial"), concluyente: tr("dark-explorers.UI.Concluyente") } }),
+      modo: str("", { choices: { "": tr("dark-explorers.UI.AmbasReglas"), base: tr("dark-explorers.UI.SoloReglasDelManual"), phasmo: tr("dark-explorers.UI.SoloModoPhasmophobia") } }),
       descripcion: html()
     };
   }

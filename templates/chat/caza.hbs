@@ -1,13 +1,13 @@
 <div class="detv-card detv-caza res-{{res}}">
   <header class="dc-head">
     <img src="{{objetivo.img}}" alt="">
-    <div><h4>{{objetivo.name}}</h4><span class="dc-meta">Encuentro con {{fantasma.name}}</span></div>
+    <div><h4>{{objetivo.name}}</h4><span class="dc-meta">{{localize "dark-explorers.UI.EncuentroConName" name=fantasma.name}}</span></div>
   </header>
   <div class="dc-dados">{{#each dados}}<img class="dc-die {{#if descartado}}descartado{{/if}}" src="{{detvDie valor}}" alt="{{valor}}">{{/each}}</div>
   <div class="dc-stamp {{res}}">{{def.label}}</div>
   <p class="dc-texto">{{def.texto}}</p>
   <footer class="dc-btns">
-    {{#if (detvEq res "fallo")}}<button type="button" data-gm-only data-detv-action="caza-em"><i class="fa-solid fa-brain"></i> Aplicar pérdida de EM</button>{{/if}}
-    {{#if (detvEq res "exito")}}<button type="button" class="peligro" data-gm-only data-detv-action="caza-muerte"><i class="fa-solid fa-skull"></i> Aplicar destino fatal</button>{{/if}}
+    {{#if (detvEq res "fallo")}}<button type="button" data-gm-only data-detv-action="caza-em"><i class="fa-solid fa-brain"></i> {{localize "dark-explorers.UI.AplicarPerdidaDeEm"}}</button>{{/if}}
+    {{#if (detvEq res "exito")}}<button type="button" class="peligro" data-gm-only data-detv-action="caza-muerte"><i class="fa-solid fa-skull"></i> {{localize "dark-explorers.UI.AplicarDestinoFatal"}}</button>{{/if}}
   </footer>
 </div>

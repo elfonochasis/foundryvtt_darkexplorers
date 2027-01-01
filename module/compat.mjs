@@ -1,3 +1,4 @@
+import { registraDatos } from "./i18n.mjs";
 /**
  * Compatibilidad entre Foundry VTT v13 y v14.
  * Todo lo que cambia de una versión a otra pasa por aquí.
@@ -41,3 +42,5 @@ export function quitarHojaCore(DSC, documentClass, sheetClass) {
   try { DSC.unregisterSheet(documentClass, "core", sheetClass); }
   catch (err) { console.warn("DETV | No se pudo desregistrar la hoja del núcleo:", err); }
 }
+
+registraDatos({ MODOS_VISIBILIDAD });

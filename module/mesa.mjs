@@ -7,6 +7,7 @@ import * as fx from "./fx.mjs";
 import { EVENTOS } from "./data/phasmo.mjs";
 import { canalActivo } from "./canal.mjs";
 import { directo } from "./directo.mjs";
+import { t as tr } from "./i18n.mjs";
 
 export { directo };
 
@@ -45,7 +46,7 @@ export const caza = {
 
   iniciar({ duracion = 30, fantasma = "" } = {}) {
     if (!game.user.isGM) return;
-    if (!opt("cazaInteractiva")) return ui.notifications.info("La alerta de caza interactiva está desactivada en «Reglas opcionales y extras».");
+    if (!opt("cazaInteractiva")) return ui.notifications.info(tr("dark-explorers.UI.LaAlertaDeCazaInteractivaEsta2"));
     const data = { type: "caza", op: "start", fin: Date.now() + duracion * 1000, fantasma };
     game.socket.emit(SOCKET, data);
     this.mostrar(data);
@@ -70,10 +71,10 @@ export const caza = {
     el.innerHTML = await render("apps/caza.hbs", {
       isGM, actor, fantasma: isGM ? fantasma : null,
       opciones: [
-        { accion: "esconderse", atributo: "per", label: "Me escondo", icon: "fa-solid fa-door-closed", hint: "PER: encontrar un escondite a tiempo" },
-        { accion: "huir", atributo: "cue", label: "Huyo", icon: "fa-solid fa-person-running", hint: "CUE: correr hacia la salida" },
-        { accion: "silencio", atributo: "con", label: "Contengo la respiración", icon: "fa-solid fa-volume-xmark", hint: "CON: apagar equipo y no hacer ruido" },
-        { accion: "proteger", atributo: "con", label: "Uso una protección", icon: "fa-solid fa-cross", hint: "Crucifijo, incienso, sal… (el productor decide)" }
+        { accion: "esconderse", atributo: "per", label: tr("dark-explorers.UI.MeEscondo"), icon: "fa-solid fa-door-closed", hint: tr("dark-explorers.UI.PerEncontrarUnEsconditeATiempo") },
+        { accion: "huir", atributo: "cue", label: tr("dark-explorers.UI.Huyo"), icon: "fa-solid fa-person-running", hint: tr("dark-explorers.UI.CueCorrerHaciaLaSalida") },
+        { accion: "silencio", atributo: "con", label: tr("dark-explorers.UI.ContengoLaRespiracion"), icon: "fa-solid fa-volume-xmark", hint: tr("dark-explorers.UI.ConApagarEquipoYNoHacer") },
+        { accion: "proteger", atributo: "con", label: tr("dark-explorers.UI.UsoUnaProteccion"), icon: "fa-solid fa-cross", hint: tr("dark-explorers.UI.CrucifijoInciensoSalElProductorDecide") }
       ]
     });
     document.body.appendChild(el);
@@ -99,7 +100,7 @@ export const caza = {
     if (t) t.textContent = `${String(Math.floor(left / 60000)).padStart(2, "0")}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}`;
     if (left <= 0) {
       this.ocultar();
-      if (game.user.isGM) ChatMessage.create({ whisper: gmIds(), speaker: { alias: "Productor" }, content: `<div class="detv-card detv-mini"><b>La caza ha terminado.</b> Decide si el ente vuelve a alerta o sigue cazando.</div>` });
+      if (game.user.isGM) ChatMessage.create({ whisper: gmIds(), speaker: { alias: tr("dark-explorers.UI.Productor") }, content: `<div class="detv-card detv-mini"><b>${tr("dark-explorers.UI.LaCazaHaTerminado")}</b> ${tr("dark-explorers.UI.DecideSiElEnteVuelveA")}</div>` });
     }
   },
 
@@ -126,15 +127,15 @@ export const caza = {
     if (a === "terminar") return this.terminar();
     if (a === "cerrar") return this.ocultar();
     const actor = game.user.character;
-    if (!actor) return ui.notifications.warn("Asigna un investigador a tu usuario para reaccionar a la caza.");
+    if (!actor) return ui.notifications.warn(tr("dark-explorers.UI.AsignaUnInvestigadorATuUsuario2"));
     this.el.querySelectorAll("[data-caza]").forEach(x => x.classList.toggle("elegido", x === b));
     this.el.querySelectorAll(".caza-opciones button").forEach(x => (x.disabled = true));
     const label = b.dataset.label;
     if (a === "esconderse") await actor.toggleStatusEffect("escondido", { active: true });
     if (a === "proteger") {
-      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="detv-card detv-mini"><b>${esc(actor.name)}</b> usa una protección durante la caza. El productor decide si funciona.</div>` });
+      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="detv-card detv-mini"><b>${esc(actor.name)}</b> ${tr("dark-explorers.UI.UsaUnaProteccionDuranteLaCaza")}</div>` });
     } else {
-      await actor.tirarAtributo(b.dataset.atributo, { rapido: true, label: `Caza: ${label}` });
+      await actor.tirarAtributo(b.dataset.atributo, { rapido: true, label: tr("dark-explorers.UI.CazaLabel", { label }) });
     }
     game.socket.emit(SOCKET, { type: "caza-respuesta", actor: actor.name, label });
     if (game.user.isGM) this.registrar({ actor: actor.name, label });
@@ -196,9 +197,9 @@ export function renderOSD() {
     osd.classList.toggle("directo", setting("directo"));
     osd.innerHTML = `<span class="osd-rec"><i></i>${on ? "REC" : "PAUSA"}</span><span class="osd-time">${fmt(tiempoGrabado())}</span>
       ${canal ? `<span class="osd-canal">${esc(canal.name)}</span>` : ""}
-      ${directo.activo() ? `<span class="osd-live">EN DIRECTO</span>${opt("directoFuente") === "twitch" ? "" : `<span class="osd-viewers"><i class="fa-solid fa-eye"></i> ${directo.espectadores.toLocaleString("es-ES")}</span>`}` : ""}
+      ${directo.activo() ? `<span class="osd-live">${tr("dark-explorers.UI.EnDirecto2")}</span>${opt("directoFuente") === "twitch" ? "" : `<span class="osd-viewers"><i class="fa-solid fa-eye"></i> ${directo.espectadores.toLocaleString("es-ES")}</span>`}` : ""}
       <span class="osd-bat"><b></b><b></b><b></b></span>`;
-    if (game.user.isGM) osd.dataset.tooltip = "Clic: grabar / pausar";
+    if (game.user.isGM) osd.dataset.tooltip = tr("dark-explorers.UI.ClicGrabarPausar");
   };
   pintar();
   clearInterval(osdTimer);
@@ -212,14 +213,14 @@ export function renderOSD() {
 export async function drenaje() {
   if (!game.user.isGM || !opt("herramientasProductor")) return;
   const data = await formDialog({
-    title: "Pérdida colectiva de Estabilidad Mental",
+    title: tr("dark-explorers.UI.PerdidaColectivaDeEstabilidadMental"),
     content: `<div class="detv-form">
-      <div class="form-group"><label>EM que se pierde</label><input type="number" name="n" value="1" min="1"></div>
-      <div class="form-group"><label>Afecta a</label><select name="quien">
-        <option value="escena">Investigadores en la escena</option>
-        <option value="seleccion">Tokens seleccionados</option>
-        <option value="todos">Todos los investigadores</option></select></div>
-      <div class="form-group stacked"><label>Motivo</label><input type="text" name="motivo" placeholder="Tiempo en la zona de influencia, una aparición…"></div></div>`,
+      <div class="form-group"><label>${tr("dark-explorers.UI.EmQueSePierde")}</label><input type="number" name="n" value="1" min="1"></div>
+      <div class="form-group"><label>${tr("dark-explorers.UI.AfectaA")}</label><select name="quien">
+        <option value="escena">${tr("dark-explorers.UI.InvestigadoresEnLaEscena")}</option>
+        <option value="seleccion">${tr("dark-explorers.UI.TokensSeleccionados")}</option>
+        <option value="todos">${tr("dark-explorers.UI.TodosLosInvestigadores")}</option></select></div>
+      <div class="form-group stacked"><label>${tr("dark-explorers.UI.Motivo")}</label><input type="text" name="motivo" placeholder="${tr("dark-explorers.UI.TiempoEnLaZonaDeInfluencia")}"></div></div>`,
     ok: "Aplicar", icon: "fa-solid fa-brain"
   });
   if (!data) return;
@@ -229,18 +230,18 @@ export async function drenaje() {
   else if (data.quien === "seleccion") actores = canvas?.tokens?.controlled?.map(t => t.actor) ?? [];
   else actores = game.actors.filter(a => a.type === "investigador");
   actores = [...new Set(actores.filter(a => a?.type === "investigador" && !a.system.estado.muerto))];
-  if (!actores.length) return ui.notifications.warn("No hay investigadores a los que aplicar la pérdida.");
+  if (!actores.length) return ui.notifications.warn(tr("dark-explorers.UI.NoHayInvestigadoresALosQue"));
   const filas = [];
   for (const a of actores) {
     const antes = a.system.em.value;
     const despues = Math.max(0, antes - n);
     await a.update({ "system.em.value": despues }, { detvSilencio: true });
-    filas.push(`<li><b>${esc(a.name)}</b>: ${antes} → ${despues}${despues === 0 && antes > 0 ? " <b class='rojo'>¡PÁNICO!</b>" : ""}</li>`);
+    filas.push(`<li><b>${esc(a.name)}</b>: ${antes} → ${despues}${despues === 0 && antes > 0 ? ` <b class='rojo'>${tr("dark-explorers.UI.Panico3")}</b>` : ""}</li>`);
     if (despues === 0 && antes > 0) await a._avisoEM(antes, 0);
   }
   await ChatMessage.create({
-    speaker: { alias: "La casa" },
-    content: `<div class="detv-card detv-estado est-em"><header class="dc-head"><div><h4>${esc(data.motivo || "Algo os eriza la piel…")}</h4><span class="dc-meta">Pérdida colectiva · −${n} EM</span></div></header><ul class="detv-lista">${filas.join("")}</ul></div>`
+    speaker: { alias: tr("dark-explorers.UI.LaCasa") },
+    content: `<div class="detv-card detv-estado est-em"><header class="dc-head"><div><h4>${esc(data.motivo || tr("dark-explorers.UI.AlgoOsErizaLaPiel"))}</h4><span class="dc-meta">${tr("dark-explorers.UI.PerdidaColectivaNEm", { n })}</span></div></header><ul class="detv-lista">${filas.join("")}</ul></div>`
   });
 }
 
@@ -250,12 +251,12 @@ export async function drenaje() {
 
 export async function eventoAleatorio() {
   if (!game.user.isGM) return;
-  if (!opt("eventosParanormales")) return ui.notifications.info("Los eventos paranormales están desactivados en «Reglas opcionales y extras».");
+  if (!opt("eventosParanormales")) return ui.notifications.info(tr("dark-explorers.UI.LosEventosParanormalesEstanDesactivadosE"));
   const r = await new Roll("1d12").evaluate();
   const texto = EVENTOS[r.total - 1];
   return ChatMessage.create({
-    whisper: gmIds(), rolls: [r], speaker: { alias: "Evento paranormal" }, sound: CONFIG.sounds.dice,
-    content: `<div class="detv-card detv-evento"><header class="dc-head"><div><h4>Evento paranormal</h4><span class="dc-meta">Solo productor · 1d12 = ${r.total}</span></div></header><p class="dc-texto">${esc(texto)}</p></div>`
+    whisper: gmIds(), rolls: [r], speaker: { alias: tr("dark-explorers.UI.EventoParanormal") }, sound: CONFIG.sounds.dice,
+    content: `<div class="detv-card detv-evento"><header class="dc-head"><div><h4>${tr("dark-explorers.UI.EventoParanormal")}</h4><span class="dc-meta">${tr("dark-explorers.UI.SoloProductor1d12Total", { total: r.total })}</span></div></header><p class="dc-texto">${esc(texto)}</p></div>`
   });
 }
 
@@ -274,12 +275,12 @@ export function iniciarRecordatorios() {
     if (tramo <= _ultimoTramo) return;
     _ultimoTramo = tramo;
     await ChatMessage.create({
-      whisper: gmIds(), speaker: { alias: "Recordatorio del productor" },
+      whisper: gmIds(), speaker: { alias: tr("dark-explorers.UI.RecordatorioDelProductor") },
       flags: { [SYSTEM_ID]: { card: "recordatorio", usado: {} } },
-      content: `<div class="detv-card detv-recordatorio"><header class="dc-head"><div><h4>El ente se vuelve más activo</h4><span class="dc-meta">REC · ${tramo * min} min de grabación</span></div></header>
-        <p class="dc-texto">Cuanto más tiempo pasan en su zona, más interactúan y menos EM tienen, más activo debe estar el ente.</p>
-        <footer class="dc-btns"><button type="button" data-gm-only data-detv-action="rec-actividad"><i class="fa-solid fa-arrow-up"></i> +1 actividad</button>
-        ${opt("herramientasProductor") ? `<button type="button" data-gm-only data-detv-action="rec-drenaje"><i class="fa-solid fa-brain"></i> −EM colectiva</button>` : ""}</footer></div>`
+      content: `<div class="detv-card detv-recordatorio"><header class="dc-head"><div><h4>${tr("dark-explorers.UI.ElEnteSeVuelveMasActivo")}</h4><span class="dc-meta">${tr("dark-explorers.UI.RecMinMinDeGrabacion", { min: tramo * min })}</span></div></header>
+        <p class="dc-texto">${tr("dark-explorers.UI.CuantoMasTiempoPasanEnSu")}</p>
+        <footer class="dc-btns"><button type="button" data-gm-only data-detv-action="rec-actividad"><i class="fa-solid fa-arrow-up"></i> ${tr("dark-explorers.UI.N1Actividad")}</button>
+        ${opt("herramientasProductor") ? `<button type="button" data-gm-only data-detv-action="rec-drenaje"><i class="fa-solid fa-brain"></i> ${tr("dark-explorers.UI.EmColectiva")}</button>` : ""}</footer></div>`
     });
   }, 20000);
 }

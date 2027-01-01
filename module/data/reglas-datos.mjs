@@ -1,3 +1,4 @@
+import { registraDatos } from "../i18n.mjs";
 /**
  * Opciones del menú «Reglas opcionales y extras» (compartido con el generador de compendios).
  * origen: manual | adicional | ambientacion
@@ -54,3 +55,4 @@ export const REGLAS = [
   }
 ];
 
+registraDatos({ REGLAS });

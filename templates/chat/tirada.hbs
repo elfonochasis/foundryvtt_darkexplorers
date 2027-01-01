@@ -5,9 +5,9 @@
       <h4>{{label}}</h4>
       <span class="dc-sub">
         {{#if atributo}}{{atributo.abbr}} {{atributo.mod}} ({{atributo.nivel}}){{/if}}
-        {{#if enfrentada}} · Enfrentada{{/if}}
-        {{#if (detvEq modo "ventaja")}} · Ventaja{{/if}}{{#if (detvEq modo "desventaja")}} · Desventaja{{/if}}
-        {{#if bonus}} · Bono {{bonus}}{{/if}}{{#if repeticion}} · Repetición (1 PdE){{/if}}
+        {{#if enfrentada}} {{localize "dark-explorers.UI.Enfrentada"}}{{/if}}
+        {{#if (detvEq modo "ventaja")}} {{localize "dark-explorers.UI.Ventaja"}}{{/if}}{{#if (detvEq modo "desventaja")}} {{localize "dark-explorers.UI.Desventaja"}}{{/if}}
+        {{#if bonus}} {{localize "dark-explorers.UI.BonoBonus" bonus=bonus}}{{/if}}{{#if repeticion}} {{localize "dark-explorers.UI.Repeticion1Pde"}}{{/if}}
       </span>
     </div>
     {{#if gadget}}<img class="dc-gadget" src="{{gadget.img}}" alt="" data-tooltip="{{gadget.name}}">{{/if}}
@@ -20,9 +20,9 @@
 
   {{#if emf}}
   <div class="dc-emf {{#if emf.valida}}valida{{/if}}">
-    <span class="emf-label">EMF</span>
+    <span class="emf-label">{{localize "dark-explorers.UI.Emf"}}</span>
     {{#each emf.leds}}<span class="emf-led l{{n}} {{#if on}}on{{/if}}">{{n}}</span>{{/each}}
-    <span class="emf-txt">{{#if emf.valida}}¡Lectura {{emf.nivel}}! Prueba válida{{else}}Nivel {{emf.nivel}}{{/if}}</span>
+    <span class="emf-txt">{{#if emf.valida}}{{localize "dark-explorers.UI.LecturaNivelPruebaValida" nivel=emf.nivel}}{{else}}{{localize "dark-explorers.UI.NivelNivel" nivel=emf.nivel}}{{/if}}</span>
   </div>
   {{/if}}
 
@@ -30,15 +30,15 @@
   <div class="dc-stamp {{res.css}}">{{res.label}}</div>
   <p class="dc-texto">{{res.texto}}</p>
   {{else}}
-  <p class="dc-texto">Tirada enfrentada: gana la puntuación más alta.{{#if (detvEq resultado "pifia")}} <b>Pifia natural.</b>{{/if}}{{#if (detvEq resultado "critico")}} <b>Crítico natural.</b>{{/if}}</p>
+  <p class="dc-texto">{{localize "dark-explorers.UI.TiradaEnfrentadaGanaLaPuntuacionMas"}}{{#if (detvEq resultado "pifia")}} <b>{{localize "dark-explorers.UI.PifiaNatural"}}</b>{{/if}}{{#if (detvEq resultado "critico")}} <b>{{localize "dark-explorers.UI.CriticoNatural"}}</b>{{/if}}</p>
   {{/unless}}
-  {{#if gadget.averiado}}<p class="dc-aviso"><i class="fa-solid fa-triangle-exclamation"></i> El gadget está averiado.</p>{{/if}}
+  {{#if gadget.averiado}}<p class="dc-aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "dark-explorers.UI.ElGadgetEstaAveriado"}}</p>{{/if}}
 
   {{#if lectura}}{{> "systems/dark-explorers/templates/chat/lectura.hbs"}}{{/if}}
 
   <footer class="dc-btns">
-    {{#if esExito}}<button type="button" data-gm-only data-detv-action="pde-grupo" data-tooltip="El éxito da un PdE al grupo"><i class="fa-solid fa-snowflake"></i> PdE → grupo</button>
-    {{else}}<button type="button" data-gm-only data-detv-action="pde-productor" data-tooltip="El fracaso devuelve un PdE al productor"><i class="fa-solid fa-snowflake"></i> PdE → productor</button>{{/if}}
-    {{#if puedeRepetir}}<button type="button" data-owner-only data-detv-action="repetir"><i class="fa-solid fa-rotate"></i> Repetir (1 PdE)</button>{{/if}}
+    {{#if esExito}}<button type="button" data-gm-only data-detv-action="pde-grupo" data-tooltip="{{localize "dark-explorers.UI.ElExitoDaUnPdeAl"}}"><i class="fa-solid fa-snowflake"></i> {{localize "dark-explorers.UI.PdeGrupo"}}</button>
+    {{else}}<button type="button" data-gm-only data-detv-action="pde-productor" data-tooltip="{{localize "dark-explorers.UI.ElFracasoDevuelveUnPdeAl"}}"><i class="fa-solid fa-snowflake"></i> {{localize "dark-explorers.UI.PdeProductor"}}</button>{{/if}}
+    {{#if puedeRepetir}}<button type="button" data-owner-only data-detv-action="repetir"><i class="fa-solid fa-rotate"></i> {{localize "dark-explorers.UI.Repetir1Pde"}}</button>{{/if}}
   </footer>
 </div>
