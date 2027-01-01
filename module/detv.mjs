@@ -156,7 +156,7 @@ function registrarHelpers() {
   H.registerHelper("detvSigned", n => (Number(n) >= 0 ? `+${Number(n)}` : `${Number(n)}`));
   H.registerHelper("detvIcon", n => `${SYSTEM_PATH}/icons/ui/${n}.svg`);
   H.registerHelper("detvDie", n => `${SYSTEM_PATH}/icons/ui/d${n}.svg`);
-  H.registerHelper("detvRange", n => Array.from({ length: Number(n) || 0 }, (_, i) => i + 1));
+  H.registerHelper("detvRange", n => Array.from({ length: Math.min(200, Number(n) || 0) }, (_, i) => i + 1));
   H.registerHelper("detvUpper", s => String(s ?? "").toUpperCase());
 }
 

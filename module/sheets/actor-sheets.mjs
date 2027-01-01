@@ -184,7 +184,7 @@ export class InvestigadorSheet extends DetvActorSheet {
     ctx.atributos = Object.entries(DETV.atributos).map(([k, v]) => ({
       key: k, ...v, valor: s.atributos[k], signo: signed(s.atributos[k]), nivel: DETV.nivelAtributo[String(s.atributos[k])]
     }));
-    const seg = (r, tipo) => Array.from({ length: r.max }, (_, i) => {
+    const seg = (r, tipo) => Array.from({ length: Math.min(200, r.max) }, (_, i) => {
       const on = i < r.value;
       const ratio = r.value / r.max;
       return { n: i + 1, on, tono: tipo === "em" ? (ratio > .67 ? "verde" : ratio > .34 ? "ambar" : "rojo") : "rojo" };

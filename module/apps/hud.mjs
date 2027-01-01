@@ -14,7 +14,7 @@ let el = null;
 export async function renderHUD() {
   if (!setting("mostrarHUD")) { el?.remove(); el = null; return; }
   const p = pde.pool();
-  const tokens = (n, cls) => Array.from({ length: Math.max(0, n) }, () => ({ cls }));
+  const tokens = (n, cls) => Array.from({ length: Math.min(200, Math.max(0, n)) }, () => ({ cls }));
   const data = {
     isGM: game.user.isGM,
     p,
