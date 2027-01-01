@@ -9,6 +9,7 @@ import * as fx from "../fx.mjs";
 import * as mesa from "../mesa.mjs";
 import { t as tr, registraDatos } from "../i18n.mjs";
 
+import { delFormulario, listaViva } from "../guardado.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -19,6 +20,8 @@ const T = p => `${SYSTEM_PATH}/templates/actor/${p}`;
 /* ============================================================ */
 
 class DetvActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
 
   static DEFAULT_OPTIONS = {
     classes: ["detv", "sheet", "actor"],
@@ -514,11 +517,11 @@ export class CanalSheet extends DetvActorSheet {
   }
   static #publicar() { return publicarEpisodio(this.document); }
   static #nuevaMeta() {
-    const metas = [...this.document.system.toObject().metas, { subs: 350, texto: tr("dark-explorers.UI.ColaboracionConOtroCanal"), alcanzada: false }];
+    const metas = [...listaViva(this, "system.metas"), { subs: 350, texto: tr("dark-explorers.UI.ColaboracionConOtroCanal"), alcanzada: false }];
     return this.document.update({ "system.metas": metas });
   }
   static #borrarMeta(event, target) {
-    const metas = this.document.system.toObject().metas;
+    const metas = listaViva(this, "system.metas");
     metas.splice(Number(target.dataset.index), 1);
     return this.document.update({ "system.metas": metas });
   }

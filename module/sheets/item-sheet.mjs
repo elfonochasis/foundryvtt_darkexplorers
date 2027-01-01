@@ -5,6 +5,7 @@ import { DETV, SYSTEM_PATH } from "../config.mjs";
 import { enrich } from "../util.mjs";
 import { t } from "../i18n.mjs";
 
+import { delFormulario } from "../guardado.mjs";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
@@ -56,7 +57,8 @@ export class DetvItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   }
 
   _processFormData(event, form, formData) {
-    const data = super._processFormData(event, form, formData);
+    // Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar.
+    const data = delFormulario(this, super._processFormData(event, form, formData));
     for (const k of ["positivos", "negativos"]) {
       if (typeof data[`${k}Texto`] === "string") {
         data.system ??= {};
