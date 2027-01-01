@@ -1,9 +1,9 @@
 <div class="detv-card detv-consumible">
   <header class="dc-head">
     <img src="{{item.img}}" alt="">
-    <div><h4>{{item.name}}</h4>{{#if actor}}<span class="dc-meta">Lo usa {{actor.name}}</span>{{/if}}</div>
+    <div><h4>{{item.name}}</h4>{{#if actor}}<span class="dc-meta">{{localize "dark-explorers.UI.LoUsaName" name=actor.name}}</span>{{/if}}</div>
   </header>
   {{#if efecto}}<p class="dc-texto">{{efecto}}</p>{{/if}}
   {{#if extra}}<p class="dc-detalle">{{{extra}}}</p>{{/if}}
-  {{#if usos}}<p class="detv-hint">Usos restantes: {{usos}}</p>{{/if}}
+  {{#if usos}}<p class="detv-hint">{{localize "dark-explorers.UI.UsosRestantesUsos" usos=usos}}</p>{{/if}}
 </div>

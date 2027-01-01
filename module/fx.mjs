@@ -4,6 +4,7 @@
  */
 import { SOCKET } from "./config.mjs";
 import { setting, audioCtx, volume, opt } from "./util.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 export const EFECTOS = {
   parpadeo: { label: "Parpadeo de luces", icon: "fa-solid fa-lightbulb", dur: 2600 },
@@ -22,9 +23,9 @@ export const EFECTOS = {
  * @param {boolean} [opts.silencioso] no avisar si los efectos están desactivados
  */
 export function emitir(tipo, { users = null, silencioso = false } = {}) {
-  if (!game.user.isGM) return ui.notifications.warn("Solo el productor puede lanzar efectos ambientales.");
+  if (!game.user.isGM) return ui.notifications.warn(tr("dark-explorers.UI.SoloElProductorPuedeLanzarEfectos"));
   if (!opt("efectosAmbientales")) {
-    if (!silencioso) ui.notifications.info("Los efectos ambientales están desactivados en «Reglas opcionales y extras».");
+    if (!silencioso) ui.notifications.info(tr("dark-explorers.UI.LosEfectosAmbientalesEstanDesactivadosEn"));
     return;
   }
   game.socket.emit(SOCKET, { type: "fx", tipo, users });
@@ -166,3 +167,5 @@ export function sonar(tipo) {
     }
   }
 }
+
+registraDatos({ EFECTOS });

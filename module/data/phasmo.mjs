@@ -1,3 +1,4 @@
+import { registraDatos } from "../i18n.mjs";
 // Entes inspirados en Phasmophobia (Kinetic Games), adaptados a las reglas de DETV.
 // Claves de prueba: emf5, tci (spirit box), marcas (UV), orbes, escritura, temperatura, dots.
 // Textos propios: resumen de comportamiento adaptado a una partida de rol, no copia del juego.
@@ -318,3 +319,5 @@ export const BESTIARIO_PHASMO = {
   "El Inquilino de la 4B": "raiju",
   "La Novia del Pantano": "fantasma"
 };
+
+registraDatos({ PHASMO, PRUEBAS_EXTRA, GADGETS_EXTRA, EVENTOS, CARACTERISTICAS_BASE });

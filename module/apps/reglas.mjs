@@ -7,6 +7,7 @@ import { abrirGuia } from "../util.mjs";
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 import { REGLAS } from "../data/reglas-datos.mjs";
+import { t } from "../i18n.mjs";
 
 export { REGLAS };
 
@@ -20,8 +21,8 @@ export function registrarReglas(onChange = {}) {
     });
   }
   game.settings.registerMenu(SYSTEM_ID, "reglasMenu", {
-    name: "Reglas opcionales y extras", label: "Configurar reglas y extras", icon: "fa-solid fa-sliders",
-    hint: "Todo lo que no es del manual base se activa o desactiva aquí.",
+    name: t("dark-explorers.UI.ReglasOpcionalesYExtras"), label: t("dark-explorers.UI.ConfigurarReglasYExtras"), icon: "fa-solid fa-sliders",
+    hint: t("dark-explorers.UI.TodoLoQueNoEsDel"),
     type: ReglasConfig, restricted: true
   });
 }
@@ -29,10 +30,10 @@ export function registrarReglas(onChange = {}) {
 export class ReglasConfig extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "detv-reglas", tag: "form", classes: ["detv", "detv-reglas"],
-    window: { title: "Reglas opcionales y extras", icon: "fa-solid fa-sliders", resizable: true },
+    window: { title: "dark-explorers.UI.ReglasOpcionalesYExtras", icon: "fa-solid fa-sliders", resizable: true },
     position: { width: 620, height: 720 },
     form: { handler: ReglasConfig.#guardar, closeOnSubmit: true },
-    actions: { guia: () => abrirGuia("Reglas opcionales y extras") }
+    actions: { guia: () => abrirGuia(t("dark-explorers.UI.ReglasOpcionalesYExtras")) }
   };
   static PARTS = { form: { template: `${SYSTEM_PATH}/templates/apps/reglas.hbs`, scrollable: [".reglas-scroll"] } };
 
@@ -57,6 +58,6 @@ export class ReglasConfig extends HandlebarsApplicationMixin(ApplicationV2) {
       else v = String(v ?? "").trim();
       if (v !== game.settings.get(SYSTEM_ID, o.key)) await game.settings.set(SYSTEM_ID, o.key, v);
     }
-    ui.notifications.info("Reglas y extras actualizados.");
+    ui.notifications.info(t("dark-explorers.UI.ReglasYExtrasActualizados"));
   }
 }

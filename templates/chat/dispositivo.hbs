@@ -3,8 +3,8 @@
     {{#if actor}}<img src="{{actor.img}}" alt="">{{/if}}
     <div>
       <h4>{{label}}</h4>
-      {{#if porProductor}}<span class="dc-meta">Lectura provocada por el productor</span>{{/if}}
-      {{#if gadget.averiado}}<span class="dc-sub"><i class="fa-solid fa-triangle-exclamation"></i> Averiado</span>{{/if}}
+      {{#if porProductor}}<span class="dc-meta">{{localize "dark-explorers.UI.LecturaProvocadaPorElProductor"}}</span>{{/if}}
+      {{#if gadget.averiado}}<span class="dc-sub"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "dark-explorers.UI.Averiado"}}</span>{{/if}}
     </div>
     <img class="dc-gadget" src="{{gadget.img}}" alt="" data-tooltip="{{gadget.name}}">
   </header>

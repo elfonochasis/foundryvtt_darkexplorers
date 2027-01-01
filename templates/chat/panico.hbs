@@ -1,10 +1,10 @@
 <div class="detv-card detv-panico">
   <header class="dc-head">
     <img src="{{actor.img}}" alt="">
-    <div><h4>{{def.label}}</h4><span class="dc-meta">Pánico · 1d6 = {{n}}</span></div>
+    <div><h4>{{def.label}}</h4><span class="dc-meta">{{localize "dark-explorers.UI.Panico1d6N" n=n}}</span></div>
     <img class="dc-die" src="{{detvDie n}}" alt="{{n}}">
   </header>
   <p class="dc-texto">{{def.texto}}</p>
   {{#if detalle}}<p class="dc-detalle">{{{detalle}}}</p>{{/if}}
-  <p class="detv-hint">Pasado el pánico recobra la calma: EM {{em}}.</p>
+  <p class="detv-hint">{{localize "dark-explorers.UI.PasadoElPanicoRecobraLaCalma" em=em}}</p>
 </div>

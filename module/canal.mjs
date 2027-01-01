@@ -3,6 +3,7 @@
  */
 import { DETV, SYSTEM_ID } from "./config.mjs";
 import { render, setting, formDialog, esc, opt, modoPhasmo } from "./util.mjs";
+import { t, registraDatos } from "./i18n.mjs";
 
 export function canalActivo() {
   const id = setting("canalActivo");
@@ -18,33 +19,32 @@ export function limitesGadgets() {
 
 /** Publica un episodio: calcula suscriptores a partir de las pruebas del fantasma. */
 export async function publicarEpisodio(canal = null) {
-  if (!game.user.isGM) return ui.notifications.warn("Solo el productor puede publicar episodios.");
+  if (!game.user.isGM) return ui.notifications.warn(t("dark-explorers.UI.SoloElProductorPuedePublicarEpisodios"));
   canal ??= canalActivo();
-  if (!canal) return ui.notifications.warn("Crea primero un actor de tipo Canal.");
+  if (!canal) return ui.notifications.warn(t("dark-explorers.UI.CreaPrimeroUnActorDeTipo"));
   const fantasmas = game.actors.filter(a => a.type === "fantasma");
   const tipos = Object.entries(DETV.tiposEpisodio).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   const opts = fantasmas.map(f => {
     const r = f.system.recuento;
-    return `<option value="${f.id}">${esc(f.name)} — ${r.circ} circ. / ${r.conc} concl.${f.system.fraude ? " (fraude)" : ""}</option>`;
+    return `<option value="${f.id}">${t("dark-explorers.UI.NameCircCircConcConclP", { name: esc(f.name), circ: r.circ, conc: r.conc, p: f.system.fraude ? " (fraude)" : "" })}</option>`;
   }).join("");
   const n = canal.system.episodios.length + 1;
   const hipos = Object.values(DETV.phasmo).sort((a, b) => a.name.localeCompare(b.name)).map(g =>
     `<option value="${g.key}" ${canal.system.hipotesis === g.key ? "selected" : ""}>${esc(g.name)}</option>`).join("");
   const data = await formDialog({
-    title: `Publicar episodio en «${canal.name}»`,
+    title: t("dark-explorers.UI.PublicarEpisodioEnName", { name: canal.name }),
     width: 480,
     content: `<div class="detv-form">
-      <div class="form-group"><label>Título</label><input type="text" name="titulo" value="Episodio ${n}"></div>
-      <div class="form-group"><label>Tipo</label><select name="tipo">${tipos}</select></div>
-      <div class="form-group"><label>Caso / fantasma</label><select name="fantasma"><option value="">— Sin fantasma (manual) —</option>${opts}</select></div>
-      <div class="form-group"><label>Pruebas circunstanciales extra</label><input type="number" name="circ" value="0" min="0"></div>
-      <div class="form-group"><label>Pruebas concluyentes extra</label><input type="number" name="conc" value="0" min="0"></div>
-      <div class="form-group"><label>Suscriptores extra (espectacularidad)</label><input type="number" name="extra" value="0" step="10"></div>
-      ${modoPhasmo() ? `<div class="form-group"><label>Hipótesis del grupo</label><select name="hipotesis"><option value="">— Sin identificar —</option>${hipos}</select></div>` : ""}
-      <div class="form-group"><label>Censurado por la plataforma</label><input type="checkbox" name="censurado"></div>
-      <p class="hint">Circunstancial: ${setting("subsCircunstancial")} subs · Concluyente: ${setting("subsConcluyente")} subs.
-        Un accidente grave (demasiada sangre, una muerte…) impide publicar el episodio: márcalo como censurado.</p>
-      <div class="form-group stacked"><label>Notas</label><input type="text" name="notas"></div></div>`,
+      <div class="form-group"><label>${t("dark-explorers.UI.Titulo")}</label><input type="text" name="titulo" value="Episodio ${n}"></div>
+      <div class="form-group"><label>${t("dark-explorers.UI.Tipo")}</label><select name="tipo">${tipos}</select></div>
+      <div class="form-group"><label>${t("dark-explorers.UI.CasoFantasma")}</label><select name="fantasma"><option value="">${t("dark-explorers.UI.SinFantasmaManual")}</option>${opts}</select></div>
+      <div class="form-group"><label>${t("dark-explorers.UI.PruebasCircunstancialesExtra")}</label><input type="number" name="circ" value="0" min="0"></div>
+      <div class="form-group"><label>${t("dark-explorers.UI.PruebasConcluyentesExtra")}</label><input type="number" name="conc" value="0" min="0"></div>
+      <div class="form-group"><label>${t("dark-explorers.UI.SuscriptoresExtraEspectacularidad")}</label><input type="number" name="extra" value="0" step="10"></div>
+      ${modoPhasmo() ? `<div class="form-group"><label>${t("dark-explorers.UI.HipotesisDelGrupo")}</label><select name="hipotesis"><option value="">${t("dark-explorers.UI.SinIdentificar")}</option>${hipos}</select></div>` : ""}
+      <div class="form-group"><label>${t("dark-explorers.UI.CensuradoPorLaPlataforma")}</label><input type="checkbox" name="censurado"></div>
+      <p class="hint">${t("dark-explorers.UI.CircunstancialPSubsConcluyenteP2Subs", { p: setting("subsCircunstancial"), p2: setting("subsConcluyente") })}</p>
+      <div class="form-group stacked"><label>${t("dark-explorers.UI.Notas")}</label><input type="text" name="notas"></div></div>`,
     ok: "Publicar", icon: "fa-solid fa-upload"
   });
   if (!data) return;
@@ -84,7 +84,7 @@ export async function publicarEpisodio(canal = null) {
     subida: nivelDespues !== nivelAntes ? DETV.nivelesCanal[nivelDespues] : null, nivelKey: nivelDespues, nuevasMetas,
     identificacion: data.hipotesis && tipoReal ? { acierto, hipotesis: DETV.phasmo[data.hipotesis]?.name, real: DETV.phasmo[tipoReal]?.name, bonus: setting("subsIdentificacion") } : null
   });
-  await ChatMessage.create({ content, speaker: { alias: `YouVideo · ${canal.name}` } });
+  await ChatMessage.create({ content, speaker: { alias: t("dark-explorers.UI.YouvideoName", { name: canal.name }) } });
   if (nivelDespues !== nivelAntes) game.detv.fx.emitir("emf");
 }
 
@@ -116,7 +116,7 @@ export async function generarCaso({ whisper = true } = {}) {
   const res = roll.dice[0].results.map(r => r.result);
   const filas = Object.entries(GENERADOR).map(([k, def], i) => ({ label: def.label, n: res[i], valor: def.valores[res[i] - 1] }));
   const content = await render("chat/caso.hbs", { filas });
-  const msg = { content, rolls: [roll], speaker: { alias: "Generador de casos" }, sound: CONFIG.sounds.dice };
+  const msg = { content, rolls: [roll], speaker: { alias: t("dark-explorers.UI.GeneradorDeCasos") }, sound: CONFIG.sounds.dice };
   if (whisper && game.user.isGM) msg.whisper = game.users.filter(u => u.isGM).map(u => u.id);
   return ChatMessage.create(msg);
 }
@@ -131,15 +131,15 @@ export async function generarFantasma() {
     const actor = await Actor.create({ name: g.name, type: "fantasma" });
     await actor.aplicarPlantilla(g.key);
     await ChatMessage.create({
-      whisper: game.users.filter(u => u.isGM).map(u => u.id), rolls: [r], speaker: { alias: "Generador de fantasmas" },
-      content: `<div class="detv-card detv-mini"><b>Nuevo ente (modo Phasmophobia):</b> ${esc(g.name)} (1d${lista.length} = ${r.total}). Elige su zona de influencia y su trasfondo.</div>`
+      whisper: game.users.filter(u => u.isGM).map(u => u.id), rolls: [r], speaker: { alias: t("dark-explorers.UI.GeneradorDeFantasmas") },
+      content: `<div class="detv-card detv-mini"><b>${t("dark-explorers.UI.NuevoEnteModoPhasmophobia")}</b> ${t("dark-explorers.UI.Name1dLengthTotalEligeSu", { name: esc(g.name), length: lista.length, total: r.total })}</div>`
     });
     actor.sheet.render({ force: true });
     return actor;
   }
   const pc = game.packs.get(`${SYSTEM_ID}.caracteristicas`);
   const pp = game.packs.get(`${SYSTEM_ID}.pruebas`);
-  if (!pc || !pp) return ui.notifications.error("No se encuentran los compendios del sistema.");
+  if (!pc || !pp) return ui.notifications.error(t("dark-explorers.UI.NoSeEncuentranLosCompendiosDel"));
   const [cars, prs] = await Promise.all([pc.getDocuments(), pp.getDocuments()]);
   const pick = async (lista, n) => {
     const out = [];
@@ -156,15 +156,17 @@ export async function generarFantasma() {
   const c = await pick(cars, 3);
   const p = await pick(prs, 3);
   const actor = await Actor.create({
-    name: "Ente sin identificar", type: "fantasma",
+    name: t("dark-explorers.UI.EnteSinIdentificar"), type: "fantasma",
     items: [...c.out, ...p.out].map(i => i.toObject())
   });
   await ChatMessage.create({
     whisper: game.users.filter(u => u.isGM).map(u => u.id),
-    speaker: { alias: "Generador de fantasmas" },
-    content: `<div class="detv-card detv-mini"><b>Nuevo fantasma creado</b><br>Características (1d12: ${c.tiradas.join(", ")}): ${c.out.map(i => i.name).join(", ")}<br>
-      Pruebas (1d12: ${p.tiradas.join(", ")}): ${p.out.map(i => i.name).join(", ")}<br>No olvides elegir su zona de influencia y su trasfondo.</div>`
+    speaker: { alias: t("dark-explorers.UI.GeneradorDeFantasmas") },
+    content: `<div class="detv-card detv-mini"><b>${t("dark-explorers.UI.NuevoFantasmaCreado")}</b><br>${t("dark-explorers.UI.Caracteristicas1d12PP2", { p: c.tiradas.join(", "), p2: c.out.map(i => i.name).join(", ") })}<br>
+      ${t("dark-explorers.UI.Pruebas1d12PP2", { p: p.tiradas.join(", "), p2: p.out.map(i => i.name).join(", ") })}<br>${t("dark-explorers.UI.NoOlvidesElegirSuZonaDe")}</div>`
   });
   actor.sheet.render({ force: true });
   return actor;
 }
+
+registraDatos({ GENERADOR });

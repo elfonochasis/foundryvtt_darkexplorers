@@ -5,6 +5,7 @@ import { SYSTEM_ID, SOCKET } from "./config.mjs";
 import { formDialog, esc, opt, pruebaActiva, gmIds, abrirGuia } from "./util.mjs";
 import { tirada } from "./dice.mjs";
 import * as pde from "./pde.mjs";
+import { t as tr } from "./i18n.mjs";
 
 export function onRenderChatMessage(message, html) {
   const flags = message.flags?.[SYSTEM_ID];
@@ -49,7 +50,7 @@ function pintarLectura(html, l) {
       box.querySelectorAll(".emf-led").forEach((led, i) => led.classList.toggle("on", i < v));
       box.querySelector(".dc-emf")?.classList.toggle("valida", v >= 4);
       const e = box.querySelector(".emf-txt");
-      if (e) e.textContent = v >= 4 ? `¡Lectura ${v}!` : v ? `Nivel ${v}` : "Sin lectura";
+      if (e) e.textContent = v >= 4 ? tr("dark-explorers.UI.LecturaV", { v }) : v ? tr("dark-explorers.UI.NivelV", { v }) : tr("dark-explorers.UI.SinLectura");
       break;
     }
     case "binario":
@@ -77,20 +78,20 @@ async function fijarLectura(message, datos, efecto = null) {
 /** Diálogo para marcar una prueba del ente como obtenida a partir de una lectura. */
 async function registrarPrueba(message) {
   const fantasmas = game.actors.filter(a => a.type === "fantasma");
-  if (!fantasmas.length) return ui.notifications.warn("No hay fantasmas en el mundo.");
+  if (!fantasmas.length) return ui.notifications.warn(tr("dark-explorers.UI.NoHayFantasmasEnElMundo"));
   const enEscena = canvas?.scene?.tokens?.find(t => t.actor?.type === "fantasma")?.actor;
   const opciones = fantasmas.flatMap(f => f.items.filter(i => i.type === "prueba" && pruebaActiva(i)).map(i =>
     `<option value="${f.id}.${i.id}" ${f === enEscena && !i.system.obtenida ? "selected" : ""}>${esc(f.name)} · ${esc(i.name)}${i.system.obtenida ? " (ya obtenida)" : ""}</option>`)).join("");
-  if (!opciones) return ui.notifications.warn("Los fantasmas no tienen pruebas activas con las reglas actuales.");
+  if (!opciones) return ui.notifications.warn(tr("dark-explorers.UI.LosFantasmasNoTienenPruebasActivas"));
   const pool = pde.pool();
   const data = await formDialog({
-    title: "Registrar prueba",
+    title: tr("dark-explorers.UI.RegistrarPrueba"),
     content: `<div class="detv-form">
-      <div class="form-group"><label>Prueba</label><select name="ref">${opciones}</select></div>
-      <div class="form-group"><label>Cuenta como</label><select name="nivel"><option value="">Su tipo</option><option value="circunstancial">Circunstancial</option><option value="concluyente">Concluyente</option></select></div>
-      <div class="form-group"><label>PdE al grupo</label><input type="checkbox" name="pde" ${pool.productor > 0 ? "checked" : "disabled"}></div>
-      <div class="form-group"><label>Marcar en el diario</label><input type="checkbox" name="diario"></div>
-      <p class="hint">Encontrar una prueba es un éxito: según el manual, un PdE puede pasar al grupo.</p></div>`,
+      <div class="form-group"><label>${tr("dark-explorers.UI.Prueba")}</label><select name="ref">${opciones}</select></div>
+      <div class="form-group"><label>${tr("dark-explorers.UI.CuentaComo")}</label><select name="nivel"><option value="">${tr("dark-explorers.UI.SuTipo")}</option><option value="circunstancial">${tr("dark-explorers.UI.Circunstancial")}</option><option value="concluyente">${tr("dark-explorers.UI.Concluyente")}</option></select></div>
+      <div class="form-group"><label>${tr("dark-explorers.UI.PdeAlGrupo")}</label><input type="checkbox" name="pde" ${pool.productor > 0 ? "checked" : "disabled"}></div>
+      <div class="form-group"><label>${tr("dark-explorers.UI.MarcarEnElDiario")}</label><input type="checkbox" name="diario"></div>
+      <p class="hint">${tr("dark-explorers.UI.EncontrarUnaPruebaEsUnExito")}</p></div>`,
     ok: "Registrar", icon: "fa-solid fa-file-circle-check"
   });
   if (!data) return;
@@ -102,8 +103,8 @@ async function registrarPrueba(message) {
   if (data.pde) await pde.mover("productor", "grupo", 1);
   if (data.diario && item.system.clave) await game.detv.canal.canalActivo()?.update({ [`system.diario.${item.system.clave}`]: 1 });
   await ChatMessage.create({
-    whisper: gmIds(), speaker: { alias: "Productor" },
-    content: `<div class="detv-card detv-mini"><b>Prueba registrada:</b> ${esc(item.name)} (${nivel}) en ${esc(item.parent.name)}.${data.pde ? " Un PdE pasa al grupo." : ""}</div>`
+    whisper: gmIds(), speaker: { alias: tr("dark-explorers.UI.Productor") },
+    content: `<div class="detv-card detv-mini"><b>${tr("dark-explorers.UI.PruebaRegistrada")}</b> ${tr("dark-explorers.UI.NameNivelEnName2P", { name: esc(item.name), nivel, name2: esc(item.parent.name), p: data.pde ? tr("dark-explorers.UI.UnPdePasaAlGrupo") : "" })}</div>`
   });
 }
 
@@ -121,16 +122,16 @@ async function handle(message, accion, btn) {
     /* ---- Puntos de Escalofrío según el resultado ---- */
     case "pde-grupo":
       if (!game.user.isGM) return;
-      if (pde.pool().productor < 1) return ui.notifications.warn("El productor no tiene PdE que ceder.");
+      if (pde.pool().productor < 1) return ui.notifications.warn(tr("dark-explorers.UI.ElProductorNoTienePdeQue"));
       await pde.mover("productor", "grupo", 1);
-      await pde.anunciar(`El éxito de <b>${esc(actor?.name ?? "el grupo")}</b> hace que un Punto de Escalofrío pase al grupo.`);
+      await pde.anunciar(`${tr("dark-explorers.UI.ElExitoDe")} <b>${esc(actor?.name ?? tr("dark-explorers.UI.ElGrupo"))}</b> ${tr("dark-explorers.UI.HaceQueUnPuntoDeEscalofrio")}`);
       return marcar(message, accion);
 
     case "pde-productor":
       if (!game.user.isGM) return;
-      if (pde.pool().grupo < 1) return ui.notifications.warn("El grupo no tiene PdE.");
+      if (pde.pool().grupo < 1) return ui.notifications.warn(tr("dark-explorers.UI.ElGrupoNoTienePde"));
       await pde.mover("grupo", "productor", 1);
-      await pde.anunciar(`El fracaso de <b>${esc(actor?.name ?? "el grupo")}</b> devuelve un Punto de Escalofrío al productor.`);
+      await pde.anunciar(`${tr("dark-explorers.UI.ElFracasoDe")} <b>${esc(actor?.name ?? tr("dark-explorers.UI.ElGrupo"))}</b> ${tr("dark-explorers.UI.DevuelveUnPuntoDeEscalofrioAl")}`);
       return marcar(message, accion);
 
     /* ---- Repetir tirada gastando un PdE ---- */
@@ -149,7 +150,7 @@ async function handle(message, accion, btn) {
     /* ---- Mitigar daño mental ---- */
     case "mitigar": {
       if (!actor || flags.usado?.mitigar) return;
-      const ok = await pde.gastarGrupo("mitigar", { actor, detalle: `Recupera ${flags.perdida} EM.` });
+      const ok = await pde.gastarGrupo("mitigar", { actor, detalle: tr("dark-explorers.UI.RecuperaPerdidaEm", { perdida: flags.perdida }) });
       if (!ok) return;
       await actor.update({
         "system.em.value": Math.min(actor.system.em.max, actor.system.em.value + flags.perdida),
@@ -177,15 +178,15 @@ async function handle(message, accion, btn) {
     case "lect-nada": {
       if (!game.user.isGM) return;
       const tipo = flags.lectura?.tipo;
-      const textos = { termometro: "Temperatura normal", camara: "Nada fuera de lo normal", texto: "Solo estática…" };
-      return fijarLectura(message, { valor: "nada", texto: textos[tipo] ?? "Sin reacción" });
+      const textos = { termometro: tr("dark-explorers.UI.TemperaturaNormal"), camara: tr("dark-explorers.UI.NadaFueraDeLoNormal"), texto: tr("dark-explorers.UI.SoloEstatica") };
+      return fijarLectura(message, { valor: "nada", texto: textos[tipo] ?? tr("dark-explorers.UI.SinReaccion") });
     }
     case "lect-temp": {
       if (!game.user.isGM) return;
       const data = await formDialog({
-        title: "Lectura del termómetro",
-        content: `<div class="detv-form"><div class="form-group"><label>Temperatura (°C)</label><input type="number" name="t" value="-2" step="0.1" autofocus></div>
-          <p class="hint">Bajo cero cuenta como «descenso pronunciado de temperaturas».</p></div>`,
+        title: tr("dark-explorers.UI.LecturaDelTermometro"),
+        content: `<div class="detv-form"><div class="form-group"><label>${tr("dark-explorers.UI.TemperaturaC")}</label><input type="number" name="t" value="-2" step="0.1" autofocus></div>
+          <p class="hint">${tr("dark-explorers.UI.BajoCeroCuentaComoDescensoPronunciado")}</p></div>`,
         ok: "Mostrar"
       });
       if (!data) return;
@@ -195,10 +196,10 @@ async function handle(message, accion, btn) {
     case "lect-texto": {
       if (!game.user.isGM) return;
       const tipo = flags.lectura?.tipo;
-      const ph = { texto: "«…sal de aquí…», risas, tu nombre…", camara: "Una sombra cruza el pasillo; un orbe flota sobre la cama…" }[tipo] ?? "El sensor pita; los puntos láser se distorsionan…";
+      const ph = { texto: tr("dark-explorers.UI.SalDeAquiRisasTuNombre"), camara: tr("dark-explorers.UI.UnaSombraCruzaElPasilloUn") }[tipo] ?? tr("dark-explorers.UI.ElSensorPitaLosPuntosLaser");
       const data = await formDialog({
-        title: "Lectura del dispositivo",
-        content: `<div class="detv-form"><div class="form-group stacked"><label>Lo que registra</label><input type="text" name="texto" placeholder="${ph}" autofocus></div></div>`,
+        title: tr("dark-explorers.UI.LecturaDelDispositivo"),
+        content: `<div class="detv-form"><div class="form-group stacked"><label>${tr("dark-explorers.UI.LoQueRegistra")}</label><input type="text" name="texto" placeholder="${ph}" autofocus></div></div>`,
         ok: "Revelar", icon: "fa-solid fa-ghost"
       });
       if (!data?.texto) return;
@@ -209,7 +210,7 @@ async function handle(message, accion, btn) {
       const entes = canvas?.scene?.tokens?.filter(t => t.actor?.type === "fantasma").map(t => t.actor) ?? [];
       const lista = entes.length ? [...new Set(entes)] : game.actors.filter(a => a.type === "fantasma");
       for (const f of lista) await f.update({ "system.actividad.value": Math.min(5, f.system.actividad.value + 1) });
-      ui.notifications.info(`Actividad +1: ${lista.map(f => f.name).join(", ") || "ningún ente"}.`);
+      ui.notifications.info(tr("dark-explorers.UI.Actividad1P", { p: lista.map(f => f.name).join(", ") || tr("dark-explorers.UI.NingunEnte") }));
       return marcar(message, accion);
     }
     case "rec-drenaje":
@@ -235,8 +236,8 @@ async function handle(message, accion, btn) {
       const objetivo = await fromUuid(flags.objetivoUuid);
       if (!objetivo) return;
       const data = await formDialog({
-        title: "Pérdida de Estabilidad Mental",
-        content: `<div class="detv-form"><div class="form-group"><label>EM que pierde ${esc(objetivo.name)}</label><input type="number" name="n" value="2" min="0"></div></div>`,
+        title: tr("dark-explorers.UI.PerdidaDeEstabilidadMental"),
+        content: `<div class="detv-form"><div class="form-group"><label>${tr("dark-explorers.UI.EmQuePierdeName", { name: esc(objetivo.name) })}</label><input type="number" name="n" value="2" min="0"></div></div>`,
         ok: "Aplicar"
       });
       if (!data) return;
@@ -251,8 +252,8 @@ async function handle(message, accion, btn) {
       await objetivo.update({ "system.pv.value": 0, "system.estado.muerto": true }, { detvSilencio: true });
       await objetivo.toggleStatusEffect("muerto", { active: true, overlay: true });
       await ChatMessage.create({
-        content: `<div class="detv-card detv-obituario"><div class="detv-stamp fallecido">FALLECIDO</div><p><b>${esc(objetivo.name)}</b> no volverá a subir vídeos. Recordad: la muerte de un investigador impide publicar el episodio.</p></div>`,
-        speaker: { alias: "YouVideo · Aviso" }
+        content: `<div class="detv-card detv-obituario"><div class="detv-stamp fallecido">FALLECIDO</div><p><b>${esc(objetivo.name)}</b> ${tr("dark-explorers.UI.NoVolveraASubirVideosRecordad")}</p></div>`,
+        speaker: { alias: tr("dark-explorers.UI.YouvideoAviso") }
       });
       return marcar(message, accion);
     }

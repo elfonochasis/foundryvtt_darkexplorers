@@ -4,9 +4,9 @@
     <div><h4>{{titulo}}</h4></div>
   </header>
   <p class="dc-texto">{{{texto}}}</p>
-  {{#if mitigar}}{{#unless panico}}<footer class="dc-btns"><button type="button" data-owner-only data-detv-action="mitigar"><i class="fa-solid fa-snowflake"></i> Mitigar (1 PdE del grupo)</button></footer>{{/unless}}{{/if}}
+  {{#if mitigar}}{{#unless panico}}<footer class="dc-btns"><button type="button" data-owner-only data-detv-action="mitigar"><i class="fa-solid fa-snowflake"></i> {{localize "dark-explorers.UI.Mitigar1PdeDelGrupo"}}</button></footer>{{/unless}}{{/if}}
   {{#if panico}}<footer class="dc-btns">
-    {{#if mitigar}}<button type="button" data-owner-only data-detv-action="mitigar"><i class="fa-solid fa-snowflake"></i> Mitigar (1 PdE)</button>{{/if}}
-    <button type="button" class="peligro" data-owner-only data-detv-action="panico"><i class="fa-solid fa-person-running"></i> Tirar en la tabla de pánico</button>
+    {{#if mitigar}}<button type="button" data-owner-only data-detv-action="mitigar"><i class="fa-solid fa-snowflake"></i> {{localize "dark-explorers.UI.Mitigar1Pde"}}</button>{{/if}}
+    <button type="button" class="peligro" data-owner-only data-detv-action="panico"><i class="fa-solid fa-person-running"></i> {{localize "dark-explorers.UI.TirarEnLaTablaDePanico"}}</button>
   </footer>{{/if}}
 </div>

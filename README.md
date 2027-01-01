@@ -26,6 +26,8 @@ https://github.com/elfonochasis/foundryvtt_darkexplorers/releases/latest/downloa
 
 Cada cambio publicado en `main` genera automáticamente una versión nueva, así que Foundry ofrecerá la actualización desde la lista de sistemas.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_darkexplorers/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## Reglas del manual y extras activables
 
 Por defecto el sistema juega con las **reglas del manual**. Todo lo añadido se activa o desactiva en *Configurar ajustes → Dark Explorers TV → Configurar reglas y extras*:
@@ -77,6 +79,10 @@ Todos los entes (el bestiario original y los 30 de estilo Phasmophobia) funciona
 - Personajes: 6 investigadores pregenerados, 5 PNJ y 2 canales.
 - Fantasmas: bestiario con Mr. Karussell y 8 expedientes originales, más 30 entes al estilo Phasmophobia.
 - 13 tablas aleatorias y 24 macros.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_darkexplorers/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 

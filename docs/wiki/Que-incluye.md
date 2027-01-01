@@ -1,0 +1,41 @@
+# Qué incluye
+
+**Fichas**
+- **Investigador:** atributos en etiquetas de evidencia, PV como electrocardiograma, EM como medidor EMF, rasgos del arquetipo que se invocan en el chat, y equipo con límites según el nivel del canal y usos de los consumibles.
+- **Fantasma:** fases (aturdimiento, alerta y caza), nivel de actividad, filtros de cámara (térmica y nocturna) y plantillas de 30 entes al estilo Phasmophobia.
+  - Muestra el umbral de caza frente a la EM media del grupo y las pruebas obtenidas con su recuento de suscriptores.
+  - La sala de control incluye caza interactiva, pérdida colectiva de EM, eventos aleatorios y efectos para toda la mesa.
+- **Canal de YouVideo:** contador de suscriptores, progreso a afiliado y partner, metas intermedias y diario compartido de pruebas.
+  - El diario deduce automáticamente los **entes compatibles** y permite marcar la hipótesis del grupo.
+  - Al publicar el episodio se calculan los suscriptores, incluido el bonus por identificar al ente.
+- **PNJ / Testigo** y fichas de objeto: gadget, arquetipo, característica y prueba.
+
+**Reglas automatizadas:**
+- Tiradas 1d6 con pifia y crítico, ventaja y desventaja, y tiradas enfrentadas.
+- PV y EM derivados, pérdida de EM que se puede mitigar con PdE, tabla de pánico e inconsciencia.
+- Encuentros en fase de caza y fantasmas aleatorios.
+- Puntos de Escalofrío compartidos en un panel sincronizado, y cambio de fase gastando PdE.
+
+**Gadgets controlados por el productor:**
+- Cuando un jugador usa un dispositivo, la lectura queda pendiente hasta que el productor la activa desde el chat: EMF de 1 a 5, temperatura, LEDs, voces, capturas de cámara o reacciones de sensores.
+- Desde la misma tarjeta, el productor puede registrar la prueba, pasar un PdE al grupo y anotarla en el diario.
+- Los dispositivos se pueden **desplegar** en una ubicación; el productor los ve en su Sala de control y provoca lecturas cuando quiere.
+- El dispositivo de respuesta binaria y las varillas tienen LEDs de SÍ y NO que enciende el productor.
+- El productor revela desde el chat lo que registran la grabadora, el spiritbox, el libro de escritura automática y el termómetro.
+- Consumibles con usos: sal, crucifijo, incienso, pastillas, cámara de fotos y velas.
+
+**Para la mesa:**
+- **Sala de control del productor:** PV y EM del grupo, susurros privados con efecto solo en la pantalla de un jugador, fases y actividad de los entes, dispositivos desplegados y todas las herramientas.
+- **Caza interactiva:** alerta con cuenta atrás, latidos y opciones para cada jugador.
+- **Reloj REC** visible para todos.
+- **Chat del directo:** público simulado muy variado (saludos, preguntas, consejos, sustos, humor, suscripciones, donaciones, incursiones) que reacciona a lo que pasa, el **chat real de tu canal de Twitch** (lectura anónima, con emotes) o ambos. Los comandos del público (`!luces`, `!golpe`, `!frio`…) llegan al productor como propuesta.
+- Efectos sincronizados con sonido sintetizado: parpadeo, interferencia, escalofrío, golpe, EMF y caza. Hay un modo suave para la fotosensibilidad.
+- Atajos de teclado y colores de dados para *Dice So Nice*.
+
+**Compendios:**
+- Manual de referencia y **Guía del productor y configuración** (qué automatiza el sistema, cada opción explicada, dispositivos, sala de control, caza, directo y Twitch, atajos y preguntas frecuentes).
+- El caso «Canción de cuna».
+- Contenido de juego: 6 arquetipos, 39 gadgets, 12 características y 14 pruebas.
+- Personajes: 6 investigadores pregenerados, 5 PNJ y 2 canales.
+- Fantasmas: bestiario con Mr. Karussell y 8 expedientes originales, más 30 entes al estilo Phasmophobia.
+- 13 tablas aleatorias y 24 macros.

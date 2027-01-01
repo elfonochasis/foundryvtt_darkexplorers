@@ -7,6 +7,7 @@ import { limitesGadgets, publicarEpisodio, canalActivo } from "../canal.mjs";
 import { tarjetaDispositivo } from "../dice.mjs";
 import * as fx from "../fx.mjs";
 import * as mesa from "../mesa.mjs";
+import { t as tr, registraDatos } from "../i18n.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -111,8 +112,8 @@ class DetvActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #crearItem(event, target) {
     const type = target.dataset.type;
     const extra = target.dataset.categoria ? { categoria: target.dataset.categoria } : {};
-    const nombres = { gadget: "Nuevo gadget", arquetipo: "Nuevo arquetipo", caracteristica: "Nueva característica", prueba: "Nueva prueba" };
-    const [item] = await this.document.createEmbeddedDocuments("Item", [{ name: nombres[type] ?? "Nuevo objeto", type, system: extra }]);
+    const nombres = { gadget: tr("dark-explorers.UI.NuevoGadget"), arquetipo: tr("dark-explorers.UI.NuevoArquetipo"), caracteristica: tr("dark-explorers.UI.NuevaCaracteristica"), prueba: tr("dark-explorers.UI.NuevaPrueba") };
+    const [item] = await this.document.createEmbeddedDocuments("Item", [{ name: nombres[type] ?? tr("dark-explorers.UI.NuevoObjeto"), type, system: extra }]);
     item?.sheet.render({ force: true });
   }
 
@@ -122,7 +123,7 @@ class DetvActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const item = this._getItem(target);
     if (!item) return;
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "Eliminar" }, content: `<p>¿Eliminar <b>${esc(item.name)}</b>?</p>`, rejectClose: false
+      window: { title: tr("dark-explorers.UI.Eliminar") }, content: `<p>${tr("dark-explorers.UI.Eliminar2")} <b>${esc(item.name)}</b>?</p>`, rejectClose: false
     });
     if (ok) return item.delete();
   }
@@ -187,7 +188,7 @@ export class InvestigadorSheet extends DetvActorSheet {
     });
     ctx.pvSeg = seg(s.pv, "pv");
     ctx.emSeg = seg(s.em, "em");
-    ctx.cordura = { estable: "Cordura estable", alterada: "Nervios a flor de piel", limite: "Al límite: el ente te ve", panico: "¡PÁNICO!" }[s.cordura];
+    ctx.cordura = { estable: tr("dark-explorers.UI.CorduraEstable"), alterada: tr("dark-explorers.UI.NerviosAFlorDePiel"), limite: tr("dark-explorers.UI.AlLimiteElEnteTeVe"), panico: tr("dark-explorers.UI.Panico3") }[s.cordura];
     const arq = s.arquetipo;
     ctx.arquetipo = arq ? {
       id: arq.id, name: arq.name, img: arq.img, lema: arq.system.lema,
@@ -216,9 +217,9 @@ export class InvestigadorSheet extends DetvActorSheet {
       luz: { n: luces, exceso: luces > 1 }
     };
     ctx.estados = { muerto: s.estado.muerto, panico: s.estado.panico || s.em.value <= 0, inconsciente: s.pv.value <= 0 };
-    ctx.sello = ctx.estados.muerto ? "FALLECIDO" : ctx.estados.inconsciente ? "INCONSCIENTE" : ctx.estados.panico ? "EN PÁNICO" : "EXPEDIENTE ABIERTO";
+    ctx.sello = ctx.estados.muerto ? "FALLECIDO" : ctx.estados.inconsciente ? "INCONSCIENTE" : ctx.estados.panico ? tr("dark-explorers.UI.EnPanico") : "EXPEDIENTE ABIERTO";
     ctx.selloClase = ctx.estados.muerto ? "fallecido" : ctx.estados.inconsciente ? "inconsciente" : ctx.estados.panico ? "panico" : "abierto";
-    ctx.canal = canalActivo()?.name ?? "Sin canal";
+    ctx.canal = canalActivo()?.name ?? tr("dark-explorers.UI.SinCanal2");
     ctx.expediente = this.document.id.slice(0, 6).toUpperCase();
     return ctx;
   }
@@ -256,8 +257,8 @@ export class InvestigadorSheet extends DetvActorSheet {
 
   static async #recuperarse() {
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "Recuperación entre casos" },
-      content: "<p>Entre casos los investigadores recuperan todos sus PV y EM iniciales. ¿Restaurar al máximo?</p><p class='hint'>Si encaja con su historia, puedes empezar el siguiente caso con menos.</p>",
+      window: { title: tr("dark-explorers.UI.RecuperacionEntreCasos") },
+      content: `<p>${tr("dark-explorers.UI.EntreCasosLosInvestigadoresRecuperanTodo")}</p><p class='hint'>${tr("dark-explorers.UI.SiEncajaConSuHistoriaPuedes")}</p>`,
       rejectClose: false
     });
     if (ok) return this.document.recuperarse();
@@ -327,10 +328,10 @@ export class FantasmaSheet extends DetvActorSheet {
     ctx.caracteristicas = a.items.filter(i => i.type === "caracteristica").map(i => ({ id: i.id, name: i.name, img: i.img, efecto: i.system.efecto, opuesta: i.system.opuesta }));
     const todas = a.items.filter(i => i.type === "prueba");
     ctx.pruebasOcultas = todas.filter(i => !pruebaActiva(i)).map(i => i.name);
-    ctx.modoLabel = modoPhasmo() ? "modo Phasmophobia" : "reglas del manual";
+    ctx.modoLabel = modoPhasmo() ? "modo Phasmophobia" : tr("dark-explorers.UI.ReglasDelManual");
     ctx.pruebas = todas.filter(i => pruebaActiva(i)).map(i => ({
       id: i.id, name: i.name, img: i.img, tipo: DETV.tiposPrueba[i.system.tipo], tipoKey: i.system.tipo,
-      obtenida: i.system.obtenida, obtenidaLabel: i.system.obtenida ? `Obtenida (${i.system.obtenida})` : "Pendiente",
+      obtenida: i.system.obtenida, obtenidaLabel: i.system.obtenida ? tr("dark-explorers.UI.ObtenidaObtenida", { obtenida: i.system.obtenida }) : "Pendiente",
       gadgets: i.system.gadgets, manifestacion: i.system.manifestacion, subs: i.system.subs
     }));
     ctx.recuento = s.recuento;
@@ -373,10 +374,10 @@ export class FantasmaSheet extends DetvActorSheet {
   }
   static async #plantilla() {
     const key = this.element.querySelector("select[name='plantillaPhasmo']")?.value;
-    if (!key) return ui.notifications.warn("Elige un ente en el desplegable.");
+    if (!key) return ui.notifications.warn(tr("dark-explorers.UI.EligeUnEnteEnElDesplegable"));
     const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: "Aplicar plantilla" },
-      content: `<p>Se sustituirán las características y pruebas actuales por las de <b>${esc(DETV.phasmo[key].name)}</b>. ¿Continuar?</p>`,
+      window: { title: tr("dark-explorers.UI.AplicarPlantilla") },
+      content: `<p>${tr("dark-explorers.UI.SeSustituiranLasCaracteristicasYPruebas")} <b>${esc(DETV.phasmo[key].name)}</b>${tr("dark-explorers.UI.Continuar")}</p>`,
       rejectClose: false
     });
     if (ok) return this.document.aplicarPlantilla(key);
@@ -388,9 +389,9 @@ export class FantasmaSheet extends DetvActorSheet {
   static async #revelar(event, target) {
     const item = this._getItem(target);
     const canal = canalActivo();
-    if (!item?.system.clave || !canal) return ui.notifications.warn("Hace falta un canal activo y que la prueba tenga clave de diario.");
+    if (!item?.system.clave || !canal) return ui.notifications.warn(tr("dark-explorers.UI.HaceFaltaUnCanalActivoY"));
     await canal.update({ [`system.diario.${item.system.clave}`]: 1 });
-    ui.notifications.info(`«${item.name}» marcada en el diario de ${canal.name}.`);
+    ui.notifications.info(tr("dark-explorers.UI.NameMarcadaEnElDiarioDe", { name: item.name, name2: canal.name }));
   }
 
   static #vision() {
@@ -505,7 +506,7 @@ export class CanalSheet extends DetvActorSheet {
     return this.document.update({ "system.hipotesis": this.document.system.hipotesis === k ? "" : k });
   }
   static async #limpiarDiario() {
-    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Nuevo caso" }, content: "<p>¿Limpiar el diario de pruebas para un caso nuevo?</p>", rejectClose: false });
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: tr("dark-explorers.UI.NuevoCaso") }, content: `<p>${tr("dark-explorers.UI.LimpiarElDiarioDePruebasPara")}</p>`, rejectClose: false });
     if (!ok) return;
     const upd = Object.fromEntries(Object.keys(DETV.pruebas).map(k => [`system.diario.${k}`, 0]));
     upd["system.hipotesis"] = "";
@@ -513,7 +514,7 @@ export class CanalSheet extends DetvActorSheet {
   }
   static #publicar() { return publicarEpisodio(this.document); }
   static #nuevaMeta() {
-    const metas = [...this.document.system.toObject().metas, { subs: 350, texto: "Colaboración con otro canal", alcanzada: false }];
+    const metas = [...this.document.system.toObject().metas, { subs: 350, texto: tr("dark-explorers.UI.ColaboracionConOtroCanal"), alcanzada: false }];
     return this.document.update({ "system.metas": metas });
   }
   static #borrarMeta(event, target) {
@@ -522,7 +523,7 @@ export class CanalSheet extends DetvActorSheet {
     return this.document.update({ "system.metas": metas });
   }
   static async #borrarEpisodio(event, target) {
-    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Borrar episodio" }, content: "<p>¿Borrar el episodio del historial? (No resta suscriptores.)</p>", rejectClose: false });
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: tr("dark-explorers.UI.BorrarEpisodio") }, content: `<p>${tr("dark-explorers.UI.BorrarElEpisodioDelHistorialNo")}</p>`, rejectClose: false });
     if (!ok) return;
     const eps = this.document.system.toObject().episodios;
     eps.splice(Number(target.dataset.index), 1);
@@ -533,3 +534,5 @@ export class CanalSheet extends DetvActorSheet {
     return game.settings.set(SYSTEM_ID, "canalActivo", this.document.id).then(() => this.render());
   }
 }
+
+registraDatos({ InvestigadorSheet_TABS_DEF: InvestigadorSheet.TABS_DEF, FantasmaSheet_TABS_DEF: FantasmaSheet.TABS_DEF, CanalSheet_TABS_DEF: CanalSheet.TABS_DEF });

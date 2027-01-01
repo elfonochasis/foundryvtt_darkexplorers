@@ -1,8 +1,8 @@
 <div class="detv-card detv-fase fase-{{fase}}">
   <header class="dc-head">
     <img src="{{actor.img}}" alt="">
-    <div><h4>Fase de {{def.label}}</h4><span class="dc-meta">Solo productor · {{actor.name}}</span></div>
+    <div><h4>{{localize "dark-explorers.UI.FaseDeLabel" label=def.label}}</h4><span class="dc-meta">{{localize "dark-explorers.UI.SoloProductorName" name=actor.name}}</span></div>
   </header>
   <p class="dc-texto">{{def.texto}}</p>
-  <p class="detv-hint">{{#if anterior}}Antes: {{anterior}}. {{/if}}{{#if motivo}}Motivo: {{motivo}}.{{/if}}</p>
+  <p class="detv-hint">{{#if anterior}}{{localize "dark-explorers.UI.AntesAnterior" anterior=anterior}} {{/if}}{{#if motivo}}{{localize "dark-explorers.UI.MotivoMotivo" motivo=motivo}}{{/if}}</p>
 </div>

@@ -4,6 +4,7 @@
  */
 import { DETV, SYSTEM_ID, SOCKET, SYSTEM_PATH } from "./config.mjs";
 import { setting, isResponsibleGM, render, formDialog, esc } from "./util.mjs";
+import { t as tr } from "./i18n.mjs";
 
 export function pool() {
   return {
@@ -29,7 +30,7 @@ async function _mover(desde, hacia, n = 1) {
 export async function mover(desde, hacia, n = 1) {
   if (game.user.isGM) return _mover(desde, hacia, n);
   if (!game.users.activeGM) {
-    ui.notifications.warn("Hace falta que el productor (GM) esté conectado para mover Puntos de Escalofrío.");
+    ui.notifications.warn(tr("dark-explorers.UI.HaceFaltaQueElProductorGm"));
     return false;
   }
   game.socket.emit(SOCKET, { type: "pde", op: "mover", desde, hacia, n, userId: game.user.id });
@@ -50,7 +51,7 @@ export async function reiniciar(total = null) {
   const grupo = comun ? Math.floor(total / 2) : 0;
   await game.settings.set(SYSTEM_ID, "pdeGrupo", grupo);
   await game.settings.set(SYSTEM_ID, "pdeProductor", total - grupo);
-  await anunciar(`<b>Nuevo episodio.</b> Hay ${total} Puntos de Escalofrío en juego: ${total - grupo} para el productor y ${grupo} para el grupo.`);
+  await anunciar(`<b>${tr("dark-explorers.UI.NuevoEpisodio")}</b> ${tr("dark-explorers.UI.HayTotalPuntosDeEscalofrioEn", { total, grupo: total - grupo, grupo2: grupo })}`);
 }
 
 /** Cuenta los integrantes conectados (incluido el productor). */
@@ -60,7 +61,7 @@ export function integrantesConectados() {
 
 async function anunciar(html, { whisper = null, actor = null } = {}) {
   const content = await render("chat/pde.hbs", { html, icon: `${SYSTEM_PATH}/icons/ui/pde.svg` });
-  const data = { content, speaker: actor ? ChatMessage.getSpeaker({ actor }) : { alias: "Puntos de Escalofrío" } };
+  const data = { content, speaker: actor ? ChatMessage.getSpeaker({ actor }) : { alias: tr("dark-explorers.UI.PuntosDeEscalofrio") } };
   if (whisper) data.whisper = whisper;
   return ChatMessage.create(data);
 }
@@ -71,28 +72,28 @@ async function anunciar(html, { whisper = null, actor = null } = {}) {
  */
 export async function gastarGrupo(uso, { actor = null, detalle = "", silencioso = false } = {}) {
   if (pool().grupo < 1) {
-    ui.notifications.warn("El grupo no tiene Puntos de Escalofrío.");
+    ui.notifications.warn(tr("dark-explorers.UI.ElGrupoNoTienePuntosDe"));
     return false;
   }
   const ok = await mover("grupo", "productor", 1);
   if (!ok) return false;
   if (!silencioso) {
     const quien = actor?.name ?? game.user.name;
-    await anunciar(`<b>${esc(quien)}</b> gasta un Punto de Escalofrío: <i>${DETV.usosPdE[uso] ?? uso}</i>.${detalle ? `<br>${detalle}` : ""} El punto vuelve a la reserva del productor.`, { actor });
+    await anunciar(`<b>${esc(quien)}</b> ${tr("dark-explorers.UI.GastaUnPuntoDeEscalofrio")} <i>${DETV.usosPdE[uso] ?? uso}</i>${tr("dark-explorers.UI.PElPuntoVuelveALa", { p: detalle ? `<br>${detalle}` : "" })}`, { actor });
   }
   return true;
 }
 
 /** El grupo elige un uso desde el HUD. */
 export async function gastarGrupoDialogo() {
-  if (pool().grupo < 1) return ui.notifications.warn("El grupo no tiene Puntos de Escalofrío.");
+  if (pool().grupo < 1) return ui.notifications.warn(tr("dark-explorers.UI.ElGrupoNoTienePuntosDe"));
   const opts = Object.entries(DETV.usosPdE).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   const actor = game.user.character;
   const data = await formDialog({
-    title: "Gastar un Punto de Escalofrío",
-    content: `<div class="detv-form"><div class="form-group"><label>Uso</label><select name="uso">${opts}</select></div>
-      <div class="form-group"><label>Detalle (opcional)</label><input type="text" name="detalle" placeholder="¿Qué introduces en la historia?"></div>
-      <p class="hint">Para repetir una tirada o mitigar daño mental también puedes usar los botones de las tarjetas del chat.</p></div>`,
+    title: tr("dark-explorers.UI.GastarUnPuntoDeEscalofrio"),
+    content: `<div class="detv-form"><div class="form-group"><label>${tr("dark-explorers.UI.Uso")}</label><select name="uso">${opts}</select></div>
+      <div class="form-group"><label>${tr("dark-explorers.UI.DetalleOpcional")}</label><input type="text" name="detalle" placeholder="${tr("dark-explorers.UI.QueIntroducesEnLaHistoria")}"></div>
+      <p class="hint">${tr("dark-explorers.UI.ParaRepetirUnaTiradaOMitigar")}</p></div>`,
     ok: "Gastar", icon: "fa-solid fa-snowflake"
   });
   if (!data) return;
@@ -102,25 +103,25 @@ export async function gastarGrupoDialogo() {
 /** El productor gasta un PdE para cambiar de fase a un fantasma. */
 export async function gastarProductor() {
   if (!game.user.isGM) return;
-  if (pool().productor < 1) return ui.notifications.warn("No te quedan Puntos de Escalofrío.");
+  if (pool().productor < 1) return ui.notifications.warn(tr("dark-explorers.UI.NoTeQuedanPuntosDeEscalofrio"));
   const fantasmas = game.actors.filter(a => a.type === "fantasma");
-  if (!fantasmas.length) return ui.notifications.warn("No hay fantasmas en el mundo. Crea uno o impórtalo del bestiario.");
+  if (!fantasmas.length) return ui.notifications.warn(tr("dark-explorers.UI.NoHayFantasmasEnElMundo2"));
   const escena = canvas?.scene?.tokens?.filter(t => t.actor?.type === "fantasma").map(t => t.actor.id) ?? [];
   const opts = fantasmas.map(f => `<option value="${f.id}" ${escena.includes(f.id) ? "selected" : ""}>${esc(f.name)} — ${DETV.fases[f.system.fase]?.label}</option>`).join("");
   const fases = Object.entries(DETV.fases).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
   const data = await formDialog({
-    title: "Gastar PdE: cambiar de fase",
-    content: `<div class="detv-form"><div class="form-group"><label>Fantasma</label><select name="id">${opts}</select></div>
-      <div class="form-group"><label>Nueva fase</label><select name="fase"><option value="azar">Al azar (1d6)</option>${fases}</select></div>
-      <p class="hint">1-2 Aturdimiento · 3-4 Alerta · 5-6 Caza. El punto pasa a la reserva del grupo.</p></div>`,
+    title: tr("dark-explorers.UI.GastarPdeCambiarDeFase"),
+    content: `<div class="detv-form"><div class="form-group"><label>${tr("dark-explorers.UI.Fantasma")}</label><select name="id">${opts}</select></div>
+      <div class="form-group"><label>${tr("dark-explorers.UI.NuevaFase")}</label><select name="fase"><option value="azar">${tr("dark-explorers.UI.AlAzar1d6")}</option>${fases}</select></div>
+      <p class="hint">${tr("dark-explorers.UI.N12Aturdimiento34Alerta2")}</p></div>`,
     ok: "Gastar", icon: "fa-solid fa-snowflake"
   });
   if (!data) return;
   const f = game.actors.get(data.id);
   if (!f) return;
   await _mover("productor", "grupo", 1);
-  if (data.fase === "azar") await f.faseAleatoria({ motivo: "Punto de Escalofrío" });
-  else await f.cambiarFase(data.fase, { motivo: "Punto de Escalofrío" });
+  if (data.fase === "azar") await f.faseAleatoria({ motivo: tr("dark-explorers.UI.PuntoDeEscalofrio") });
+  else await f.cambiarFase(data.fase, { motivo: tr("dark-explorers.UI.PuntoDeEscalofrio") });
 }
 
 /** Ajustes manuales (GM). */

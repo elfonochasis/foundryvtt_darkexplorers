@@ -1,3 +1,4 @@
+import { registraDatos } from "../i18n.mjs";
 /**
  * Público simulado del directo: nombres, plantillas y reacciones.
  * Las plantillas admiten {inv} (un investigador), {canal}, {ciudad}, {num}, {hora}, {emoji}, {risa}, {grito}.
@@ -120,3 +121,5 @@ export const ESPECIALES = {
   ],
   incursion: ["¡{nick} llega de incursión con {num} espectadores!"]
 };
+
+registraDatos({ NICK_A, NICK_B, CIUDADES, GRITOS, PLANTILLAS, REACCIONES, ESPECIALES });

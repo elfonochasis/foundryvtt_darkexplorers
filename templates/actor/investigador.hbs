@@ -2,36 +2,36 @@
   <div class="detv-grain"></div>
 
   <header class="detv-head">
-    <div class="detv-viewfinder nightshot" {{#if editable}}data-action="editarImagen"{{/if}} data-tooltip="Cambiar retrato">
+    <div class="detv-viewfinder nightshot" {{#if editable}}data-action="editarImagen"{{/if}} data-tooltip="{{localize "dark-explorers.UI.CambiarRetrato"}}">
       <img src="{{actor.img}}" alt="{{actor.name}}">
       <span class="vf-c tl"></span><span class="vf-c tr"></span><span class="vf-c bl"></span><span class="vf-c br"></span>
-      <span class="vf-rec"><i></i>REC</span>
+      <span class="vf-rec"><i></i>{{localize "dark-explorers.UI.Rec"}}</span>
       <span class="vf-bat"><b></b><b></b><b></b></span>
-      <span class="vf-mode">NIGHTSHOT</span>
-      <span class="vf-time">CAM-{{expediente}}</span>
+      <span class="vf-mode">{{localize "dark-explorers.UI.Nightshot"}}</span>
+      <span class="vf-time">{{localize "dark-explorers.UI.CamExpediente" expediente=expediente}}</span>
     </div>
 
     <div class="detv-folder">
-      <div class="folder-tab">EXPEDIENTE Nº {{expediente}}</div>
+      <div class="folder-tab">{{localize "dark-explorers.UI.ExpedienteNExpediente" expediente=expediente}}</div>
       <span class="tape t1"></span><span class="tape t2"></span>
       <div class="detv-field big">
-        <label>Nombre</label>
-        <input type="text" name="name" value="{{actor.name}}" placeholder="Nombre del investigador" {{#unless editable}}disabled{{/unless}}>
+        <label>{{localize "dark-explorers.UI.Nombre"}}</label>
+        <input type="text" name="name" value="{{actor.name}}" placeholder="{{localize "dark-explorers.UI.NombreDelInvestigador"}}" {{#unless editable}}disabled{{/unless}}>
       </div>
       <div class="detv-grid-2">
         <div class="detv-field">
-          <label>Arquetipo</label>
+          <label>{{localize "dark-explorers.UI.Arquetipo"}}</label>
           {{#if arquetipo}}
-            <span class="typed link" data-item-id="{{arquetipo.id}}" data-action="editarItem">{{arquetipo.name}}{{#if arquetipo.clave}} <small>(necesita {{arquetipo.clave}})</small>{{/if}}</span>
+            <span class="typed link" data-item-id="{{arquetipo.id}}" data-action="editarItem">{{arquetipo.name}}{{#if arquetipo.clave}} <small>{{localize "dark-explorers.UI.NecesitaClave" clave=arquetipo.clave}}</small>{{/if}}</span>
           {{else}}
-            <span class="typed vacio" data-action="abrirCompendio" data-pack="arquetipos">— arrastra un arquetipo —</span>
+            <span class="typed vacio" data-action="abrirCompendio" data-pack="arquetipos">{{localize "dark-explorers.UI.ArrastraUnArquetipo"}}</span>
           {{/if}}
         </div>
-        <div class="detv-field"><label>Canal</label><span class="typed">{{canal}}</span></div>
-        <div class="detv-field"><label>Ocupación</label><input type="text" name="system.ocupacion" value="{{system.ocupacion}}"></div>
-        <div class="detv-field"><label>Edad</label><input type="text" name="system.edad" value="{{system.edad}}"></div>
+        <div class="detv-field"><label>{{localize "dark-explorers.UI.Canal"}}</label><span class="typed">{{canal}}</span></div>
+        <div class="detv-field"><label>{{localize "dark-explorers.UI.Ocupacion"}}</label><input type="text" name="system.ocupacion" value="{{system.ocupacion}}"></div>
+        <div class="detv-field"><label>{{localize "dark-explorers.UI.Edad"}}</label><input type="text" name="system.edad" value="{{system.edad}}"></div>
       </div>
-      <div class="detv-field"><label>Motivación</label><input type="text" name="system.motivacion" value="{{system.motivacion}}" placeholder="¿Qué te llevó a la investigación paranormal?"></div>
+      <div class="detv-field"><label>{{localize "dark-explorers.UI.Motivacion"}}</label><input type="text" name="system.motivacion" value="{{system.motivacion}}" placeholder="{{localize "dark-explorers.UI.QueTeLlevoALaInvestigacion"}}"></div>
       <div class="detv-stamp {{selloClase}}">{{sello}}</div>
     </div>
   </header>
@@ -45,8 +45,8 @@
     {{!-- ======================= EXPEDIENTE ======================= --}}
     <div class="tab {{tab.expediente.cssClass}}" data-group="primary" data-tab="expediente">
 
-      <h3 class="detv-h"><span>Atributos</span>
-        {{#if owner}}<button type="button" class="detv-mini-btn" data-action="generarAtributos"><i class="fa-solid fa-dice"></i> Obtener atributos</button>{{/if}}
+      <h3 class="detv-h"><span>{{localize "dark-explorers.UI.Atributos"}}</span>
+        {{#if owner}}<button type="button" class="detv-mini-btn" data-action="generarAtributos"><i class="fa-solid fa-dice"></i> {{localize "dark-explorers.UI.ObtenerAtributos"}}</button>{{/if}}
       </h3>
       <div class="detv-tags">
         {{#each atributos}}
@@ -54,11 +54,11 @@
           <span class="tag-hole"></span>
           <div class="tag-abbr">{{abbr}}</div>
           <div class="tag-label">{{label}}</div>
-          <button type="button" class="tag-value" data-action="tirar" data-atributo="{{key}}" data-tooltip="Tirar {{label}} (Mayús: tirada rápida)">{{signo}}</button>
+          <button type="button" class="tag-value" data-action="tirar" data-atributo="{{key}}" data-tooltip="{{localize "dark-explorers.UI.TirarLabelMayusTiradaRapida" label=label}}">{{signo}}</button>
           <div class="tag-nivel">{{nivel}}</div>
           {{#if ../editable}}<div class="tag-adj">
             <button type="button" data-action="ajustarAtributo" data-atributo="{{key}}" data-delta="-1"><i class="fa-solid fa-caret-left"></i></button>
-            <button type="button" data-action="tirar" data-atributo="{{key}}" data-tipo="enfrentada" data-tooltip="Tirada enfrentada"><i class="fa-solid fa-people-arrows"></i></button>
+            <button type="button" data-action="tirar" data-atributo="{{key}}" data-tipo="enfrentada" data-tooltip="{{localize "dark-explorers.UI.TiradaEnfrentada"}}"><i class="fa-solid fa-people-arrows"></i></button>
             <button type="button" data-action="ajustarAtributo" data-atributo="{{key}}" data-delta="1"><i class="fa-solid fa-caret-right"></i></button>
           </div>{{/if}}
           <p class="tag-hint">{{hint}}</p>
@@ -66,19 +66,19 @@
         {{/each}}
       </div>
 
-      <h3 class="detv-h"><span>Constantes vitales</span>
-        {{#if owner}}<button type="button" class="detv-mini-btn" data-action="recuperarse"><i class="fa-solid fa-bed"></i> Recuperarse entre casos</button>{{/if}}
+      <h3 class="detv-h"><span>{{localize "dark-explorers.UI.ConstantesVitales"}}</span>
+        {{#if owner}}<button type="button" class="detv-mini-btn" data-action="recuperarse"><i class="fa-solid fa-bed"></i> {{localize "dark-explorers.UI.RecuperarseEntreCasos"}}</button>{{/if}}
       </h3>
       {{> "systems/dark-explorers/templates/actor/partials/vitales.hbs"}}
       {{#if isGM}}
       <div class="detv-bonus">
-        <label>Ajuste PV <input type="number" name="system.bonus.pv" value="{{system.bonus.pv}}"></label>
-        <label>Ajuste EM <input type="number" name="system.bonus.em" value="{{system.bonus.em}}"></label>
-        <label class="chk"><input type="checkbox" name="system.estado.muerto" {{#if system.estado.muerto}}checked{{/if}}> Fallecido</label>
+        <label>{{localize "dark-explorers.UI.AjustePv"}} <input type="number" name="system.bonus.pv" value="{{system.bonus.pv}}"></label>
+        <label>{{localize "dark-explorers.UI.AjusteEm"}} <input type="number" name="system.bonus.em" value="{{system.bonus.em}}"></label>
+        <label class="chk"><input type="checkbox" name="system.estado.muerto" {{#if system.estado.muerto}}checked{{/if}}> {{localize "dark-explorers.UI.Fallecido"}}</label>
       </div>
       {{/if}}
 
-      <h3 class="detv-h"><span>Perfil psicológico</span></h3>
+      <h3 class="detv-h"><span>{{localize "dark-explorers.UI.PerfilPsicologico"}}</span></h3>
       {{#if arquetipo}}
       <div class="detv-arquetipo" data-item-id="{{arquetipo.id}}">
         <img src="{{arquetipo.img}}" alt="" data-action="editarItem">
@@ -87,21 +87,21 @@
           {{#if arquetipo.lema}}<div class="arq-lema">{{arquetipo.lema}}</div>{{/if}}
           <div class="detv-rasgos">
             <ul class="pos">
-              {{#each arquetipo.positivos}}<li data-action="rasgo" data-pos="1" data-texto="{{this}}" data-tooltip="Invocar en el chat"><i class="fa-solid fa-plus"></i> {{this}}</li>{{/each}}
+              {{#each arquetipo.positivos}}<li data-action="rasgo" data-pos="1" data-texto="{{this}}" data-tooltip="{{localize "dark-explorers.UI.InvocarEnElChat"}}"><i class="fa-solid fa-plus"></i> {{this}}</li>{{/each}}
             </ul>
             <ul class="neg">
-              {{#each arquetipo.negativos}}<li data-action="rasgo" data-pos="0" data-texto="{{this}}" data-tooltip="Invocar en el chat"><i class="fa-solid fa-minus"></i> {{this}}</li>{{/each}}
+              {{#each arquetipo.negativos}}<li data-action="rasgo" data-pos="0" data-texto="{{this}}" data-tooltip="{{localize "dark-explorers.UI.InvocarEnElChat"}}"><i class="fa-solid fa-minus"></i> {{this}}</li>{{/each}}
             </ul>
           </div>
         </div>
-        {{#if editable}}<a class="arq-del" data-action="borrarItem" data-tooltip="Quitar arquetipo"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+        {{#if editable}}<a class="arq-del" data-action="borrarItem" data-tooltip="{{localize "dark-explorers.UI.QuitarArquetipo"}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
       </div>
       {{else}}
       <div class="detv-drop">
         <i class="fa-solid fa-id-card-clip"></i>
-        <p>Arrastra aquí un arquetipo (La Geek, El Escritor, La Reportera, El Sensitivo, La Escéptica, El Conspiranoico) o crea uno propio con el consenso de la mesa.</p>
-        <button type="button" data-action="abrirCompendio" data-pack="arquetipos"><i class="fa-solid fa-book"></i> Abrir arquetipos</button>
-        {{#if editable}}<button type="button" data-action="crearItem" data-type="arquetipo"><i class="fa-solid fa-plus"></i> Arquetipo propio</button>{{/if}}
+        <p>{{localize "dark-explorers.UI.ArrastraAquiUnArquetipoLaGeek"}}</p>
+        <button type="button" data-action="abrirCompendio" data-pack="arquetipos"><i class="fa-solid fa-book"></i> {{localize "dark-explorers.UI.AbrirArquetipos"}}</button>
+        {{#if editable}}<button type="button" data-action="crearItem" data-type="arquetipo"><i class="fa-solid fa-plus"></i> {{localize "dark-explorers.UI.ArquetipoPropio"}}</button>{{/if}}
       </div>
       {{/if}}
     </div>
@@ -110,12 +110,12 @@
     <div class="tab {{tab.equipo.cssClass}}" data-group="primary" data-tab="equipo">
       <div class="detv-limites">
         <span class="lim nivel"><i class="fa-solid fa-tv"></i> {{limites.nivel}}</span>
-        <span class="lim {{#if limites.basicos.exceso}}exceso{{/if}}">Básicos {{limites.basicos.n}}/{{limites.basicos.max}}</span>
-        <span class="lim {{#if limites.extra.exceso}}exceso{{/if}}">Extra {{limites.extra.n}}/{{limites.extra.max}}</span>
-        <span class="lim {{#if limites.mano.exceso}}exceso{{/if}}"><i class="fa-solid fa-hand"></i> En mano {{limites.mano.n}}/2</span>
-        <span class="lim {{#if limites.luz.exceso}}exceso{{/if}}"><i class="fa-solid fa-lightbulb"></i> Luz {{limites.luz.n}}/1</span>
+        <span class="lim {{#if limites.basicos.exceso}}exceso{{/if}}">{{localize "dark-explorers.UI.BasicosNMax" n=limites.basicos.n max=limites.basicos.max}}</span>
+        <span class="lim {{#if limites.extra.exceso}}exceso{{/if}}">{{localize "dark-explorers.UI.ExtraNMax" n=limites.extra.n max=limites.extra.max}}</span>
+        <span class="lim {{#if limites.mano.exceso}}exceso{{/if}}"><i class="fa-solid fa-hand"></i> {{localize "dark-explorers.UI.EnManoN2" n=limites.mano.n}}</span>
+        <span class="lim {{#if limites.luz.exceso}}exceso{{/if}}"><i class="fa-solid fa-lightbulb"></i> {{localize "dark-explorers.UI.LuzN1" n=limites.luz.n}}</span>
       </div>
-      <p class="detv-hint">Llevas encima de forma efectiva dos gadgets y una fuente de luz. Los gadgets averiados tiran con desventaja. Los dispositivos desplegados (<i class="fa-solid fa-location-dot"></i>) no ocupan las manos.{{#if reglas.control}} Las lecturas las activa el productor.{{/if}}</p>
+      <p class="detv-hint">{{localize "dark-explorers.UI.LlevasEncimaDeFormaEfectivaDos"}}<i class="fa-solid fa-location-dot"></i>{{localize "dark-explorers.UI.NoOcupanLasManos"}}{{#if reglas.control}} {{localize "dark-explorers.UI.LasLecturasLasActivaElProductor"}}{{/if}}</p>
 
       <ul class="detv-gadgets">
         {{#each gadgets}}
@@ -123,37 +123,37 @@
           <img src="{{img}}" alt="" data-action="editarItem">
           <div class="g-info">
             <div class="g-name" data-action="editarItem">{{name}}</div>
-            <div class="g-meta"><span class="cat cat-{{s.categoria}}">{{categoria}}</span>{{#if usos}} <span class="usos {{#if agotado}}agotado{{/if}}"><i class="fa-solid fa-battery-half"></i> {{usos}}</span>{{/if}} <span>{{atributo}}</span> {{#if s.fuenteLuz}}<span><i class="fa-solid fa-lightbulb"></i></span>{{/if}} {{#if s.detecta}}<span class="det">Detecta: {{s.detecta}}</span>{{/if}}</div>
-            {{#if s.desplegado}}<input class="g-ubic" type="text" data-item-field="ubicacion" value="{{s.ubicacion}}" placeholder="¿Dónde está desplegado? (cocina, pasillo del 2.º piso…)">{{/if}}
+            <div class="g-meta"><span class="cat cat-{{s.categoria}}">{{categoria}}</span>{{#if usos}} <span class="usos {{#if agotado}}agotado{{/if}}"><i class="fa-solid fa-battery-half"></i> {{usos}}</span>{{/if}} <span>{{atributo}}</span> {{#if s.fuenteLuz}}<span><i class="fa-solid fa-lightbulb"></i></span>{{/if}} {{#if s.detecta}}<span class="det">{{localize "dark-explorers.UI.DetectaDetecta" detecta=s.detecta}}</span>{{/if}}</div>
+            {{#if s.desplegado}}<input class="g-ubic" type="text" data-item-field="ubicacion" value="{{s.ubicacion}}" placeholder="{{localize "dark-explorers.UI.DondeEstaDesplegadoCocinaPasilloDel"}}">{{/if}}
           </div>
           <div class="g-ctrl">
-            <a class="tg {{#if s.enMano}}on{{/if}}" data-action="toggleGadget" data-field="enMano" data-tooltip="Llevar en mano"><i class="fa-solid fa-hand"></i></a>
-            <a class="tg {{#if s.desplegado}}on{{/if}}" data-action="toggleGadget" data-field="desplegado" data-tooltip="Desplegar en una ubicación (el productor verá el dispositivo en su sala de control)"><i class="fa-solid fa-location-dot"></i></a>
-            <a class="tg power {{#if s.encendido}}on{{/if}}" data-action="toggleGadget" data-field="encendido" data-tooltip="Encender / apagar"><i class="fa-solid fa-power-off"></i></a>
-            <a class="tg estado" data-action="estadoGadget" data-tooltip="Estado: {{estadoLabel}}"><i class="fa-solid {{#if (detvEq s.estado 'roto')}}fa-heart-crack{{else if (detvEq s.estado 'averiado')}}fa-triangle-exclamation{{else}}fa-check{{/if}}"></i></a>
-            {{#if usos}}<a data-action="recargar" data-tooltip="Reponer usos"><i class="fa-solid fa-rotate"></i></a>{{/if}}
-            {{#if ../isGM}}<a data-action="activarLectura" data-tooltip="Productor: provocar una lectura en este dispositivo"><i class="fa-solid fa-satellite-dish"></i></a>{{/if}}
-            <button type="button" class="usar" data-action="usarGadget" data-tooltip="Usar (Mayús: rápido)" {{#if agotado}}disabled{{/if}}><i class="fa-solid {{#if s.sinTirada}}fa-hand-sparkles{{else}}fa-dice-six{{/if}}"></i> Usar</button>
-            <a data-action="chatItem" data-tooltip="Mostrar en el chat"><i class="fa-solid fa-comment"></i></a>
-            {{#if ../editable}}<a data-action="borrarItem" data-tooltip="Eliminar"><i class="fa-solid fa-trash"></i></a>{{/if}}
+            <a class="tg {{#if s.enMano}}on{{/if}}" data-action="toggleGadget" data-field="enMano" data-tooltip="{{localize "dark-explorers.UI.LlevarEnMano"}}"><i class="fa-solid fa-hand"></i></a>
+            <a class="tg {{#if s.desplegado}}on{{/if}}" data-action="toggleGadget" data-field="desplegado" data-tooltip="{{localize "dark-explorers.UI.DesplegarEnUnaUbicacionElProductor"}}"><i class="fa-solid fa-location-dot"></i></a>
+            <a class="tg power {{#if s.encendido}}on{{/if}}" data-action="toggleGadget" data-field="encendido" data-tooltip="{{localize "dark-explorers.UI.EncenderApagar"}}"><i class="fa-solid fa-power-off"></i></a>
+            <a class="tg estado" data-action="estadoGadget" data-tooltip="{{localize "dark-explorers.UI.EstadoEstadolabel" estadoLabel=estadoLabel}}"><i class="fa-solid {{#if (detvEq s.estado 'roto')}}fa-heart-crack{{else if (detvEq s.estado 'averiado')}}fa-triangle-exclamation{{else}}fa-check{{/if}}"></i></a>
+            {{#if usos}}<a data-action="recargar" data-tooltip="{{localize "dark-explorers.UI.ReponerUsos"}}"><i class="fa-solid fa-rotate"></i></a>{{/if}}
+            {{#if ../isGM}}<a data-action="activarLectura" data-tooltip="{{localize "dark-explorers.UI.ProductorProvocarUnaLecturaEnEste"}}"><i class="fa-solid fa-satellite-dish"></i></a>{{/if}}
+            <button type="button" class="usar" data-action="usarGadget" data-tooltip="{{localize "dark-explorers.UI.UsarMayusRapido"}}" {{#if agotado}}disabled{{/if}}><i class="fa-solid {{#if s.sinTirada}}fa-hand-sparkles{{else}}fa-dice-six{{/if}}"></i> {{localize "dark-explorers.UI.Usar"}}</button>
+            <a data-action="chatItem" data-tooltip="{{localize "dark-explorers.UI.MostrarEnElChat"}}"><i class="fa-solid fa-comment"></i></a>
+            {{#if ../editable}}<a data-action="borrarItem" data-tooltip="{{localize "dark-explorers.UI.Eliminar"}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
           </div>
         </li>
         {{else}}
-        <li class="vacio">Sin equipo. Elige hasta tres gadgets básicos del compendio.</li>
+        <li class="vacio">{{localize "dark-explorers.UI.SinEquipoEligeHastaTresGadgets"}}</li>
         {{/each}}
       </ul>
       <div class="detv-row-btns">
-        <button type="button" data-action="abrirCompendio" data-pack="gadgets"><i class="fa-solid fa-toolbox"></i> Catálogo de gadgets</button>
-        {{#if editable}}<button type="button" data-action="crearItem" data-type="gadget" data-categoria="situacional"><i class="fa-solid fa-plus"></i> Gadget improvisado</button>{{/if}}
+        <button type="button" data-action="abrirCompendio" data-pack="gadgets"><i class="fa-solid fa-toolbox"></i> {{localize "dark-explorers.UI.CatalogoDeGadgets"}}</button>
+        {{#if editable}}<button type="button" data-action="crearItem" data-type="gadget" data-categoria="situacional"><i class="fa-solid fa-plus"></i> {{localize "dark-explorers.UI.GadgetImprovisado"}}</button>{{/if}}
       </div>
     </div>
 
     {{!-- ======================= HISTORIA ======================= --}}
     <div class="tab {{tab.historia.cssClass}}" data-group="primary" data-tab="historia">
-      <div class="detv-field"><label>Apariencia</label><input type="text" name="system.apariencia" value="{{system.apariencia}}"></div>
-      <h3 class="detv-h"><span>Trasfondo</span></h3>
+      <div class="detv-field"><label>{{localize "dark-explorers.UI.Apariencia"}}</label><input type="text" name="system.apariencia" value="{{system.apariencia}}"></div>
+      <h3 class="detv-h"><span>{{localize "dark-explorers.UI.Trasfondo"}}</span></h3>
       <div class="detv-paper">{{formInput systemFields.biografia name="system.biografia" value=system.biografia enriched=enriched.biografia toggled=true}}</div>
-      <h3 class="detv-h"><span>Notas de campo</span></h3>
+      <h3 class="detv-h"><span>{{localize "dark-explorers.UI.NotasDeCampo"}}</span></h3>
       <div class="detv-paper lined">{{formInput systemFields.notas name="system.notas" value=system.notas enriched=enriched.notas toggled=true}}</div>
     </div>
   </section>

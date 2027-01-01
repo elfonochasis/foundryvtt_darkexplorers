@@ -8,13 +8,14 @@ import * as fx from "../fx.mjs";
 import * as mesa from "../mesa.mjs";
 import * as pde from "../pde.mjs";
 import { generarCaso, publicarEpisodio } from "../canal.mjs";
+import { t as tr } from "../i18n.mjs";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "detv-sala", classes: ["detv", "detv-sala"],
-    window: { title: "Sala de control del productor", icon: "fa-solid fa-tower-observation", resizable: true },
+    window: { title: "dark-explorers.UI.SalaDeControlDelProductor", icon: "fa-solid fa-tower-observation", resizable: true },
     position: { width: 760, height: 760 },
     actions: {
       ficha: SalaControl.#ficha,
@@ -32,7 +33,7 @@ export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static abrir() {
     if (!game.user.isGM) return;
-    if (!opt("herramientasProductor")) return ui.notifications.info("Activa «Herramientas del productor» en Reglas opcionales y extras.");
+    if (!opt("herramientasProductor")) return ui.notifications.info(tr("dark-explorers.UI.ActivaHerramientasDelProductorEnReglas"));
     game.detv.sala ??= new SalaControl();
     return game.detv.sala.render({ force: true });
   }
@@ -47,7 +48,7 @@ export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const g of a.items.filter(i => i.type === "gadget" && (i.system.desplegado || i.system.encendido))) {
         dispositivos.push({
           actorId: a.id, itemId: g.id, name: g.name, img: g.img, actor: a.name,
-          ubicacion: g.system.desplegado ? (g.system.ubicacion || "desplegado") : "en mano",
+          ubicacion: g.system.desplegado ? (g.system.ubicacion || "desplegado") : tr("dark-explorers.UI.EnMano2"),
           tipo: DETV.tiposGadget[g.system.tipo] ?? g.system.tipo, estado: g.system.estado, desplegado: g.system.desplegado,
           lectura: tipoLectura(g)
         });
@@ -89,18 +90,18 @@ export class SalaControl extends HandlebarsApplicationMixin(ApplicationV2) {
     const users = game.users.filter(u => !u.isGM && actor.testUserPermission(u, "OWNER"));
     const efectos = opt("efectosAmbientales") ? Object.entries(fx.EFECTOS).filter(([k]) => k !== "caza").map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("") : "";
     const data = await formDialog({
-      title: `Susurro a ${actor.name}`,
+      title: tr("dark-explorers.UI.SusurroAName", { name: actor.name }),
       content: `<div class="detv-form">
-        <div class="form-group stacked"><label>Lo que solo nota este investigador</label><input type="text" name="texto" placeholder="Algo te roza la nuca. Nadie más parece haberlo notado." autofocus></div>
-        ${efectos ? `<div class="form-group"><label>Efecto solo en su pantalla</label><select name="efecto"><option value="">— Ninguno —</option>${efectos}</select></div>` : ""}
-        <div class="form-group"><label>Pierde EM</label><input type="number" name="em" value="0" min="0"></div>
-        <p class="hint">Ideal para sensitivos y para fantasmas que interactúan en solitario.</p></div>`,
+        <div class="form-group stacked"><label>${tr("dark-explorers.UI.LoQueSoloNotaEsteInvestigador")}</label><input type="text" name="texto" placeholder="${tr("dark-explorers.UI.AlgoTeRozaLaNucaNadie")}" autofocus></div>
+        ${efectos ? `<div class="form-group"><label>${tr("dark-explorers.UI.EfectoSoloEnSuPantalla")}</label><select name="efecto"><option value="">${tr("dark-explorers.UI.Ninguno")}</option>${efectos}</select></div>` : ""}
+        <div class="form-group"><label>${tr("dark-explorers.UI.PierdeEm")}</label><input type="number" name="em" value="0" min="0"></div>
+        <p class="hint">${tr("dark-explorers.UI.IdealParaSensitivosYParaFantasmas")}</p></div>`,
       ok: "Susurrar", icon: "fa-solid fa-ear-listen"
     });
     if (!data?.texto) return;
     await ChatMessage.create({
-      whisper: [...users.map(u => u.id), ...gmIds()], speaker: { alias: "Solo tú lo notas…" },
-      content: `<div class="detv-card detv-susurro"><header class="dc-head"><img src="${actor.img}" alt=""><div><h4>${esc(actor.name)}</h4><span class="dc-meta">Solo tú lo notas</span></div></header><p class="dc-texto">${esc(data.texto)}</p></div>`
+      whisper: [...users.map(u => u.id), ...gmIds()], speaker: { alias: tr("dark-explorers.UI.SoloTuLoNotas") },
+      content: `<div class="detv-card detv-susurro"><header class="dc-head"><img src="${actor.img}" alt=""><div><h4>${esc(actor.name)}</h4><span class="dc-meta">${tr("dark-explorers.UI.SoloTuLoNotas2")}</span></div></header><p class="dc-texto">${esc(data.texto)}</p></div>`
     });
     if (data.efecto && users.length) fx.emitir(data.efecto, { users: users.map(u => u.id), silencioso: true });
     if (Number(data.em) > 0) await actor.modificar("em", -Number(data.em));

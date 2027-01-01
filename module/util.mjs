@@ -1,4 +1,5 @@
 import { SYSTEM_ID, SYSTEM_PATH } from "./config.mjs";
+import { t as tr } from "./i18n.mjs";
 
 export const render = (path, data) =>
   foundry.applications.handlebars.renderTemplate(`${SYSTEM_PATH}/templates/${path}`, data);
@@ -28,7 +29,7 @@ export async function formDialog({ title, content, ok = "Aceptar", icon: ico = "
           action: "ok", label: ok, icon: ico, default: true,
           callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
         },
-        { action: "cancel", label: "Cancelar", icon: "fa-solid fa-xmark", callback: () => null }
+        { action: "cancel", label: tr("dark-explorers.UI.Cancelar"), icon: "fa-solid fa-xmark", callback: () => null }
       ]
     });
   } catch (err) {
