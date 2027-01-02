@@ -31,16 +31,9 @@ export function aplicarVisibilidad(data, modo = null) {
   }
   let legado = modo ? (V14_A_LEGADO[modo] ?? modo) : null;
   if (!legado) {
-    try { legado = game.settings.get("core", "rollMode"); } catch { legado = "publicroll"; }
+    try { legado = game.settings.get("core", "rollMode"); } catch { legado = "publicroll"; } // v13:
   }
-  return ChatMessage.applyRollMode(data, legado);
-}
-
-/** Desregistra una hoja del núcleo sin fallar si la clase ya no existe en esta versión. */
-export function quitarHojaCore(DSC, documentClass, sheetClass) {
-  if (!sheetClass) return;
-  try { DSC.unregisterSheet(documentClass, "core", sheetClass); }
-  catch (err) { console.warn("DETV | No se pudo desregistrar la hoja del núcleo:", err); }
+  return ChatMessage.applyRollMode(data, legado); // v13:
 }
 
 registraDatos({ MODOS_VISIBILIDAD });

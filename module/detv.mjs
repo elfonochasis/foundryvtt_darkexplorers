@@ -14,7 +14,7 @@ import * as canal from "./canal.mjs";
 import { onRenderChatMessage } from "./chat.mjs";
 import { renderHUD } from "./apps/hud.mjs";
 import * as mesa from "./mesa.mjs";
-import { quitarHojaCore, generacion } from "./compat.mjs";
+import { generacion } from "./compat.mjs";
 import { PHASMO } from "./data/phasmo.mjs";
 import { registrarReglas } from "./apps/reglas.mjs";
 import { accesible, activarTeclado } from "./util.mjs";
@@ -33,7 +33,7 @@ export function refrescarTodo() {
   activarTeclado();
   game.detv?.sala?.rendered && game.detv.sala.render();
   for (const app of foundry.applications.instances.values()) {
-    if (app.document && [t("dark-explorers.UI.Actor"), t("dark-explorers.UI.Item")].includes(app.document.documentName) && app.rendered) app.render();
+    if (app.document && ["Actor", "Item"].includes(app.document.documentName) && app.rendered) app.render();
   }
 }
 
@@ -70,8 +70,7 @@ Hooks.once("init", () => {
 
   // Fichas
   const DSC = foundry.applications.apps.DocumentSheetConfig;
-  quitarHojaCore(DSC, Actor, foundry.appv1?.sheets?.ActorSheet);
-  quitarHojaCore(DSC, Item, foundry.appv1?.sheets?.ItemSheet);
+  if (game.release.generation < 14) { const { ActorSheet, ItemSheet } = foundry.appv1.sheets; DSC.unregisterSheet(Actor, "core", ActorSheet); DSC.unregisterSheet(Item, "core", ItemSheet); } // v13: solo ella registra hojas propias del núcleo
   DSC.registerSheet(Actor, SYSTEM_ID, InvestigadorSheet, { types: ["investigador"], makeDefault: true, label: t("dark-explorers.UI.DetvExpedienteDeInvestigador") });
   DSC.registerSheet(Actor, SYSTEM_ID, FantasmaSheet, { types: ["fantasma"], makeDefault: true, label: t("dark-explorers.UI.DetvExpedienteClasificado") });
   DSC.registerSheet(Actor, SYSTEM_ID, PnjSheet, { types: ["pnj"], makeDefault: true, label: "DETV · Testigo" });
